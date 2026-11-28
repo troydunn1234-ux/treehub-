@@ -43,10 +43,12 @@ enum StackHealth {
     /// True when this supplement will show up in Health.
     static func syncs(_ s: Supplement) -> Bool { target(name: s.name, dose: s.dose) != nil }
 
-    static func logged(_ s: Supplement, day: String) {
-        guard HKHealthStore.isHealthDataAvailable(), let t = target(name: s.name, dose: s.dose),
+    /// `dose` is what was taken when it differs from the item's usual dose (edited at check-off).
+    static func logged(_ s: Supplement, day: String, dose: String? = nil) {
+        let taken = (dose?.isEmpty == false ? dose : nil) ?? s.dose
+        guard HKHealthStore.isHealthDataAvailable(), let t = target(name: s.name, dose: taken),
               let type = HKQuantityType.quantityType(forIdentifier: t.type) else { return }
-        let amount = DoseParts(s.dose).amount * t.factor
+        let amount = DoseParts(taken).amount * t.factor
         guard amount > 0 else { return }
         // Today: now. A past day you're catching up on: midday that day.
         let isToday = day == Day.key(Date())
@@ -61,7 +63,8 @@ enum StackHealth {
     }
 
     static func unlogged(_ s: Supplement, day: String) {
-        guard HKHealthStore.isHealthDataAvailable(), let t = target(name: s.name, dose: s.dose),
+        // The sample is found by its id-day metadata, so any mass unit maps to the right nutrient type here.
+        guard HKHealthStore.isHealthDataAvailable(), let t = target(name: s.name, dose: s.dose) ?? target(name: s.name, dose: "1 mg"),
               let type = HKQuantityType.quantityType(forIdentifier: t.type) else { return }
         let pred = HKQuery.predicateForObjects(withMetadataKey: doseKey, allowedValues: ["\(s.id.uuidString)-\(day)"])
         store.deleteObjects(of: type, predicate: pred) { _, _, _ in }

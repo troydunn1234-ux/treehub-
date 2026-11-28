@@ -51,6 +51,9 @@ final class PulseLabAppDelegate: NSObject, UIApplicationDelegate, UNUserNotifica
         if url == MorningBriefing.url.absoluteString {
             // The morning briefing: open Today, where the briefing card sits on top.
             await MainActor.run { PulseLabPending.queue(tab: LabTab.today.rawValue) }
+        } else if id.hasPrefix(Reminders.prefix) {
+            // A Stack reminder: open the Stack.
+            await MainActor.run { PulseLabPending.queue(tab: LabTab.stack.rawValue) }
         } else if id.hasPrefix(WhoopPrompt.idPrefix) || url == WhoopPrompt.url.absoluteString {
             await MainActor.run { LogWhoopPending.queue() }
         }
@@ -293,6 +296,14 @@ struct RootView: View {
             } else {
                 store.toast = "Couldn't read the stack from Food Book. Try again."
             }
+            return
+        }
+        // A pre-filled "add to stack" link (format in StackLink, PulseLab/Stack/StackSchedule.swift): opens the
+        // Stack tab with a confirm sheet. Nothing is added until you tap Add.
+        if StackLink.isAddLink(url) {
+            withAnimation(.snappy) { tab = .stack }
+            if let d = StackLink.parse(url) { StackLinkPending.queue(d) }
+            else { store.toast = "That stack link has no name, so there's nothing to add." }
             return
         }
         guard host != "whoop", host != "whoop-callback", let t = LabTab.named(host) else { return }

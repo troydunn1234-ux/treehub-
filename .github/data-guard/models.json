@@ -78,17 +78,30 @@
   },
   "SuppDose": {
     "day": "String",
+    "doseTaken": "String",
+    "site": "String",
     "suppID": "UUID",
     "takenAt": "Date"
   },
   "Supplement": {
     "createdAt": "Date",
+    "cycleOffWeeks": "Int",
+    "cycleOnWeeks": "Int",
     "dose": "String",
     "emoji": "String",
     "id": "UUID",
+    "kindRaw": "String",
     "name": "String",
     "order": "Int",
+    "reminderMinute": "Int",
+    "repeatEvery": "Int",
+    "repeatRaw": "String",
+    "repeatWeekdays": "String",
+    "routeRaw": "String",
+    "startDay": "String",
     "timeRaw": "String",
+    "vialOpenedDay": "String",
+    "vialUseWithinDays": "Int",
     "withFood": "Bool"
   }
 }

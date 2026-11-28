@@ -17,6 +17,15 @@ enum SuppTime: String, CaseIterable, Identifiable, Codable {
     var hour: Int {
         switch self { case .morning: return 8; case .midday: return 12; case .evening: return 18; case .night: return 22; case .anytime: return 14 }
     }
+    /// The part of the day a reminder time falls in (so an item with its own time sits in the matching group).
+    static func forHour(_ h: Int) -> SuppTime {
+        switch h {
+        case 4..<11: return .morning
+        case 11..<16: return .midday
+        case 16..<21: return .evening
+        default: return .night
+        }
+    }
 }
 
 @Model
@@ -30,7 +39,49 @@ final class Supplement {
     var createdAt: Date = Date()
     /// Take it with a meal (shown on the checklist).
     var withFood: Bool = false
+
+    // Added Nov 2026 for peptides and non-daily items. DATA SAFETY: new fields only, each with a default, so
+    // stacks saved by earlier builds (and their iCloud copies) load unchanged as daily supplements.
+    /// StackKind raw value.
+    var kindRaw: String = StackKind.supplement.rawValue
+    /// StackRoute raw value; empty = not set.
+    var routeRaw: String = ""
+    /// StackRepeat raw value.
+    var repeatRaw: String = StackRepeat.daily.rawValue
+    /// Weekdays for "Specific weekdays", comma-separated, 1 = Sunday … 7 = Saturday.
+    var repeatWeekdays: String = ""
+    /// N for "Every N days".
+    var repeatEvery: Int = 2
+    /// Optional start date as a day key ("2026-12-01"); empty = none.
+    var startDay: String = ""
+    /// Optional on/off cycle in weeks (both > 0 to use it).
+    var cycleOnWeeks: Int = 0
+    var cycleOffWeeks: Int = 0
+    /// Optional reminder time, minutes after midnight; -1 = none.
+    var reminderMinute: Int = -1
+    /// Optional vial/bottle tracking: day it was opened (empty = not tracked) and "use within" days (0 = no reminder).
+    var vialOpenedDay: String = ""
+    var vialUseWithinDays: Int = 0
+
     var time: SuppTime { SuppTime(rawValue: timeRaw) ?? .anytime }
+    var kind: StackKind { StackKind(rawValue: kindRaw) ?? .supplement }
+    var route: StackRoute? { StackRoute(rawValue: routeRaw) }
+    var isInjection: Bool { route?.isInjection ?? false }
+    var repeatRule: StackRepeat { StackRepeat(rawValue: repeatRaw) ?? .daily }
+    var weekdaySet: Set<Int> { Set(repeatWeekdays.split(separator: ",").compactMap { Int($0) }.filter { (1...7).contains($0) }) }
+    var hasReminderTime: Bool { reminderMinute >= 0 && reminderMinute < 24 * 60 }
+
+    /// When this item is due. `firstDose` (its earliest check-off) keeps older history counted for items
+    /// without a start date.
+    func schedule(firstDose: String? = nil) -> StackSchedule {
+        let created = Day.key(createdAt)
+        let start = StackSchedule.ordinal(startDay) != nil ? startDay : nil
+        let anchor = start ?? created
+        var begin = anchor
+        if start == nil, let f = firstDose, f < begin { begin = f }
+        return StackSchedule(rule: repeatRule, weekdays: weekdaySet, every: repeatEvery, anchor: anchor, begin: begin,
+                             cycleOn: cycleOnWeeks, cycleOff: cycleOffWeeks)
+    }
 
     init(name: String, dose: String, emoji: String, time: SuppTime, order: Int) {
         self.name = name; self.dose = dose; self.emoji = emoji; self.timeRaw = time.rawValue; self.order = order
@@ -43,6 +94,10 @@ final class SuppDose {
     var suppID: UUID = UUID()
     var day: String = ""
     var takenAt: Date = Date()
+    /// What was taken, e.g. "20 mg" (pre-filled from the item, editable). Empty on check-offs from earlier builds.
+    var doseTaken: String = ""
+    /// InjectionSite raw value, when one was picked.
+    var site: String = ""
     init(suppID: UUID, day: String) { self.suppID = suppID; self.day = day }
 }
 

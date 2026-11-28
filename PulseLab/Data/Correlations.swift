@@ -133,9 +133,11 @@ enum Correlations {
         for s in supps {
             let taken = Set(doses.filter { $0.suppID == s.id }.map { Day.date($0.day).dayStart })
             let since = min(s.createdAt.dayStart, taken.min() ?? today)
-            out.append(Factor(id: "supp-\(s.id.uuidString)", title: "\(s.emoji) \(s.name)", icon: "pills.fill",
+            // Only days it was due count as "without" (every-other-day, weekday and cycle schedules).
+            let schedule = s.schedule(firstDose: doses.filter { $0.suppID == s.id }.map(\.day).min())
+            out.append(Factor(id: "supp-\(s.id.uuidString)", title: "\(s.emoji) \(s.name)", icon: s.kind.symbol,
                               phrase: String(localized: "took \(s.name)"), exposed: taken,
-                              eligible: { $0 >= since }))
+                              eligible: { $0 >= since && schedule.isDue(Day.key($0)) }))
         }
         if !extras.heatDays.isEmpty {
             out.append(Factor(id: "heat", title: String(localized: "Sauna or steam"), icon: "flame.fill",
