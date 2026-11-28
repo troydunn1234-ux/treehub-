@@ -320,7 +320,7 @@ struct SuppEditSheet: View {
             Text(Self.weekdayShort[w - 1]).font(Ember.font(15, .heavy))
                 .foregroundStyle(on ? Color.white : Ember.cream)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(on ? Ember.fire : Ember.card, in: Circle())
+                .background { if on { Circle().fill(Ember.fire) } else { Circle().fill(Ember.card) } }
         }
         .buttonStyle(Squish())
         .accessibilityLabel(Self.weekdayFull[w - 1])

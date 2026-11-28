@@ -113,7 +113,7 @@ struct StackLogSheet: View {
             }
             .foregroundStyle(on ? Color.white : Ember.cream)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(on ? Ember.fire : Ember.card, in: shape)
+            .background { if on { shape.fill(Ember.fire) } else { shape.fill(Ember.card) } }
             .overlay(shape.strokeBorder(on ? Color.clear : Ember.line))
         }
         .buttonStyle(Squish())
