@@ -290,22 +290,7 @@ struct SuppEditSheet: View {
             }
             if rule == .weekdays {
                 HStack(spacing: 6) {
-                    let symbols = Calendar(identifier: .gregorian).veryShortWeekdaySymbols
-                    let full = Calendar(identifier: .gregorian).weekdaySymbols
-                    ForEach(1...7, id: \.self) { w in
-                        let on = weekdays.contains(w)
-                        Button {
-                            if on { weekdays.remove(w) } else { weekdays.insert(w) }
-                        } label: {
-                            Text(symbols[w - 1]).font(Ember.font(15, .heavy))
-                                .foregroundStyle(on ? Color.white : Ember.cream)
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                                .background(on ? Ember.fire : Ember.card, in: Circle())
-                        }
-                        .buttonStyle(Squish())
-                        .accessibilityLabel(full[w - 1])
-                        .accessibilityAddTraits(on ? .isSelected : [])
-                    }
+                    ForEach(Array(1...7), id: \.self) { (w: Int) in weekdayButton(w) }
                 }
                 .sensoryFeedback(.selection, trigger: weekdays)
             }
@@ -320,6 +305,41 @@ struct SuppEditSheet: View {
                 Text(hasStart ? "Counted from the start date." : "Counted from the day it's added. Set a start date under More options to pick the first day.")
                     .font(Ember.font(12, .regular)).foregroundStyle(Ember.dim)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private static let weekdayShort = Calendar(identifier: .gregorian).veryShortWeekdaySymbols
+    private static let weekdayFull = Calendar(identifier: .gregorian).weekdaySymbols
+
+    private func weekdayButton(_ w: Int) -> some View {
+        let on = weekdays.contains(w)
+        return Button {
+            if on { weekdays.remove(w) } else { weekdays.insert(w) }
+        } label: {
+            Text(Self.weekdayShort[w - 1]).font(Ember.font(15, .heavy))
+                .foregroundStyle(on ? Color.white : Ember.cream)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(on ? Ember.fire : Ember.card, in: Circle())
+        }
+        .buttonStyle(Squish())
+        .accessibilityLabel(Self.weekdayFull[w - 1])
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    private var emojiRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(emojis, id: \.self) { e in
+                    Button { emoji = e; UISelectionFeedbackGenerator().selectionChanged() } label: {
+                        Text(e).font(.system(size: 26)).padding(8)
+                            .background(emoji == e ? Ember.orange.opacity(0.3) : Ember.card,
+                                        in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(e)
+                    .accessibilityAddTraits(emoji == e ? .isSelected : [])
+                }
             }
         }
     }

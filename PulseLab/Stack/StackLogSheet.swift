@@ -78,36 +78,47 @@ struct StackLogSheet: View {
         let last = InjectionSite.lastUsed(history: history)
         return field("SITE (OPTIONAL)") {
             VStack(alignment: .leading, spacing: 12) {
-                if let last {
-                    Label {
-                        Text("Last used: \(last.site.label), \(last.at.formatted(.relative(presentation: .named))) · next in rotation: \(suggested.label)")
-                            .fixedSize(horizontal: false, vertical: true)
-                    } icon: { Image(systemName: "arrow.triangle.2.circlepath") }
-                        .font(Ember.font(13, .medium)).foregroundStyle(Ember.dim)
-                }
+                if let last { lastUsedHint(last.site, last.at, suggested) }
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-                    ForEach(InjectionSite.allCases) { s in
-                        let on = site == s
-                        Button { site = on ? nil : s } label: {
-                            HStack(spacing: 6) {
-                                Text(s.label).font(Ember.font(15, .bold))
-                                if s == suggested && last != nil && !on {
-                                    Circle().fill(Ember.orange).frame(width: 6, height: 6).accessibilityHidden(true)
-                                }
-                            }
-                            .foregroundStyle(on ? Color.white : Ember.cream)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(on ? Ember.fire : Ember.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(on ? Color.clear : Ember.line))
-                        }
-                        .buttonStyle(Squish())
-                        .accessibilityAddTraits(on ? .isSelected : [])
-                        .accessibilityHint(s == suggested && last != nil ? "Used longest ago" : "")
+                    ForEach(InjectionSite.allCases) { (s: InjectionSite) in
+                        siteButton(s, suggested: last != nil && s == suggested)
                     }
                 }
                 .sensoryFeedback(.selection, trigger: site)
             }
         }
+    }
+
+    private func lastUsedHint(_ used: InjectionSite, _ when: Date, _ next: InjectionSite) -> some View {
+        let ago = when.formatted(.relative(presentation: .named))
+        return Label {
+            Text("Last used: \(used.label), \(ago) · next in rotation: \(next.label)")
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "arrow.triangle.2.circlepath")
+        }
+        .font(Ember.font(13, .medium))
+        .foregroundStyle(Ember.dim)
+    }
+
+    private func siteButton(_ s: InjectionSite, suggested: Bool) -> some View {
+        let on = site == s
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return Button { site = on ? nil : s } label: {
+            HStack(spacing: 6) {
+                Text(s.label).font(Ember.font(15, .bold))
+                if suggested && !on {
+                    Circle().fill(Ember.orange).frame(width: 6, height: 6).accessibilityHidden(true)
+                }
+            }
+            .foregroundStyle(on ? Color.white : Ember.cream)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(on ? Ember.fire : Ember.card, in: shape)
+            .overlay(shape.strokeBorder(on ? Color.clear : Ember.line))
+        }
+        .buttonStyle(Squish())
+        .accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityHint(suggested ? Text("Used longest ago") : Text(""))
     }
 
     private func field<C: View>(_ label: LocalizedStringKey, @ViewBuilder _ content: () -> C) -> some View {

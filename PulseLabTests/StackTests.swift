@@ -140,7 +140,7 @@ final class StackTests: XCTestCase {
     func testSiteRotationSuggestsTheOneUsedLongestAgo() {
         XCTAssertEqual(InjectionSite.suggestion(history: []), .abdomenL)
         let now = Date()
-        XCTAssertEqual(InjectionSite.suggestion(history: [(.abdomenL, now)]), .abdomenR)
+        XCTAssertEqual(InjectionSite.suggestion(history: [(site: InjectionSite.abdomenL, at: now)]), .abdomenR)
         var all = InjectionSite.allCases.enumerated().map { (site: $0.element, at: now.addingTimeInterval(Double($0.offset) * 86_400)) }
         XCTAssertEqual(InjectionSite.suggestion(history: all), .abdomenL)
         all.append((site: .abdomenL, at: now.addingTimeInterval(30 * 86_400)))
