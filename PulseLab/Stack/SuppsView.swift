@@ -60,11 +60,11 @@ struct SuppsView: View {
                     if supps.isEmpty { emptyState } else {
                         progressCard(ix, due: due)
                         weekDots(ix)
-                        StackInsightsCard(supps: supps, doses: doses)
                         InsightsButton()
                         if due.isEmpty { nothingDue }
                         ForEach(SuppTime.allCases) { time in group(time, items: due, ix) }
                         if !notDue.isEmpty { notDueSection(notDue, ix) }
+                        StackInsightsCard(supps: supps, doses: doses)
                     }
                 }
                 .padding(.horizontal, 20)
