@@ -28,8 +28,8 @@ struct HugDraft {
     var moodBefore = 0
     var moodAfter = 0
     var notes = ""
-    var exercise = "Tranquility"
-    var durationMin: Double? = 12
+    var exercise = ""                 // breathwork is opt-in: nothing is filled in by default
+    var durationMin: Double? = nil
     var avgHR: Double? = nil
     var minHR: Double? = nil
     var maxHR: Double? = nil
@@ -165,6 +165,8 @@ struct HugLogView: View {
     /// Sessions linked automatically on open (around "now"), and the length they set: a photo taken at another
     /// time replaces them, and drops them when nothing is near the photo's time.
     @State private var autoLinked = false
+    /// Breathwork is opt-in for a new hug (Watch hugs always carry it). Off = nothing is pulled from Health.
+    @State private var logBreath = false
     @State private var autoMinutes: Double? = nil
     /// Sessions chosen in the picker, or the saved list of the hug being edited: "Refresh from Apple Watch" only
     /// refreshes their data and never swaps them for whatever is near.
@@ -516,6 +518,16 @@ struct HugLogView: View {
 
     private var breathCard: some View {
         section("Breathwork & heart", symbol: "wind") {
+            // Opt-in: nothing is filled in until you turn breathwork on for this hug.
+            Toggle(isOn: $logBreath.animation(.snappy)) {
+                Text("Log a breathwork session").font(RB.text(.subheadline, .bold))
+            }
+            .tint(Theme.leaf)
+            if !logBreath {
+                Text("Off for this hug. Turn it on only if you did a breathwork session.")
+                    .font(RB.text(.caption)).foregroundStyle(Theme.textDim)
+            }
+            if logBreath {
             // 1. Linked Still Pointz / Health sessions (EXIF time → multi-select picker)
             VStack(alignment: .leading, spacing: RB.s) {
                 HStack {
@@ -599,6 +611,7 @@ struct HugLogView: View {
                 Text(heartSummary).font(RB.text(.subheadline, .bold)).foregroundStyle(Theme.textDim)
             }
             .tint(Theme.glow)
+            }
         }
     }
 
@@ -746,6 +759,7 @@ struct HugLogView: View {
         if let editing {
             d = HugDraft(editing)
             userLinked = true   // an existing hug keeps its sessions (and its time) unless the picker changes them
+            logBreath = !d.linked.isEmpty || !d.exercise.isEmpty || (d.durationMin ?? 0) > 0 || d.respRate != nil || d.avgHR != nil
             // Older hug (no list yet): show the sessions that overlap its time so they can be kept or changed;
             // refresh the data of the ones already linked.
             Task {
@@ -756,6 +770,7 @@ struct HugLogView: View {
             }
         } else if let watchHug {
             d = HugDraft(watch: watchHug)
+            logBreath = true
             if let preselectTree { selectTree(preselectTree) } else { userPickedTree = true }
             // The tree was chosen in "Hug from Watch — pick tree" ("New tree" included): only fill the pin.
             Task { await useCurrentLocation(autoPickTree: true, pickTree: false) }
@@ -980,6 +995,8 @@ struct HugLogView: View {
 
     private func pullFromHealth(quiet: Bool = false, pickAround: Date? = nil, skipSession: Bool = false, label: String? = nil,
                                 prompt: Bool = true) async {
+        // A new hug only pulls breathwork from Health once it's switched on (never filled in on its own).
+        if editing == nil, !d.fromWatch, !logBreath { return }
         pullToken += 1
         let token = pullToken
         healthBusy = true
@@ -1064,6 +1081,11 @@ struct HugLogView: View {
 
     private func save() {
         hideKeyboard()
+        // New hug with breathwork off: store none of it.
+        if editing == nil, !d.fromWatch, !logBreath {
+            d.linked = []; d.exercise = ""; d.durationMin = nil
+            d.avgHR = nil; d.minHR = nil; d.maxHR = nil; d.respRate = nil
+        }
         let all = hugs
         BreathBark.sync(hugs: all)   // count earlier Breath & Bark days first, so only this hug's shows as new
         let levelBefore = GameEngine.level(for: GameEngine.totalXP(hugs: all, activities: activities))
