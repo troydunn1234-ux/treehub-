@@ -18,6 +18,7 @@ struct GasLogView: View {
 
     @State private var adding = false
     @State private var pasting = false
+    @State private var editing: FillUp?
     @State private var naming = false
     @State private var newName = ""
     @State private var didAutoOpen = false
@@ -63,6 +64,9 @@ struct GasLogView: View {
             }
             .sheet(isPresented: $adding) {
                 AddFillUpView(vehicleID: vehicle?.id)
+            }
+            .sheet(item: $editing) { f in
+                AddFillUpView(vehicleID: f.vehicleID, existing: f)
             }
             .sheet(isPresented: $pasting) {
                 FillUpImportView(vehicleID: vehicle?.id)
@@ -214,8 +218,10 @@ struct GasLogView: View {
                 GlassCard(padding: 0) {
                     VStack(spacing: 0) {
                         ForEach(fills) { f in
-                            fillRow(f)
+                            Button { editing = f } label: { fillRow(f) }
+                                .buttonStyle(.plain)
                                 .contextMenu {
+                                    Button { editing = f } label: { Label("Edit", systemImage: "pencil") }
                                     Button(role: .destructive) { context.delete(f); try? context.save() } label: {
                                         Label("Delete", systemImage: "trash")
                                     }
@@ -289,6 +295,8 @@ enum GasFormat {
 
 struct AddFillUpView: View {
     let vehicleID: UUID?
+    /// The fill-up being edited (nil = a new one).
+    var existing: FillUp? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -301,6 +309,22 @@ struct AddFillUpView: View {
     @State private var full = true
     @State private var finding = false
     @State private var findNote: String?
+    @State private var tripMiles = ""
+
+    init(vehicleID: UUID?, existing: FillUp? = nil) {
+        self.vehicleID = vehicleID
+        self.existing = existing
+        guard let f = existing else { return }
+        _date = State(initialValue: f.date)
+        _gallons = State(initialValue: f.gallons > 0 ? String(f.gallons) : "")
+        _priceMode = State(initialValue: f.total > 0 ? 1 : 0)
+        let p = f.total > 0 ? f.total : f.pricePerGallon
+        _price = State(initialValue: p > 0 ? String(p) : "")
+        _odometer = State(initialValue: f.odometer.map { String(Int($0.rounded())) } ?? "")
+        _station = State(initialValue: f.station)
+        _full = State(initialValue: f.full)
+        _tripMiles = State(initialValue: f.tripMiles.map { String(Int($0.rounded())) } ?? "")
+    }
 
     private func number(_ s: String) -> Double? {
         let f = NumberFormatter(); f.numberStyle = .decimal
@@ -331,6 +355,11 @@ struct AddFillUpView: View {
                     Text("Without the odometer, Roamr uses the drives it recorded since your last full fill-up.")
                 }
                 Section {
+                    TextField("Miles on this tank (optional)", text: $tripMiles).keyboardType(.decimalPad)
+                } footer: {
+                    Text("Add the miles you got when the tank ran empty. Roamr uses them for this tank's MPG.")
+                }
+                Section {
                     TextField("Station (optional)", text: $station)
                     Button { findStation() } label: {
                         HStack {
@@ -345,7 +374,7 @@ struct AddFillUpView: View {
             }
             .scrollContentBackground(.hidden)
             .background(Theme.forestDeep.ignoresSafeArea())
-            .navigationTitle(Text("Log a fill-up"))
+            .navigationTitle(Text(existing == nil ? "Log a fill-up" : "Edit fill-up"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
@@ -358,10 +387,23 @@ struct AddFillUpView: View {
     private func save() {
         let g = number(gallons) ?? 0
         let p = number(price) ?? 0
-        let f = FillUp(vehicleID: vehicleID, date: date, gallons: g,
-                       pricePerGallon: priceMode == 0 ? p : 0, total: priceMode == 1 ? p : 0,
-                       odometer: number(odometer), station: station.trimmingCharacters(in: .whitespaces), full: full)
-        context.insert(f)
+        let trip = number(tripMiles).flatMap { $0 > 0 ? $0 : nil }
+        if let f = existing {
+            f.date = date
+            f.gallons = g
+            f.pricePerGallon = priceMode == 0 ? p : 0
+            f.total = priceMode == 1 ? p : 0
+            f.odometer = number(odometer)
+            f.station = station.trimmingCharacters(in: .whitespaces)
+            f.full = full
+            f.tripMiles = trip
+        } else {
+            let f = FillUp(vehicleID: vehicleID, date: date, gallons: g,
+                           pricePerGallon: priceMode == 0 ? p : 0, total: priceMode == 1 ? p : 0,
+                           odometer: number(odometer), station: station.trimmingCharacters(in: .whitespaces), full: full)
+            f.tripMiles = trip
+            context.insert(f)
+        }
         try? context.save()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         dismiss()
