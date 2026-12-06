@@ -192,6 +192,11 @@ final class WhoopAuth: NSObject, ASWebAuthenticationPresentationContextProviding
             if form["grant_type"] == "refresh_token", Self.refreshTokenIsDead(status: code, error: json?["error"] as? String) {
                 disconnect()
             }
+            let err = json?["error"] as? String
+            if form["grant_type"] == "refresh_token", err == "invalid_request" || err == "invalid_grant" || code == 401 {
+                // The saved WHOOP sign-in can't be renewed. Say what to do instead of WHOOP's raw OAuth text.
+                throw AuthError.tokenFailed("your sign-in expired. In Settings → WHOOP, tap Disconnect, then Connect WHOOP again.")
+            }
             let msg = json.flatMap { ($0["error_description"] as? String) ?? ($0["error"] as? String) } ?? "HTTP \(code)"
             throw AuthError.tokenFailed(msg)
         }
