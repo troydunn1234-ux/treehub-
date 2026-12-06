@@ -273,6 +273,7 @@ final class LabStore {
 
     func refresh(_ trigger: Trigger = .user) async {
         if Self.isDemo { loadDemo(); return }
+        Task { await OuraStore.shared.refresh() }
         guard !loading else {
             if trigger == .observer { pendingPass = true }
             return

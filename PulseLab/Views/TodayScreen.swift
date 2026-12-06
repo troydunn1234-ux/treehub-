@@ -15,6 +15,8 @@ struct TodayScreen: View {
         let watchBPM = store.reading(.watch, \.rhr, recent: "rhr")?.value
         let whoopBPM = store.reading(.whoop, \.rhr, manual: .rhr)?.value
         LabScroll(kicker: Date().formatted(.dateTime.weekday(.wide).month().day()), title: "Today") {
+            // 0 · Oura, front and centre (only once Oura is connected).
+            OuraHero()
             // 1 · The hero: where Watch and WHOOP agree and split today, in plain words.
             AgreementCard(agreement: agreement, restingBPM: Stats.mean([watchBPM, whoopBPM].compactMap { $0 }),
                           scanning: store.loading && agreement.compared == 0,
