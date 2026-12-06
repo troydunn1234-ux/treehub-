@@ -68,6 +68,7 @@ struct OuraConnectView: View {
             try await OuraAuth.shared.connect()
             connected = true
             message = "Connected to Oura."
+            await OuraStore.shared.refresh()
         } catch {
             message = error.localizedDescription
         }
@@ -75,6 +76,7 @@ struct OuraConnectView: View {
 
     private func disconnect() {
         OuraAuth.shared.disconnect()
+        OuraStore.shared.clear()
         connected = false
         message = "Disconnected. Your keys are still saved."
     }
