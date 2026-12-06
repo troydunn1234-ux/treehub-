@@ -28,6 +28,9 @@ struct SettingsScreen: View {
             LabPanel {
                 WhoopConnectView(accent: Lab.whoop)
             }
+            LabPanel {
+                OuraConnectView()
+            }
             morningBriefing
             whoopByHand
             if CloudSync.built { iCloud }

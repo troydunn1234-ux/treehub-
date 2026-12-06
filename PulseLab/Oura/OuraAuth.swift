@@ -39,9 +39,26 @@ final class OuraAuth: NSObject, ASWebAuthenticationPresentationContextProviding 
         let v = (Bundle.main.object(forInfoDictionaryKey: key) as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return v.isEmpty || v.hasPrefix("$(") ? nil : v
     }
-    static var clientID: String? { bundled("OuraClientID") }
-    static var clientSecret: String? { bundled("OuraClientSecret") }
-    static var isConfigured: Bool { clientID != nil && clientSecret != nil }
+    static var bundledClientID: String? { bundled("OuraClientID") }
+    static var bundledClientSecret: String? { bundled("OuraClientSecret") }
+
+    /// Keys pasted into the app (Settings → Oura). Kept only in this iPhone's Keychain.
+    var pastedClientID: String? {
+        get { OuraKeychain.get("pastedID") }
+        set { OuraKeychain.set(newValue, for: "pastedID") }
+    }
+    var pastedClientSecret: String? {
+        get { OuraKeychain.get("pastedSecret") }
+        set { OuraKeychain.set(newValue, for: "pastedSecret") }
+    }
+
+    /// Build settings first, then the keys pasted into the app.
+    var credentials: (id: String, secret: String)? {
+        if let id = Self.bundledClientID, let secret = Self.bundledClientSecret { return (id, secret) }
+        if let id = pastedClientID, let secret = pastedClientSecret, !id.isEmpty, !secret.isEmpty { return (id, secret) }
+        return nil
+    }
+    var isConfigured: Bool { credentials != nil }
 
     var isConnected: Bool { OuraKeychain.get("refreshToken") != nil }
 
@@ -50,7 +67,8 @@ final class OuraAuth: NSObject, ASWebAuthenticationPresentationContextProviding 
     // MARK: sign in
 
     func connect() async throws {
-        guard let id = Self.clientID, let secret = Self.clientSecret else { throw AuthError.missingCredentials }
+        guard let creds = credentials else { throw AuthError.missingCredentials }
+        let id = creds.id, secret = creds.secret
         let state = UUID().uuidString
         var comps = URLComponents(string: Self.authorizeURL)!
         comps.queryItems = [
@@ -109,9 +127,10 @@ final class OuraAuth: NSObject, ASWebAuthenticationPresentationContextProviding 
            exp - Date().timeIntervalSince1970 > 300 {
             return token
         }
-        guard let refresh = OuraKeychain.get("refreshToken"), let id = Self.clientID, let secret = Self.clientSecret else {
+        guard let refresh = OuraKeychain.get("refreshToken"), let creds = credentials else {
             throw AuthError.notConnected
         }
+        let id = creds.id, secret = creds.secret
         try await requestToken([
             "grant_type": "refresh_token",
             "refresh_token": refresh,
