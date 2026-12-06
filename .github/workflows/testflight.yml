@@ -109,6 +109,8 @@ jobs:
           # Pulse Lab's WHOOP API app keys (developer-dashboard.whoop.com). Empty = WHOOP connect shows "not set up yet".
           WHOOP_ID: ${{ secrets.WHOOP_CLIENT_ID }}
           WHOOP_SECRET: ${{ secrets.WHOOP_CLIENT_SECRET }}
+          OURA_ID: ${{ secrets.OURA_CLIENT_ID }}
+          OURA_SECRET: ${{ secrets.OURA_CLIENT_SECRET }}
         run: |
           # Minutes since 2026-01-01: always higher than any earlier build (run_number restarts at 1 for builds
           # shipped through "Ship several apps"), so TestFlight always treats the newest upload as the latest.
@@ -130,6 +132,8 @@ jobs:
               CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
               WHOOP_CLIENT_ID="$WHOOP_ID" \
               WHOOP_CLIENT_SECRET="$WHOOP_SECRET" \
+              OURA_CLIENT_ID="$OURA_ID" \
+              OURA_CLIENT_SECRET="$OURA_SECRET" \
               | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
           }
           archive

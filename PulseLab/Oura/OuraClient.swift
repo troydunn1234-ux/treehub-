@@ -1,0 +1,103 @@
+// Reads Oura's daily readiness, sleep score and overnight HRV / resting heart rate (Oura API v2).
+// Nothing is sent anywhere except Oura's own API.
+
+import Foundation
+
+@MainActor
+final class OuraClient {
+    static let shared = OuraClient()
+
+    private static let base = URL(string: "https://api.ouraring.com/v2/usercollection/")!
+
+    struct DayScore: Identifiable, Equatable {
+        var id: String { day }
+        let day: String      // yyyy-MM-dd, as Oura reports it
+        let score: Double?
+    }
+
+    struct NightVitals: Identifiable, Equatable {
+        var id: String { day }
+        let day: String
+        let hrv: Double?          // average HRV over the sleep period (ms)
+        let restingHR: Double?    // lowest heart rate over the sleep period (bpm)
+    }
+
+    enum ClientError: LocalizedError {
+        case http(Int)
+        var errorDescription: String? {
+            switch self {
+            case .http(let code): return "Oura returned an error (\(code)). Try again later."
+            }
+        }
+    }
+
+    private struct Page<T: Decodable>: Decodable {
+        let data: [T]
+        let next_token: String?
+    }
+
+    private struct ScoreRow: Decodable { let day: String; let score: Double? }
+
+    private struct SleepRow: Decodable {
+        let day: String
+        let average_hrv: Double?
+        let lowest_heart_rate: Double?
+        let type: String?
+    }
+
+    /// Daily readiness score for the date range (inclusive).
+    func readiness(from start: Date, to end: Date) async throws -> [DayScore] {
+        try await fetch("daily_readiness", from: start, to: end, as: ScoreRow.self)
+            .map { DayScore(day: $0.day, score: $0.score) }
+    }
+
+    /// Daily sleep score for the date range (inclusive).
+    func sleepScore(from start: Date, to end: Date) async throws -> [DayScore] {
+        try await fetch("daily_sleep", from: start, to: end, as: ScoreRow.self)
+            .map { DayScore(day: $0.day, score: $0.score) }
+    }
+
+    /// HRV and resting heart rate from the main overnight sleep (naps skipped).
+    func nightVitals(from start: Date, to end: Date) async throws -> [NightVitals] {
+        try await fetch("sleep", from: start, to: end, as: SleepRow.self)
+            .filter { ($0.type ?? "long_sleep") == "long_sleep" }
+            .map { NightVitals(day: $0.day, hrv: $0.average_hrv, restingHR: $0.lowest_heart_rate) }
+    }
+
+    // MARK: request
+
+    private func fetch<T: Decodable>(_ path: String, from start: Date, to end: Date, as: T.Type) async throws -> [T] {
+        let token = try await OuraAuth.shared.validAccessToken()
+        let fmt = DateFormatter()
+        fmt.calendar = Calendar(identifier: .gregorian)
+        fmt.timeZone = .current
+        fmt.dateFormat = "yyyy-MM-dd"
+
+        var comps = URLComponents(url: Self.base.appendingPathComponent(path), resolvingAgainstBaseURL: false)!
+        // Oura's end_date is exclusive, so ask for one day past the end.
+        let endPlusOne = Calendar.current.date(byAdding: .day, value: 1, to: end) ?? end
+        comps.queryItems = [
+            URLQueryItem(name: "start_date", value: fmt.string(from: start)),
+            URLQueryItem(name: "end_date", value: fmt.string(from: endPlusOne)),
+        ]
+
+        var all: [T] = []
+        var nextToken: String?
+        repeat {
+            var pageComps = comps
+            if let nextToken {
+                pageComps.queryItems = (comps.queryItems ?? []) + [URLQueryItem(name: "next_token", value: nextToken)]
+            }
+            var req = URLRequest(url: pageComps.url!)
+            req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            let (data, resp) = try await URLSession.shared.data(for: req)
+            guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+                throw ClientError.http((resp as? HTTPURLResponse)?.statusCode ?? 0)
+            }
+            let page = try JSONDecoder().decode(Page<T>.self, from: data)
+            all += page.data
+            nextToken = page.next_token
+        } while nextToken != nil
+        return all
+    }
+}

@@ -348,6 +348,8 @@ targets:
           - roamr
         WhoopClientID: "$(WHOOP_CLIENT_ID)"
         WhoopClientSecret: "$(WHOOP_CLIENT_SECRET)"
+        OuraClientID: "$(OURA_CLIENT_ID)"
+        OuraClientSecret: "$(OURA_CLIENT_SECRET)"
         BGTaskSchedulerPermittedIdentifiers:
           - com.troydunn.pulselab.refresh
         UIBackgroundModes:
@@ -367,6 +369,8 @@ targets:
         # Filled from GitHub secrets at build time (testflight.yml); empty locally.
         WHOOP_CLIENT_ID: ""
         WHOOP_CLIENT_SECRET: ""
+        OURA_CLIENT_ID: ""
+        OURA_CLIENT_SECRET: ""
   # Still Point: meditation & breath guide (Apple Watch first, iPhone companion)
   StillPoint:
     type: application
