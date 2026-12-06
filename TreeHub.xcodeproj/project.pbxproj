@@ -28,6 +28,7 @@
 		0CA2EE4F1E9A02AA91667BD6 /* StackDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F91326D24549A0EE9F6EF66C /* StackDemo.swift */; };
 		0D14D9871B6DF6BBE10D81BD /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E7D1356578EF1D8088AE9FD3 /* InfoPlist.xcstrings */; };
 		0D4392328898D0EF8954C8BF /* LiveAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98D314E35365B34A5FCA998 /* LiveAvatar.swift */; };
+		0D8CA4E4EC9DDABA77D96E57 /* OuraStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0CE8B04645F2B69DB03B7E8 /* OuraStore.swift */; };
 		0DE9C2140B1C4C73CBF77CC2 /* LifetimeStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F1C399DA9139A1BAC30305 /* LifetimeStatsView.swift */; };
 		0E1AC3AC4757AE333660FC6B /* StackInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA9CF0D69CC3492C8B9E4C8 /* StackInsights.swift */; };
 		0E72A3154326BCB75F54776C /* HomeRemoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013E437F1C75C11D572EFDD8 /* HomeRemoteWidget.swift */; };
@@ -401,6 +402,7 @@
 		CDB6BBD0D1114DF62D5B2E7B /* MoreApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0213D1D06AA548F917C97D90 /* MoreApps.swift */; };
 		CE1F7B09BCB7B4B111D7CB6B /* OrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A837FD17A5F7706AAADB8F /* OrbView.swift */; };
 		CE71E6DB5ADB0A55F20E91A7 /* PulseLabActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9572EC87D3D367092BD592 /* PulseLabActions.swift */; };
+		CEE9106E08CD1588BB8C5FA1 /* OuraHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = C68EFAAEC19F7163A00C639D /* OuraHero.swift */; };
 		CFA54D924BB2CD6CAB7E8075 /* SleepMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78FBAEECC4015C014672581 /* SleepMath.swift */; };
 		CFF58AC8691E559260B109FE /* SleepTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7F4CB515BE419F18746A19 /* SleepTimer.swift */; };
 		D04D349EB3E6F2233F141934 /* VizioController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE4084D298272631FD28332D /* VizioController.swift */; };
@@ -1162,6 +1164,7 @@
 		AEE36C7584CE358A1400B2C5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AFC9F31545C8F7A023DF8BD9 /* CompareScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareScreen.swift; sourceTree = "<group>"; };
 		B04458D4B97E3EAD401DC3D0 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		B0CE8B04645F2B69DB03B7E8 /* OuraStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OuraStore.swift; sourceTree = "<group>"; };
 		B15393ED5B6CA0D3685DA188 /* WatchHeat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHeat.swift; sourceTree = "<group>"; };
 		B15A05406A2BE6602AD1AF72 /* Versus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Versus.swift; sourceTree = "<group>"; };
 		B1E07E1EF1FCDBCB037556A4 /* ReviewNudge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewNudge.swift; sourceTree = "<group>"; };
@@ -1199,6 +1202,7 @@
 		C50E01FE8A1C5654C6FE083F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C5BEB3688AC774B44A38DF1D /* StillPoint.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StillPoint.entitlements; sourceTree = "<group>"; };
 		C62D8F1DE137F76D14BFBA78 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		C68EFAAEC19F7163A00C639D /* OuraHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OuraHero.swift; sourceTree = "<group>"; };
 		C6F9AD82E3E3A8F082474372 /* WhoopManual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhoopManual.swift; sourceTree = "<group>"; };
 		C7AA8CFD0F0A3339F71DE301 /* Lab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lab.swift; sourceTree = "<group>"; };
 		C8168E3281B153B83EF66121 /* SpeedRepair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedRepair.swift; sourceTree = "<group>"; };
@@ -1311,6 +1315,8 @@
 				A209A8DCC257D2F656E358A7 /* OuraAuth.swift */,
 				57F9734E591A727C3C887703 /* OuraClient.swift */,
 				073CAB38FCFA0AEA35CD09CF /* OuraConnectView.swift */,
+				C68EFAAEC19F7163A00C639D /* OuraHero.swift */,
+				B0CE8B04645F2B69DB03B7E8 /* OuraStore.swift */,
 			);
 			path = Oura;
 			sourceTree = "<group>";
@@ -3404,6 +3410,8 @@
 				FA05724752680A4B9604F70E /* OuraAuth.swift in Sources */,
 				F972A67E1450D75288D5A8D6 /* OuraClient.swift in Sources */,
 				C5B0F6D36081DDB4AEEC275C /* OuraConnectView.swift in Sources */,
+				CEE9106E08CD1588BB8C5FA1 /* OuraHero.swift in Sources */,
+				0D8CA4E4EC9DDABA77D96E57 /* OuraStore.swift in Sources */,
 				C9321EF45A195B6A09FE4705 /* PaywallView.swift in Sources */,
 				5BA6E1BBCD56E60AE7BBA865 /* PlansView.swift in Sources */,
 				BDFEE9365C64C4A18E6FBE88 /* Polish.swift in Sources */,
