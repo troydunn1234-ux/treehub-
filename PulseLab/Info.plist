@@ -87,5 +87,9 @@
 	<string>$(WHOOP_CLIENT_ID)</string>
 	<key>WhoopClientSecret</key>
 	<string>$(WHOOP_CLIENT_SECRET)</string>
+	<key>OuraClientID</key>
+	<string>$(OURA_CLIENT_ID)</string>
+	<key>OuraClientSecret</key>
+	<string>$(OURA_CLIENT_SECRET)</string>
 </dict>
 </plist>
