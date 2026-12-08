@@ -46,7 +46,7 @@ struct NatureScene: View {
 
             // Stars.
             if pal.stars > 0.01 {
-                var rng = SeededRandom(seed: 7)
+                var rng = SceneRandom(seed: 7)
                 for i in 0..<140 {
                     let x = rng.next() * w, y = rng.next() * horizon * 0.95
                     let r = 0.4 + rng.next() * 1.1
@@ -221,7 +221,7 @@ private enum Noise {
     }
 }
 
-private struct SeededRandom {
+private struct SceneRandom {
     var state: UInt64
     init(seed: UInt64) { state = seed &* 0x2545F4914F6CDD1D | 1 }
     mutating func next() -> Double {
