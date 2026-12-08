@@ -16,6 +16,8 @@ final class OuraStore {
         var sleep: Double?
         var hrv: Double?
         var restingHR: Double?
+        var asleepHours: Double?
+        var resp: Double?
     }
 
     private(set) var days: [Day] = []
@@ -28,6 +30,13 @@ final class OuraStore {
     /// Today's row, or the latest one when Oura hasn't scored today yet.
     var latest: Day? { days.last }
     var isToday: Bool { latest?.day == Self.key(Date()) }
+
+    /// Oura's newest row if it's from today or yesterday (older numbers are not shown as current).
+    var recent: Day? {
+        guard let l = latest else { return nil }
+        let y = Self.key(Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date())
+        return l.day >= y ? l : nil
+    }
 
     private static let cacheKey = "oura.days.v1"
     private static let syncKey = "oura.lastSync.v1"
@@ -54,7 +63,8 @@ final class OuraStore {
             func row(_ k: String) -> Day { byDay[k] ?? Day(day: k) }
             for x in ready { var d = row(x.day); d.readiness = x.score; byDay[x.day] = d }
             for x in sleep { var d = row(x.day); d.sleep = x.score; byDay[x.day] = d }
-            for x in vitals { var d = row(x.day); d.hrv = x.hrv ?? d.hrv; d.restingHR = x.restingHR ?? d.restingHR; byDay[x.day] = d }
+            for x in vitals { var d = row(x.day); d.hrv = x.hrv ?? d.hrv; d.restingHR = x.restingHR ?? d.restingHR
+                d.asleepHours = x.asleepHours ?? d.asleepHours; d.resp = x.resp ?? d.resp; byDay[x.day] = d }
             days = byDay.values.sorted { $0.day < $1.day }
             lastSync = Date()
             error = nil

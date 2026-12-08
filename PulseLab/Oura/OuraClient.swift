@@ -20,6 +20,8 @@ final class OuraClient {
         let day: String
         let hrv: Double?          // average HRV over the sleep period (ms)
         let restingHR: Double?    // lowest heart rate over the sleep period (bpm)
+        var asleepHours: Double? = nil
+        var resp: Double? = nil   // average breaths per minute
     }
 
     enum ClientError: LocalizedError {
@@ -42,6 +44,8 @@ final class OuraClient {
         let day: String
         let average_hrv: Double?
         let lowest_heart_rate: Double?
+        let total_sleep_duration: Double?
+        let average_breath: Double?
         let type: String?
     }
 
@@ -61,7 +65,8 @@ final class OuraClient {
     func nightVitals(from start: Date, to end: Date) async throws -> [NightVitals] {
         try await fetch("sleep", from: start, to: end, as: SleepRow.self)
             .filter { ($0.type ?? "long_sleep") == "long_sleep" }
-            .map { NightVitals(day: $0.day, hrv: $0.average_hrv, restingHR: $0.lowest_heart_rate) }
+            .map { NightVitals(day: $0.day, hrv: $0.average_hrv, restingHR: $0.lowest_heart_rate,
+                              asleepHours: $0.total_sleep_duration.map { $0 / 3600 }, resp: $0.average_breath) }
     }
 
     // MARK: request

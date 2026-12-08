@@ -10,43 +10,17 @@ struct TodayScreen: View {
 
     var body: some View {
         let notes = Insights.build(store)
-        let streak = Insights.streak(store)
-        let agreement = TodayAgreement.build(store)
-        let watchBPM = store.reading(.watch, \.rhr, recent: "rhr")?.value
-        let whoopBPM = store.reading(.whoop, \.rhr, manual: .rhr)?.value
+        let oura = OuraStore.shared.recent
         LabScroll(kicker: Date().formatted(.dateTime.weekday(.wide).month().day()), title: "Today") {
-            // 0 · Oura, front and centre (only once Oura is connected).
-            OuraHero()
-            // 1 · The hero: where Watch and WHOOP agree and split today, in plain words.
-            AgreementCard(agreement: agreement, restingBPM: Stats.mean([watchBPM, whoopBPM].compactMap { $0 }),
-                          scanning: store.loading && agreement.compared == 0,
-                          onOpen: { openDetail($0) },
-                          onLogWhoop: { store.logWhoop = LogWhoopRequest() },
-                          onFaceOff: openVS)
-            // 2 · How ready you are: both scores, then the morning read.
-            ReadyDuelCard(readiness: store.readinessToday, recovery: store.recoveryToday,
-                          sleepHours: lastNightHours, fromYesterday: store.readinessUsesYesterday,
-                          onReadiness: { openDetail(.readiness) },
-                          onRecovery: { openDetail(.recovery) },
-                          action: openVS)
-            BriefingCard()
+            // 1 · How ready you are, from every tracker that scored you.
+            ReadyHero(scores: Trio(watch: store.readinessToday, whoop: store.recoveryToday, oura: oura?.readiness))
+            // 2 · Every stat in one table; each shows only the trackers that have it.
+            TrioTable(rows: trioRows(oura), onOpen: { openDetail($0) })
+            allStatsButton
             LogWhoopCard()
-            // 3 · Every number, side by side.
-            numbersHeader
-            headToHead
-            quickTiles
-            sleepDuel
-            if streak >= 2 { StreakChip(days: streak) }
-            RivalryHero(rounds: Rivalry.rounds(store),
-                        watchBPM: watchBPM, whoopBPM: whoopBPM,
-                        readiness: store.readinessToday, recovery: store.recoveryToday,
-                        note: gaugeNote, showGauges: false)
-            sparkCard
-            // 4 · What the lab noticed.
+            // 3 · What the lab noticed.
             LabNotesCard(insights: notes)
-            InsightsButton()
-            ShareVSButton()
-            // 5 · Calmer, last: calm minutes, walks and recovery from the other apps (hidden without them).
+            // 4 · Calmer, last: the other apps (hidden without them).
             acrossApps
             if !store.whoopConnected { whoopNudge }
         }
@@ -56,6 +30,63 @@ struct TodayScreen: View {
         .sheet(item: $statSheet) { def in
             StatDetailSheet(def: def).environment(store).presentationBackground(Lab.bg)
         }
+    }
+
+    private func trioRows(_ oura: OuraStore.Day?) -> [TrioRow] {
+        func sleep(_ s: Source) -> Double? {
+            guard let n = store.lastNight(s), n.night >= Date().dayStart.adding(days: -1) else { return nil }
+            return n.asleepMin / 60
+        }
+        return [
+            TrioRow(id: "sleep", title: "Sleep", unit: "last night", symbol: "moon.fill",
+                    values: Trio(watch: sleep(.watch), whoop: sleep(.whoop), oura: oura?.asleepHours),
+                    format: TrioRow.hours, metric: .sleep),
+            TrioRow(id: "sleepScore", title: "Sleep score", unit: "out of 100", symbol: "bed.double.fill",
+                    values: Trio(oura: oura?.sleep)),
+            TrioRow(id: "rhr", title: "Resting heart rate", unit: "bpm", symbol: "heart.fill",
+                    values: Trio(watch: store.reading(.watch, \.rhr, recent: "rhr")?.value,
+                                 whoop: store.reading(.whoop, \.rhr, manual: .rhr)?.value,
+                                 oura: oura?.restingHR), metric: .rhr),
+            TrioRow(id: "hrv", title: "HRV", unit: "ms", symbol: "waveform.path.ecg",
+                    values: Trio(watch: store.reading(.watch, \.hrv, recent: "hrv")?.value,
+                                 whoop: store.reading(.whoop, \.hrv, manual: .hrv)?.value,
+                                 oura: oura?.hrv),
+                    note: "ms · Watch uses SDNN, WHOOP and Oura RMSSD", metric: .hrv),
+            TrioRow(id: "resp", title: "Breathing rate", unit: "breaths/min", symbol: "lungs.fill",
+                    values: Trio(watch: store.reading(.watch, \.resp, recent: "resp")?.value,
+                                 whoop: store.reading(.whoop, \.resp, manual: .resp)?.value,
+                                 oura: oura?.resp),
+                    format: { String(format: "%.1f", $0) }, metric: .resp),
+            TrioRow(id: "spo2", title: "Blood oxygen", unit: "%", symbol: "drop.fill",
+                    values: Trio(watch: store.reading(.watch, \.spo2)?.value,
+                                 whoop: store.reading(.whoop, \.spo2)?.value), metric: .spo2),
+            TrioRow(id: "kcal", title: "Calories", unit: "kcal", symbol: "flame.fill",
+                    values: Trio(watch: store.reading(.watch, \.totalKcal)?.value,
+                                 whoop: store.reading(.whoop, \.totalKcal, manual: .kcal)?.value), metric: .calories),
+            TrioRow(id: "steps", title: "Steps", unit: "today", symbol: "figure.walk",
+                    values: Trio(watch: store.reading(.watch, \.steps)?.value,
+                                 whoop: store.reading(.whoop, \.steps, manual: .steps)?.value),
+                    format: { $0.formatted(.number.precision(.fractionLength(0))) }, metric: .steps),
+            TrioRow(id: "strain", title: "Strain", unit: "WHOOP day strain", symbol: "bolt.fill",
+                    values: Trio(whoop: store.reading(.whoop, \.strain)?.value),
+                    format: { String(format: "%.1f", $0) }),
+        ]
+    }
+
+    private var allStatsButton: some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            showAllData = true
+        } label: {
+            HStack(spacing: 4) {
+                Text("See every stat").font(.subheadline.weight(.semibold))
+                Image(systemName: "chevron.right").font(.caption.weight(.bold))
+            }
+            .foregroundStyle(Lab.text)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressScale())
     }
 
     private func openDetail(_ m: MetricKey) {

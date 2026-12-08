@@ -88,7 +88,7 @@ enum LabTab: String, CaseIterable, Identifiable {
         case .heart: String(localized: "Heart")
         case .activity: String(localized: "Moves")
         case .stack: String(localized: "Stack")
-        case .compare: "VS"
+        case .compare: "Compare"
         case .settings: String(localized: "Settings")
         }
     }
@@ -391,13 +391,13 @@ struct LabScroll<Content: View>: View {
 enum PulseLabPro {
     static let spec = PaywallSpec(
         appName: "Pulse Lab",
-        headline: "Settle it: Watch vs WHOOP.",
+        headline: "Watch, WHOOP and Oura, side by side.",
         tagline: "The full head-to-head lab, 90 days of history and shareable results.",
         tint: Lab.accent, tint2: Lab.whoop,
         features: [
-            .init(icon: "bolt.horizontal.fill", title: "The VS tab", detail: "Day-by-day agreement scores for resting HR, HRV, sleep, SpO₂, respiratory rate, temperature and calories — and who's winning."),
+            .init(icon: "bolt.horizontal.fill", title: "The Compare tab", detail: "Day-by-day agreement for resting HR, HRV, sleep, SpO₂, breathing rate, temperature and calories."),
             .init(icon: "calendar", title: "90-day history", detail: "Trends over three months instead of one, on every screen."),
-            .init(icon: "square.and.arrow.up", title: "Share VS cards", detail: "Post the scoreboard as a clean image."),
+            .init(icon: "square.and.arrow.up", title: "Share cards", detail: "Post your numbers as a clean image."),
             .init(icon: "tablecells", title: "CSV export", detail: "Every number Pulse Lab pulled, for your own spreadsheet."),
         ],
         freeNote: "Today, Sleep, Heart and Moves — with Watch and WHOOP side by side for 30 days — stay free.",

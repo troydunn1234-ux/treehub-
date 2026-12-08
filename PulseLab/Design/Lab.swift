@@ -20,6 +20,8 @@ enum Lab {
     /// Fixed data colours: always Watch = cyan, WHOOP = amber, in every chart, chip and number.
     static let watch = Color(red: 0.25, green: 0.80, blue: 1.00)
     static let whoop = Color(red: 1.00, green: 0.64, blue: 0.20)
+    /// Oura = soft silver-white.
+    static let oura = Color(red: 0.86, green: 0.88, blue: 0.94)
     /// Pulse Lab's accent (buttons, selection, links).
     static let accent = Color(red: 1.00, green: 0.25, blue: 0.36)
     /// Data colour for REM sleep / the sleep category (not used for controls).
