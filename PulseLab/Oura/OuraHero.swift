@@ -99,7 +99,8 @@ struct OuraHero: View {
                 } label: {
                     VStack(spacing: 6) {
                         ZStack {
-                            Circle().fill(.white.opacity(pick == m ? 0.16 : 0.07))
+                            Circle().fill(.ultraThinMaterial).environment(\.colorScheme, .dark).opacity(pick == m ? 1 : 0.6)
+                            Circle().fill(.white.opacity(pick == m ? 0.10 : 0.0))
                             Circle().stroke(.white.opacity(pick == m ? 0.55 : 0.12), lineWidth: 1)
                             VStack(spacing: 2) {
                                 Image(systemName: m.symbol).font(.system(size: 11, weight: .semibold))
@@ -136,13 +137,14 @@ struct OuraHero: View {
                     .font(.system(size: 13, weight: .semibold)).tracking(2.5)
                     .foregroundStyle(.white.opacity(0.85))
                 Text(caption(current))
-                    .font(.subheadline).foregroundStyle(.white.opacity(0.75))
+                    .font(.system(.title3, design: .serif)).foregroundStyle(.white.opacity(0.75))
                     .multilineTextAlignment(.center)
                     .padding(.top, 4)
             }
             .padding(.top, 40)
         }
-        .frame(height: 210)
+        .frame(height: 230)
+        .shadow(color: .black.opacity(0.35), radius: 12, y: 4)
     }
 
     private var week: some View {
@@ -164,15 +166,15 @@ struct OuraHero: View {
         .opacity(last.isEmpty ? 0 : 1)
     }
 
+    /// The live landscape: clearer on high-readiness days, mistier on low ones.
     private var sky: some View {
-        LinearGradient(colors: [Color(red: 0.10, green: 0.20, blue: 0.40),
-                                Color(red: 0.20, green: 0.35, blue: 0.58),
-                                Color(red: 0.10, green: 0.12, blue: 0.20)],
-                       startPoint: .top, endPoint: .bottom)
-            .overlay(
-                RadialGradient(colors: [.white.opacity(0.18), .clear], center: .init(x: 0.5, y: 0.45),
-                               startRadius: 10, endRadius: 220)
-            )
+        NatureScene(clarity: (oura.latest?.readiness ?? 75) / 100)
+            .overlay(LinearGradient(stops: [
+                .init(color: .black.opacity(0.25), location: 0),
+                .init(color: .clear, location: 0.3),
+                .init(color: .black.opacity(0.15), location: 0.6),
+                .init(color: .black.opacity(0.55), location: 1),
+            ], startPoint: .top, endPoint: .bottom))
     }
 
     // MARK: helpers

@@ -133,7 +133,16 @@ struct LabBackground: View {
     var body: some View {
         ZStack {
             Lab.bg
-            LinearGradient(colors: [Color.white.opacity(0.035), .clear], startPoint: .top, endPoint: .center)
+            // The live landscape, calmed so cards and numbers stay easy to read.
+            NatureScene(clarity: 0.8)
+                .saturation(0.85)
+                .opacity(0.9)
+            LinearGradient(stops: [
+                .init(color: Lab.bg.opacity(0.10), location: 0),
+                .init(color: Lab.bg.opacity(0.45), location: 0.35),
+                .init(color: Lab.bg.opacity(0.88), location: 0.7),
+                .init(color: Lab.bg.opacity(0.96), location: 1),
+            ], startPoint: .top, endPoint: .bottom)
         }
         .ignoresSafeArea()
     }
@@ -151,8 +160,15 @@ struct LabPanel<Content: View>: View {
         content
             .padding(Lab.S.m)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous).fill(Lab.panel))
-            .overlay(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous).strokeBorder(Lab.line, lineWidth: 1))
+            .background {
+                // Frosted glass over the landscape: dark enough that every number reads cleanly.
+                RoundedRectangle(cornerRadius: Lab.radius, style: .continuous)
+                    .fill(.ultraThinMaterial)
+                    .environment(\.colorScheme, .dark)
+                    .overlay(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous).fill(Lab.panel.opacity(0.72)))
+            }
+            .overlay(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous)
+                .strokeBorder(LinearGradient(colors: [Color.white.opacity(0.14), Lab.line], startPoint: .top, endPoint: .bottom), lineWidth: 1))
             .overlay(alignment: .leading) {
                 if accentEdge {
                     Capsule().fill(tint).frame(width: 3).padding(.vertical, 18).padding(.leading, 1)
@@ -199,10 +215,12 @@ struct ScreenTitle: View {
     let title: String
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(L(kicker)).font(.subheadline.weight(.semibold)).foregroundStyle(Lab.dim)
+            Text(L(kicker).uppercased()).font(.caption.weight(.semibold)).tracking(2).foregroundStyle(Lab.dim)
                 .lineLimit(2)
-            Text(L(title)).font(Lab.display(34, .bold)).foregroundStyle(Lab.text)
+            // Editorial serif title, like a field journal, lifted off the landscape by a soft shadow.
+            Text(L(title)).font(.system(size: 36, weight: .regular, design: .serif)).foregroundStyle(Lab.text)
                 .lineLimit(2).minimumScaleFactor(0.8)
+                .shadow(color: .black.opacity(0.45), radius: 8, y: 2)
                 .accessibilityAddTraits(.isHeader)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
