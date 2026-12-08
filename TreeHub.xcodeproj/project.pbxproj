@@ -353,6 +353,7 @@
 		B640BFC9BD7E7CECB0568C49 /* MovementEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52FB02D845BA8E73B5FDE30B /* MovementEngine.swift */; };
 		B731C058CECF5AE143D92E38 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 088060978118AAE3DC54AB94 /* InfoPlist.xcstrings */; };
 		B76B4471ECBFAC9F8E794ED1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FD533F40BAA6F6D9454E5913 /* Assets.xcassets */; };
+		B82C45365FE578906C9919DE /* NatureScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08B60E977F9D59F870E07C9 /* NatureScene.swift */; };
 		B86A9ABF59E19CBCFE27A4BE /* RBPhotoCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2ED436B5E7D8399D9BAFE8 /* RBPhotoCache.swift */; };
 		B902DB433C72F663ED067466 /* RideQuestIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B640E70F5AA62B6634AFF589 /* RideQuestIntents.swift */; };
 		B9EBC2D1EB64BE616F6577A9 /* WellnessBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45B459C223630FE198023CF /* WellnessBridge.swift */; };
@@ -1233,6 +1234,7 @@
 		DC8149AA813F0B6C775DD360 /* StillPointActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StillPointActions.swift; sourceTree = "<group>"; };
 		DD0E7A0949A972EFDECCAFBE /* WellnessPublish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessPublish.swift; sourceTree = "<group>"; };
 		DED71BE0F387C6E1A5224D2C /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		E08B60E977F9D59F870E07C9 /* NatureScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NatureScene.swift; sourceTree = "<group>"; };
 		E109EE88B005C2649C4B0918 /* GoogleTVController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleTVController.swift; sourceTree = "<group>"; };
 		E188D4C816FD1EBB848F8B28 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E2CD4EAE449E445C94FC7058 /* Metrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Metrics.swift; sourceTree = "<group>"; };
@@ -1850,6 +1852,7 @@
 				4918FC2F6D210C5907AFF2C5 /* Dock.swift */,
 				672F2D6098BF33CFC476062C /* DuelChart.swift */,
 				C7AA8CFD0F0A3339F71DE301 /* Lab.swift */,
+				E08B60E977F9D59F870E07C9 /* NatureScene.swift */,
 				32CD15365FDC5014307C125C /* NightSky.swift */,
 				116D3B6C50051F3A22CDB1C0 /* Rivalry.swift */,
 				B15A05406A2BE6602AD1AF72 /* Versus.swift */,
@@ -3403,6 +3406,7 @@
 				2E74D537F45C1987DE9FC895 /* MetricKey.swift in Sources */,
 				ADCB5C71FDA1E0034F39EF03 /* Metrics.swift in Sources */,
 				EB37ED42B66752158587CF9E /* MoreApps.swift in Sources */,
+				B82C45365FE578906C9919DE /* NatureScene.swift in Sources */,
 				91C909DBC35A2DEBEFEA2C60 /* NightSky.swift in Sources */,
 				380512313A72CEBFA16B89AC /* Notify.swift in Sources */,
 				A3312D86414C2F1E057A86F4 /* Onboarding.swift in Sources */,
