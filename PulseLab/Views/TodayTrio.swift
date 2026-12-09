@@ -163,8 +163,10 @@ private struct HeroArc: Shape {
     }
     func path(in rect: CGRect) -> Path {
         let start = Angle.degrees(170), sweep = 200.0
-        let r = min(rect.width / 2, rect.height) - 8
-        let c = CGPoint(x: rect.midX, y: rect.maxY - 10)
+        // The 200° arc dips sin(10°)·r below its centre; size it so the whole arc stays inside the frame.
+        let dip = sin(10 * Double.pi / 180)
+        let r = min(rect.width / 2 - 10, (rect.height - 12) / (1 + dip))
+        let c = CGPoint(x: rect.midX, y: rect.minY + 6 + r)
         var p = Path()
         p.addArc(center: c, radius: r, startAngle: start,
                  endAngle: .degrees(start.degrees + sweep * max(0, min(progress, 1))), clockwise: false)
@@ -261,5 +263,64 @@ extension TrioRow {
     static func hours(_ h: Double) -> String {
         let m = Int((h * 60).rounded())
         return "\(m / 60)h \(m % 60)m"
+    }
+}
+
+// MARK: - Screen hero (Sleep, Heart, Moves)
+
+/// A big headline number over the landscape (the average of every tracker that has it), with each
+/// tracker's own value underneath. `hour` pins the scene's time of day (e.g. night for Sleep).
+struct StatHero: View {
+    let label: String
+    let values: Trio
+    var format: (Double) -> String = { String(Int($0.rounded())) }
+    var unit: String = ""
+    var caption: String? = nil
+    var hour: Double? = nil
+    var clarity: Double = 0.8
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Text(label.uppercased())
+                .font(.system(size: 12, weight: .semibold)).tracking(2.5)
+                .foregroundStyle(.white.opacity(0.85))
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(values.mean.map(format) ?? "–")
+                    .font(.system(size: 64, weight: .light, design: .rounded).monospacedDigit())
+                    .foregroundStyle(.white)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                if !unit.isEmpty {
+                    Text(unit).font(.system(.title3, design: .serif)).foregroundStyle(.white.opacity(0.8))
+                }
+            }
+            .shadow(color: .black.opacity(0.35), radius: 10, y: 3)
+            if let caption {
+                Text(caption).font(.system(.subheadline, design: .serif)).foregroundStyle(.white.opacity(0.85))
+                    .multilineTextAlignment(.center)
+            }
+            if values.present.count > 1 {
+                HStack(spacing: 8) {
+                    ForEach(values.present) { t in
+                        HStack(spacing: 6) {
+                            Circle().fill(t.color).frame(width: 7, height: 7)
+                            Text(t.name).font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.8))
+                            Text(format(values.value(t) ?? 0)).font(Lab.number(15, .semibold)).foregroundStyle(.white)
+                        }
+                        .padding(.horizontal, 10).padding(.vertical, 7)
+                        .background(Capsule().fill(.ultraThinMaterial).environment(\.colorScheme, .dark))
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 26)
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, minHeight: 230)
+        .background(
+            NatureScene(clarity: clarity, hourOverride: hour)
+                .overlay(LinearGradient(colors: [.black.opacity(0.15), .black.opacity(0.5)], startPoint: .top, endPoint: .bottom))
+        )
+        .clipShape(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous).stroke(Color.white.opacity(0.12)))
+        .accessibilityElement(children: .combine)
     }
 }

@@ -218,8 +218,10 @@ private struct Arc: Shape {
     }
     func path(in rect: CGRect) -> Path {
         let start = Angle.degrees(170), sweep = 200.0
-        let r = min(rect.width / 2, rect.height) - 8
-        let c = CGPoint(x: rect.midX, y: rect.maxY - 10)
+        // The 200° arc dips sin(10°)·r below its centre; size it so the whole arc stays inside the frame.
+        let dip = sin(10 * Double.pi / 180)
+        let r = min(rect.width / 2 - 10, (rect.height - 12) / (1 + dip))
+        let c = CGPoint(x: rect.midX, y: rect.minY + 6 + r)
         var p = Path()
         p.addArc(center: c, radius: r, startAngle: start,
                  endAngle: .degrees(start.degrees + sweep * max(0, min(progress, 1))), clockwise: false)
