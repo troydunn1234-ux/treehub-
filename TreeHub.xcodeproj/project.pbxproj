@@ -153,6 +153,7 @@
 		4D9E60381EF8A7957A2A979E /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 075353C50C4C91351AA9036A /* WatchLink.swift */; };
 		4E5BE1CDFF6AADEA4069597C /* ShellNotify.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9AC0769F2E38C1213B41739 /* ShellNotify.swift */; };
 		4EDD9F481D611AA6FF7B1B78 /* PlansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984CC98F54CD38E6E5352A5F /* PlansView.swift */; };
+		4F6CD5750A8E5F12F2DF282E /* TodayTrio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 342E3E47BF34EED05B06E545 /* TodayTrio.swift */; };
 		52E2B93970342FD0E3A37C4C /* TVBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6554FB137C7B3FFF343F602C /* TVBrand.swift */; };
 		5302A6E6BB498E39CCB4B051 /* RideQuestWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 185D05098ED06850321AA104 /* RideQuestWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5319399ED7532EA4FC5408E5 /* DataGuardSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB37EBBA074A08F26FDF957 /* DataGuardSupport.swift */; };
@@ -957,6 +958,7 @@
 		32DA9DFEEDD192CB3A30525C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		33C2297B665507DA57AEEC00 /* SessionLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLog.swift; sourceTree = "<group>"; };
 		342AF29423DD4DCADDDAA376 /* Notify.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notify.swift; sourceTree = "<group>"; };
+		342E3E47BF34EED05B06E545 /* TodayTrio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayTrio.swift; sourceTree = "<group>"; };
 		3480C2AABB9DD6F851957A63 /* GlossaryText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlossaryText.swift; sourceTree = "<group>"; };
 		356878283DC5AA5829727E59 /* RecoveryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryViews.swift; sourceTree = "<group>"; };
 		358886D279A8BA1A07EE22B8 /* StillPointWidgets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = StillPointWidgets.plist; sourceTree = "<group>"; };
@@ -2138,6 +2140,7 @@
 				5119CE38DDFCF14659B1A83A /* SleepScreen.swift */,
 				8A715A4F363D800A07441A11 /* SourcesScreen.swift */,
 				B9AC6637F5427D56F37EE792 /* TodayScreen.swift */,
+				342E3E47BF34EED05B06E545 /* TodayTrio.swift */,
 				C405D45EFBC6EFC3A6F3EABE /* TrustScreen.swift */,
 				969A2031D4BECB29EC6C28BA /* WhoopQuickEdit.swift */,
 			);
@@ -3442,6 +3445,7 @@
 				CC15AF0C91890F4AEFCCA3DD /* SuppsView.swift in Sources */,
 				BBECA549CBEDEB88B3849198 /* TodayAgreement.swift in Sources */,
 				96AA1437C7FC27B7E96B74E1 /* TodayScreen.swift in Sources */,
+				4F6CD5750A8E5F12F2DF282E /* TodayTrio.swift in Sources */,
 				2FC38E14723CD0120E7C3ED7 /* TrustScreen.swift in Sources */,
 				5F2C61DED6F615C2FB492E86 /* Unlock.swift in Sources */,
 				7A148E740DBEEEE33E75CB51 /* Versus.swift in Sources */,
