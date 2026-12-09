@@ -84,11 +84,11 @@ struct NatureScene: View {
                 var crest = Path()
                 var ridge = Path()
                 ridge.move(to: CGPoint(x: 0, y: h))
-                let step = max(4.0, w / 90)
+                let step = max(2.0, w / 220)
                 var x = 0.0
                 var first = true
                 while x <= w + step {
-                    let n = Noise.fbm(x / w * freq + seed + drift, octaves: 5)
+                    let n = Noise.fbm(x / w * freq + seed + drift, octaves: 6)
                     let y = base - amp * n
                     let p = CGPoint(x: x, y: y)
                     ridge.addLine(to: p)
@@ -212,12 +212,13 @@ private enum Noise {
         var sum = 0.0, amp = 0.5, freq = 1.0, norm = 0.0
         for _ in 0..<octaves {
             let n = value(x * freq)
-            sum += amp * (1 - abs(n * 2 - 1))   // ridged
+            // Mostly smooth with a little ridging: soft shoulders, defined peaks.
+            sum += amp * (0.65 * n + 0.35 * (1 - abs(n * 2 - 1)))
             norm += amp
             amp *= 0.5; freq *= 2.03
         }
         let v = sum / norm
-        return pow(v, 1.6)
+        return pow(v, 1.25)
     }
 }
 

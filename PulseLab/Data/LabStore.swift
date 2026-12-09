@@ -300,7 +300,13 @@ final class LabStore {
             await WhoopAdapter.sync(force: trigger == .user)
             if interactive, let e = WhoopAdapter.client.lastError {
                 let failed = WhoopAdapter.client.log.first { !$0.ok }.map { " (\($0.path.replacingOccurrences(of: "/v2/", with: "")))" } ?? ""
-                toast = "WHOOP: \(e)\(failed) · see Settings → Data check"
+                let msg = "WHOOP: \(e)\(failed) · see Settings → Data check"
+                // The same WHOOP problem shows once a day on its own; a tap on Sync always shows it.
+                let seenKey = "pulselab.whoopToast.v1", stamp = "\(Date().dayStart.timeIntervalSince1970)|\(msg)"
+                if trigger == .user || UserDefaults.standard.string(forKey: seenKey) != stamp {
+                    toast = msg
+                    UserDefaults.standard.set(stamp, forKey: seenKey)
+                }
             }
         }
         let h = await health

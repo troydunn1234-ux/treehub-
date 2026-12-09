@@ -9,8 +9,34 @@ struct ActivityScreen: View {
     @State private var stepsDay: Date?
 
     var body: some View {
+        let steps = Trio(watch: store.reading(.watch, \.steps)?.value,
+                         whoop: store.reading(.whoop, \.steps, manual: .steps)?.value)
         LabScroll(kicker: "Output", title: "Moves") {
-            todayTiles
+            StatHero(label: "Steps today", values: steps,
+                     format: { $0.formatted(.number.precision(.fractionLength(0))) })
+            TrioTable(rows: [
+                TrioRow(id: "steps", title: "Steps", unit: "today", symbol: "figure.walk", values: steps,
+                        format: { $0.formatted(.number.precision(.fractionLength(0))) }, metric: .steps),
+                TrioRow(id: "active", title: "Active energy", unit: "kcal", symbol: "flame",
+                        values: Trio(watch: store.reading(.watch, \.activeKcal)?.value), metric: .activeKcal),
+                TrioRow(id: "kcal", title: "Total calories", unit: "kcal", symbol: "flame.fill",
+                        values: Trio(watch: store.reading(.watch, \.totalKcal)?.value,
+                                     whoop: store.reading(.whoop, \.totalKcal, manual: .kcal)?.value), metric: .calories),
+                TrioRow(id: "exercise", title: "Exercise", unit: "min", symbol: "figure.run",
+                        values: Trio(watch: store.reading(.watch, \.exerciseMin)?.value)),
+                TrioRow(id: "strain", title: "Strain", unit: "WHOOP, out of 21", symbol: "bolt.fill",
+                        values: Trio(whoop: store.reading(.whoop, \.strain)?.value),
+                        format: { String(format: "%.1f", $0) }),
+                TrioRow(id: "distance", title: "Distance", unit: Units.distance(1).1, symbol: "map",
+                        values: Trio(watch: Units.distance(store.reading(.watch, \.distanceKm)?.value).0),
+                        format: { String(format: "%.1f", $0) }),
+                TrioRow(id: "flights", title: "Flights climbed", unit: "floors", symbol: "figure.stairs",
+                        values: Trio(watch: store.reading(.watch, \.flights)?.value)),
+                TrioRow(id: "daylight", title: "Time in daylight", unit: "min", symbol: "sun.max.fill",
+                        values: Trio(watch: store.reading(.watch, \.daylightMin)?.value)),
+            ], onOpen: { store.detail = $0 })
+            Text("Trends").font(.system(.title3, design: .serif)).foregroundStyle(Lab.text)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(.top, Lab.S.s)
             RangePicker(days: $days)
             energy
             steps
