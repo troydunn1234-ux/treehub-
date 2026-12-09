@@ -13,7 +13,7 @@ struct CompareScreen: View {
 
     var body: some View {
         let list = agreements
-        LabScroll(kicker: "Lab results", title: "VS") {
+        LabScroll(kicker: "Watch and WHOOP, side by side", title: "Compare") {
             VSSlam()
             ViewThatFits(in: .horizontal) {
                 HStack {

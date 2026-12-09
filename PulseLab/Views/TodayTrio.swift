@@ -139,7 +139,7 @@ struct ReadyHero: View {
 
     /// Clear on good days, misty on low ones.
     private var scene: some View {
-        NatureScene(clarity: (scores.mean ?? 75) / 100, cornerSky: true)
+        NatureScene(clarity: (scores.mean ?? 75) / 100, cornerSky: true, horizon: 0.5)
             .overlay(LinearGradient(stops: [
                 .init(color: .black.opacity(0.25), location: 0),
                 .init(color: .clear, location: 0.3),
@@ -222,7 +222,7 @@ struct TrioTable: View {
                         }
                     } label: { rowView(row) }
                     .buttonStyle(.plain)
-                    .disabled(row.metric == nil)
+                    .allowsHitTesting(row.metric != nil)
                 }
             }
         }
@@ -323,8 +323,12 @@ struct StatHero: View {
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 230)
         .background(
-            NatureScene(clarity: clarity, hourOverride: hour, cornerSky: true)
-                .overlay(LinearGradient(colors: [.black.opacity(0.15), .black.opacity(0.5)], startPoint: .top, endPoint: .bottom))
+            NatureScene(clarity: clarity, hourOverride: hour, cornerSky: true, horizon: 0.46)
+                .overlay(LinearGradient(stops: [
+                    .init(color: .black.opacity(0.10), location: 0),
+                    .init(color: .clear, location: 0.4),
+                    .init(color: .black.opacity(0.35), location: 1),
+                ], startPoint: .top, endPoint: .bottom))
         )
         .clipShape(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous).stroke(Color.white.opacity(0.12)))

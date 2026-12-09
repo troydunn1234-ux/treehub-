@@ -14,6 +14,8 @@ struct NatureScene: View {
     var hourOverride: Double? = nil
     /// Park the sun or moon in the top-right corner (for cards with a centred headline).
     var cornerSky = false
+    /// Where the far ridges start, as a share of the height (lower number = taller mountains).
+    var horizon: Double = 0.58
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -35,7 +37,7 @@ struct NatureScene: View {
         let clear = min(max(clarity, 0), 1)
         return Canvas(rendersAsynchronously: true) { ctx, size in
             let w = Double(size.width), h = Double(size.height)
-            let horizon = h * 0.58
+            let horizon = h * self.horizon
 
             // Sky.
             ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(
@@ -105,7 +107,7 @@ struct NatureScene: View {
                     startPoint: CGPoint(x: 0, y: base - amp), endPoint: CGPoint(x: 0, y: h)))
                 // Rim light on the crest, brighter on the side facing the sun.
                 ctx.stroke(crest, with: .linearGradient(
-                    Gradient(colors: [pal.sun.color.opacity(0.05), pal.sun.color.opacity(0.32 * (1 - depth * 0.6))]),
+                    Gradient(colors: [pal.sun.color.opacity(0.10), pal.sun.color.opacity(0.55 * (1 - depth * 0.5))]),
                     startPoint: CGPoint(x: bodyX < w / 2 ? w : 0, y: 0), endPoint: CGPoint(x: bodyX, y: 0)),
                     lineWidth: 1)
 
@@ -169,8 +171,8 @@ private struct Palette {
                 stars: stars + (o.stars - stars) * t, mistStrength: mistStrength + (o.mistStrength - mistStrength) * t)
     }
 
-    static let night = Palette(skyTop: RGB(0.02, 0.03, 0.07), skyMid: RGB(0.05, 0.07, 0.15), horizon: RGB(0.12, 0.15, 0.26),
-                               sun: RGB(0.85, 0.88, 0.95), ridge: RGB(0.03, 0.04, 0.07), mist: RGB(0.55, 0.62, 0.78),
+    static let night = Palette(skyTop: RGB(0.02, 0.03, 0.08), skyMid: RGB(0.06, 0.09, 0.19), horizon: RGB(0.20, 0.25, 0.40),
+                               sun: RGB(0.85, 0.88, 0.95), ridge: RGB(0.07, 0.09, 0.15), mist: RGB(0.55, 0.62, 0.78),
                                stars: 1, mistStrength: 0.7)
     static let dawn = Palette(skyTop: RGB(0.14, 0.18, 0.36), skyMid: RGB(0.55, 0.45, 0.58), horizon: RGB(0.98, 0.70, 0.52),
                               sun: RGB(1.00, 0.82, 0.60), ridge: RGB(0.13, 0.12, 0.20), mist: RGB(1.00, 0.86, 0.80),

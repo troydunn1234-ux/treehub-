@@ -9,9 +9,8 @@ struct VSSlam: View {
         HStack(spacing: 10) {
             fighter("applewatch", "Watch", Lab.watch)
                 .offset(x: inPlace || reduceMotion ? 0 : -140)
-            Text("VS")
-                .font(.system(size: 54, weight: .bold, design: .rounded).width(.compressed))
-                .italic()
+            Image(systemName: "arrow.left.arrow.right")
+                .font(.system(size: 34, weight: .semibold))
                 .foregroundStyle(LinearGradient(colors: [Lab.watch, .white, Lab.whoop], startPoint: .topLeading, endPoint: .bottomTrailing))
                 .scaleEffect(inPlace || reduceMotion ? 1 : 2.6)
                 .rotationEffect(.degrees(inPlace || reduceMotion ? -6 : 8))
