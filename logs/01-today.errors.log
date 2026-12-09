@@ -1,0 +1,7 @@
+2026-12-09 05:52:12.459 E  PulseLab[10277:8bd9] [com.apple.wcd:WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-09 05:52:13.317 E  PulseLab[10277:8bd9] [com.apple.wcd:WC] WCSession is not paired
+2026-12-09 05:52:16.347 E  PulseLab[10277:8ad5] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-09 05:52:16.347 E  PulseLab[10277:8ad5] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-09 05:52:17.317 E  PulseLab[10277:8ad5] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-09 05:52:17.317 E  PulseLab[10277:8ad5] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-09 05:52:17.369 F  PulseLab[10277:8ad5] [com.apple.renderbox:error] building pipeline primitive_gradient-gea4ca10feba4 took 1.023421 seconds

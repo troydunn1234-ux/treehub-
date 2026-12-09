@@ -1,0 +1,400 @@
+2026-12-09 06:11:16.055 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x109104d80] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-09 06:11:16.578 A  PulseLab[34970:19184] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-09 06:11:16.579 Df PulseLab[34970:19029] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=34970 task=PulseLab[34970]/0#-1 LF=22
+2026-12-09 06:11:16.580 Df PulseLab[34970:19029] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-09 06:11:16.583 Df PulseLab[34970:1918f] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-09 06:11:16.584 Df PulseLab[34970:1918f] [com.apple.xpc:connection] [0x108c0dbe0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-09 06:11:16.584 Df PulseLab[34970:1911a] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-09 06:11:16.584 Df PulseLab[34970:1911a] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-09 06:11:16.584 Df PulseLab[34970:1911a] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002114910>
+2026-12-09 06:11:16.584 Df PulseLab[34970:1911a] [com.apple.runningboard:connection] Initializing connection
+2026-12-09 06:11:16.585 Df PulseLab[34970:1911a] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-09 06:11:16.585 Df PulseLab[34970:19193] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-09 06:11:16.585 Df PulseLab[34970:1911a] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-09 06:11:16.585 Df PulseLab[34970:1911a] [com.apple.xpc:connection] [0x108c0dd20] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-09 06:11:16.588 A  PulseLab[34970:1918f] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:11:16.589 Df PulseLab[34970:19193] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-09 06:11:16.589 Df PulseLab[34970:19193] [com.apple.runningboard:connection] Identity resolved as app<com.troydunn.pulselab((null))>
+2026-12-09 06:11:16.593 Df PulseLab[34970:1911a] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002114910>
+2026-12-09 06:11:16.593 Df PulseLab[34970:1911a] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x60000170ec80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1981 (elapsed = 0).
+2026-12-09 06:11:16.593 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-09 06:11:16.594 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-09 06:11:16.595 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-09 06:11:16.596 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-09 06:11:16.596 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-09 06:11:16.598 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-09 06:11:16.598 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-09 06:11:16.599 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-09 06:11:16.599 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-09 06:11:16.599 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-09 06:11:16.600 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-09 06:11:16.600 Df PulseLab[34970:19029] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-09 06:11:16.600 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-09 06:11:16.601 Df PulseLab[34970:19029] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-09 06:11:16.601 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-09 06:11:16.601 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-09 06:11:16.601 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-09 06:11:16.602 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-09 06:11:16.602 Df PulseLab[34970:19029] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-09 06:11:16.602 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-09 06:11:16.603 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-09 06:11:16.603 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-09 06:11:16.604 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-09 06:11:16.604 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-09 06:11:16.605 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-09 06:11:16.605 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-09 06:11:16.606 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-09 06:11:16.606 Df PulseLab[34970:1911a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-09 06:11:16.609 Df PulseLab[34970:19029] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600000239820; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-09 06:11:16.610 Df PulseLab[34970:19029] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003000ab0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-09 06:11:16.612 Df PulseLab[34970:19029] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003000ab0 com.apple.frontboard.systemappservices> sent handshake
+2026-12-09 06:11:16.613 Df PulseLab[34970:19193] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-09 06:11:16.615 Df PulseLab[34970:19193] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-09 06:11:16.615 Df PulseLab[34970:19029] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x60000022e8c0>
+2026-12-09 06:11:16.621 Df PulseLab[34970:19029] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x109109af0> for initial
+2026-12-09 06:11:16.622 Df PulseLab[34970:19029] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x109109af0> for CADisplay KVO
+2026-12-09 06:11:16.625 Df PulseLab[34970:19193] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-09 06:11:16.626 Df PulseLab[34970:19193] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-09 06:11:16.626 Df PulseLab[34970:19193] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-09 06:11:16.627 Df PulseLab[34970:19029] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-09 06:11:16.630 Df PulseLab[34970:19029] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = UICTContentSizeCategoryL
+2026-12-09 06:11:16.644 Df PulseLab[34970:19029] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-09 06:11:16.645 Df PulseLab[34970:19029] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:11:16.645 Df PulseLab[34970:19029] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:11:16.646 Df PulseLab[34970:19029] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:11:16.647 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-09 06:11:16.649 Df PulseLab[34970:19029] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Creating a user notification center
+2026-12-09 06:11:16.650 Df PulseLab[34970:19029] [com.apple.wcd:WC] -[WCSession _init] WCSession initialized
+2026-12-09 06:11:16.650 Df PulseLab[34970:19029] [com.apple.wcd:WC] -[WCSession setDelegate:] delegateSupportsAsyncActivate: YES, delegateSupportsActiveDeviceSwitch: YES
+2026-12-09 06:11:16.650 A  PulseLab[34970:19029] (WatchConnectivity) activateSession
+2026-12-09 06:11:16.650 Df PulseLab[34970:19029] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke
+2026-12-09 06:11:16.650 Df PulseLab[34970:19029] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke informing daemon ready for session state
+2026-12-09 06:11:16.651 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108c12780] activating connection: mach=true listener=false peer=false name=com.apple.wcd
+2026-12-09 06:11:16.657 Df PulseLab[34970:19193] [com.apple.wcd:WC] -[WCSession handleSessionStateChanged:]_block_invoke <WCSessionState: 0x600000c12460, reachable: NO, paired: NO, appInstalled: NO, complicationEnabled: NO(50), pairingID: (null), pairedDevicesPairingIDs: (null), appInstallationID: (null)>
+2026-12-09 06:11:16.657 Df PulseLab[34970:19193] [com.apple.wcd:WC] -[WCSession onqueue_completeSwitchTask:withSessionState:] <WCActiveDeviceSwitchTask: 0x600000231300, clientReadyForSessionState: YES, taskState: ActivationRequested>
+2026-12-09 06:11:16.657 Df PulseLab[34970:19193] [com.apple.wcd:WC] -[WCSession onDelegateQueueIfTriggeringKVO_updateSessionState:triggerKVO:] <WCSessionState: 0x600000c12460, reachable: NO, paired: NO, appInstalled: NO, complicationEnabled: NO(50), pairingID: (null), pairedDevicesPairingIDs: (null), appInstallationID: (null)>, triggerKVO: NO
+2026-12-09 06:11:16.658 Df PulseLab[34970:1918f] [com.apple.wcd:WC] -[WCSession onqueue_completeSwitchTask:withSessionState:]_block_invoke_2 hasContentPending: NO
+2026-12-09 06:11:16.658 Df PulseLab[34970:19193] [com.apple.wcd:WC] -[WCSession onqueue_startNextDeviceSwitch] no tasks queued after <WCActiveDeviceSwitchTask: 0x600000231300, clientReadyForSessionState: YES, taskState: ActivationCompleted>
+2026-12-09 06:11:16.659 Df PulseLab[34970:19193] [com.apple.wcd:WC] -[WCSession handleSessionStateChanged:]_block_invoke <WCSessionState: 0x600000c1e100, reachable: NO, paired: NO, appInstalled: NO, complicationEnabled: NO(50), pairingID: (null), pairedDevicesPairingIDs: (null), appInstallationID: (null)>
+2026-12-09 06:11:16.659 E  PulseLab[34970:1918f] [com.apple.wcd:WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-09 06:11:16.659 Df PulseLab[34970:19029] [com.apple.BackgroundTasks:Framework] submitTaskRequest: <BGAppRefreshTaskRequest: com.troydunn.pulselab.refresh, earliestBeginDate: 2026-12-09 06:41:16 +0000>
+2026-12-09 06:11:16.660 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-09 06:11:16.663 E  PulseLab[34970:1918f] [com.apple.wcd:WC] WCSession is not paired
+2026-12-09 06:11:16.663 Df PulseLab[34970:1918f] [com.apple.wcd:WC] -[WCSession didSessionStateChange:withChangeHandler:] no change
+2026-12-09 06:11:16.663 Df PulseLab[34970:19029] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-09 06:11:16.664 Df PulseLab[34970:19029] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-09 06:11:16.664 Df PulseLab[34970:19029] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-09 06:11:16.676 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108c16210] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-09 06:11:16.770 Df PulseLab[34970:19029] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-09 06:11:16.770 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108b21ef0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-09 06:11:16.772 Df PulseLab[34970:19193] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-09 06:11:16.776 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-09 06:11:16.777 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 2 -> 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:16.778 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:16.778 Df PulseLab[34970:19029] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x60000293e5a0>; with scene: <UIWindowScene: 0x1091137a0>
+2026-12-09 06:11:16.778 Df PulseLab[34970:19029] [com.apple.BacklightServices:scenes] 0x600000c25fb0 setDelegate:<0x600000c26100 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.troydunn.pulselab-default
+2026-12-09 06:11:16.779 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:16.779 Df PulseLab[34970:19029] [com.apple.UIKit:EventDeferring] [0x60000293e680] Initialized with scene: <UIWindowScene: 0x1091137a0>; behavior: <_UIEventDeferringBehavior_iOS: 0x60000024b240>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-09 06:11:16.781 Df PulseLab[34970:19029] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002625380; process scope; status: target> was:none
+2026-12-09 06:11:16.781 Df PulseLab[34970:1918f] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-09 06:11:16.781 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-09 06:11:16.781 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x1091137a0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default
+2026-12-09 06:11:16.781 Df PulseLab[34970:19029] [com.apple.UIKit:EventDeferring] [0x60000293e680] Scene target of event deferring environments did update: scene: 0x1091137a0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-09 06:11:16.781 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1091137a0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default
+2026-12-09 06:11:16.781 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c309c0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-09 06:11:16.781 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-09 06:11:16.781 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x1091137a0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x1091137a0: Window scene became target of keyboard environment
+2026-12-09 06:11:16.782 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:16.782 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:16.784 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:16.896 Df PulseLab[34970:19029] [com.apple.UIKit:Orientation] <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91) Scene updated orientation preferences: none -> ( Pu )
+2026-12-09 06:11:16.905 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-09 06:11:16.905 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x1091137a0: Window became key in scene: UIWindow: 0x108e123d0; contextId: 0x5066632F: reason: UIWindowScene: 0x1091137a0: Window requested to become key in scene: 0x108e123d0
+2026-12-09 06:11:16.905 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x1091137a0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x108e123d0; reason: UIWindowScene: 0x1091137a0: Window requested to become key in scene: 0x108e123d0
+2026-12-09 06:11:16.905 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x108e123d0; contextId: 0x5066632F; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default
+2026-12-09 06:11:16.905 Df PulseLab[34970:19029] [com.apple.UIKit:EventDeferring] [0x60000293e680] Begin local event deferring requested for token: 0x60000261efa0; environments: 1; reason: UIWindowScene: 0x1091137a0: Begin event deferring in keyboardFocus for window: 0x108e123d0
+2026-12-09 06:11:16.908 Df PulseLab[34970:19193] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002625380; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default; status: ancestor> was:target
+2026-12-09 06:11:16.909 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:16.910 Df PulseLab[34970:19029] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.troydunn.pulselab-default  persistentID: 6725991C-FA3E-46DE-BC43-89C113BC3B91
+2026-12-09 06:11:16.910 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-09 06:11:16.910 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-09 06:11:16.911 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-09 06:11:16.911 Df PulseLab[34970:19029] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-09 06:11:16.912 Df PulseLab[34970:19184] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-09 06:11:16.912 Df PulseLab[34970:19184] [com.apple.xpc:session] [0x600002107200] Session created.
+2026-12-09 06:11:16.913 Df PulseLab[34970:19184] [com.apple.xpc:session] [0x600002107200] Session created from connection [0x108e10ad0]
+2026-12-09 06:11:16.913 Df PulseLab[34970:19184] [com.apple.xpc:connection] [0x108e10ad0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-09 06:11:16.913 Df PulseLab[34970:19184] [com.apple.xpc:session] [0x600002107200] Session activated
+2026-12-09 06:11:16.915 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:16.932 A  PulseLab[34970:19029] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-09 06:11:17.130 A  PulseLab[34970:19029] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-09 06:11:17.203 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108c1e9b0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.open
+2026-12-09 06:11:17.208 Df PulseLab[34970:19029] (UIKitCore) -canOpenURL: failed for URL: "rootbound://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-09 06:11:17.210 Df PulseLab[34970:19029] (UIKitCore) -canOpenURL: failed for URL: "stillpoint://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-09 06:11:17.211 Df PulseLab[34970:19029] (UIKitCore) -canOpenURL: failed for URL: "roamr://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-09 06:11:17.373 Df PulseLab[34970:19193] [com.apple.xpc:connection] [0x108e04870] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-09 06:11:17.374 Df PulseLab[34970:19184] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=34970 task=PulseLab[34970]/0#-1 LF=22
+2026-12-09 06:11:17.485 Df PulseLab[34970:19029] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.troydunn.pulselab-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-09 06:11:17.485 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:17.580 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x109135620] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-09 06:11:17.582 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108e39e20] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-09 06:11:17.583 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x109135750] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-09 06:11:17.619 Df PulseLab[34970:19184] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-09 06:11:17.620 Df PulseLab[34970:19184] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x60000170ec80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1981 (elapsed = 1), _expireHandler: (null)
+2026-12-09 06:11:17.620 Df PulseLab[34970:19184] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002114910> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x60000170ec80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1981 (elapsed = 1))
+2026-12-09 06:11:17.620 Df PulseLab[34970:19184] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002114910> for task identifier: 1
+2026-12-09 06:11:17.630 Df PulseLab[34970:19029] [com.apple.renderbox:misc] RBDevice: initialized bg state: false
+2026-12-09 06:11:17.631 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108b3c120] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-09 06:11:17.676 Df PulseLab[34970:19029] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [73419F2E-97AE-4769-A7E2-C9E00104759B] (reporting strategy default)>
+2026-12-09 06:11:17.677 Df PulseLab[34970:19029] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [7132AD30-9D50-434B-BC06-D6D73276B684] (reporting strategy default)>
+2026-12-09 06:11:17.677 Df PulseLab[34970:19029] [com.apple.network:activity] Set activity <nw_activity 50:1 [73419F2E-97AE-4769-A7E2-C9E00104759B] (reporting strategy default)> as the global parent
+2026-12-09 06:11:17.678 A  PulseLab[34970:1911a] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:11:17.685 Df PulseLab[34970:19029] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-09 06:11:17.685 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108c29960] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-09 06:11:17.692 Df PulseLab[34970:19029] [com.apple.runningboard:process] Hit the server for a process handle 1c42937b0000889a that resolved to: [app<com.troydunn.pulselab((null))>:34970]
+2026-12-09 06:11:17.698 Df PulseLab[34970:19029] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-09 06:11:17.701 Df PulseLab[34970:19029] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.troydunn.pulselab-default  persistentID: 6725991C-FA3E-46DE-BC43-89C113BC3B91
+2026-12-09 06:11:17.702 A  PulseLab[34970:1911a] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:11:17.702 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:17.703 Df PulseLab[34970:19029] [com.apple.BackgroundTasks:Framework] Handling app launch
+2026-12-09 06:11:17.713 Df PulseLab[34970:19029] [com.apple.UIKit:EventDeferring] [0x60000293e680] Scene target of event deferring environments did update: scene: 0x1091137a0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-09 06:11:17.713 Df PulseLab[34970:19029] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1091137a0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default
+2026-12-09 06:11:17.717 Df PulseLab[34970:19029] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-09 06:11:17.721 A  PulseLab[34970:19029] (Security) SecItemCopyMatching_ios
+2026-12-09 06:11:17.721 Df PulseLab[34970:19029] [com.apple.securityd:secitemratelimit] Not internal release, disabling SIRL
+2026-12-09 06:11:17.724 Df PulseLab[34970:19029] [com.apple.securityd:thread-local-client-debug] SecSecurityClientGet new thread!
+2026-12-09 06:11:17.727 A  PulseLab[34970:19193] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:11:17.728 Df PulseLab[34970:19029] [com.apple.securityd:keychain] System Keychain Always Supported set via feature flag to disabled
+2026-12-09 06:11:17.728 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108c11580] activating connection: mach=true listener=false peer=false name=com.apple.securityd
+2026-12-09 06:11:17.730 A  PulseLab[34970:19029] (Security) SecItemCopyMatching_ios
+2026-12-09 06:11:18.036 Df PulseLab[34970:19029] [com.apple.chrono:widget] Creating WidgetCenter connection.
+2026-12-09 06:11:18.046 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108b43fe0] activating connection: mach=true listener=false peer=false name=com.apple.chrono.widgetcenterconnection
+2026-12-09 06:11:18.051 Df PulseLab[34970:19029] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Removing 1 pending notification requests with identifiers (
+2026-12-09 06:11:18.053 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x108e1dc80] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.listener
+2026-12-09 06:11:18.068 Df PulseLab[34970:19029] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-09 06:11:18.069 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:18.071 Df PulseLab[34970:19029] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x1091137a0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:11:18.076 Df PulseLab[34970:19029] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.troydunn.pulselab-default  persistentID: 6725991C-FA3E-46DE-BC43-89C113BC3B91
+2026-12-09 06:11:18.079 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-09 06:11:18.080 Df PulseLab[34970:19029] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-09 06:11:18.081 Df PulseLab[34970:19029] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-09 06:11:18.083 Df PulseLab[34970:19193] [com.apple.chrono:widget] reloadAllTimelines() - reloaded all timelines
+2026-12-09 06:11:18.084 Df PulseLab[34970:19029] (UIKitCore) -canOpenURL: failed for URL: "rootbound://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-09 06:11:18.085 Df PulseLab[34970:19029] (UIKitCore) -canOpenURL: failed for URL: "stillpoint://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-09 06:11:18.086 Df PulseLab[34970:19029] (UIKitCore) -canOpenURL: failed for URL: "roamr://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-09 06:11:18.774 Df PulseLab[34970:19029] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.troydunn.pulselab-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-09 06:11:20.283 Df PulseLab[34970:19029] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.troydunn.pulselab-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-09 06:11:20.913 Df PulseLab[34970:1911a] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Removing 14 pending notification requests with identifiers (
+2026-12-09 06:11:20.915 Df PulseLab[34970:1911a] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Getting notification settings (async)
+2026-12-09 06:11:20.917 Df PulseLab[34970:19184] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-09 06:11:21.124 Df PulseLab[34970:19029] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Removing 1 pending notification requests with identifiers (
+2026-12-09 06:11:21.867 Df PulseLab[34970:19029] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-09 06:11:21.868 Df PulseLab[34970:19029] [com.apple.xpc:connection] [0x1091c0320] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-09 06:11:21.870 Df PulseLab[34970:19193] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Removing 14 pending notification requests with identifiers (
+2026-12-09 06:11:21.871 Df PulseLab[34970:19193] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Getting notification settings (async)
+2026-12-09 06:11:21.880 Df PulseLab[34970:19184] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-09 06:11:21.882 Df PulseLab[34970:19029] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-09 06:11:21.885 Df PulseLab[34970:19029] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-09 06:11:22.157 Df PulseLab[34970:19029] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108cdb4f0
+2026-12-09 06:11:22.157 Df PulseLab[34970:19029] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:22.158 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108bd91b0
+2026-12-09 06:11:22.158 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:22.344 Df PulseLab[34970:19029] [com.apple.renderbox:error] RBLayer: full image queue, 0x108cdb4f0
+2026-12-09 06:11:22.501 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:22.502 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:23.248 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:23.248 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:23.533 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:23.533 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:23.759 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:23.759 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:24.144 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:24.145 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:24.510 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:24.510 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:24.612 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:24.612 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:24.617 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:24.719 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:25.033 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:25.034 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:25.137 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:25.137 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:25.302 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:25.303 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:25.446 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:25.446 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:25.610 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:25.610 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:25.841 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:25.841 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:26.073 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:26.073 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:26.362 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:26.362 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:26.464 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:26.464 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:26.761 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:26.762 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:26.863 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:26.863 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:27.027 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:27.027 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:27.191 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:27.191 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:27.413 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:27.413 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:27.516 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:27.516 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:27.517 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108b42050
+2026-12-09 06:11:27.517 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:27.528 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108b42050
+2026-12-09 06:11:27.543 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108b42050
+2026-12-09 06:11:27.647 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:27.749 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:27.749 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.016 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:28.016 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.118 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:28.118 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.385 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:28.385 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.488 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:28.488 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.488 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:28.488 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108b42050
+2026-12-09 06:11:28.488 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.488 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108bd91b0
+2026-12-09 06:11:28.488 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.488 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:28.489 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108b42050
+2026-12-09 06:11:28.489 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.490 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108bd91b0
+2026-12-09 06:11:28.491 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:28.491 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108b42050
+2026-12-09 06:11:28.493 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108bd91b0
+2026-12-09 06:11:28.494 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:28.524 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108bd91b0
+2026-12-09 06:11:28.525 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:28.525 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108b42050
+2026-12-09 06:11:28.722 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:28.722 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:28.904 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:28.905 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:29.101 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:29.101 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:29.247 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:29.526 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:29.526 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:29.628 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:29.629 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:29.837 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:29.838 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:29.996 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:29.996 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:30.405 Df PulseLab[34970:19190] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:30.406 Df PulseLab[34970:19190] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:30.507 Df PulseLab[34970:19190] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:30.508 Df PulseLab[34970:19190] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:30.665 Df PulseLab[34970:19190] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:30.666 Df PulseLab[34970:19190] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:31.154 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:31.155 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:31.157 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108bd91b0
+2026-12-09 06:11:31.157 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:31.158 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:31.159 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108bd91b0
+2026-12-09 06:11:31.159 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:31.160 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:31.161 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: stale image queue, 0x108bd91b0
+2026-12-09 06:11:31.166 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: stale image queue, 0x1091bb9e0
+2026-12-09 06:11:31.332 Df PulseLab[34970:19335] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:31.333 Df PulseLab[34970:19335] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:31.538 Df PulseLab[34970:19335] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:31.538 Df PulseLab[34970:19335] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:31.640 Df PulseLab[34970:19335] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:31.640 Df PulseLab[34970:19335] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:31.922 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:31.922 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:32.022 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:32.023 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:32.349 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:32.349 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:32.450 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:32.450 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:32.706 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:32.706 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:32.808 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:32.808 Df PulseLab[34970:193b4] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:33.135 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:33.135 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:33.236 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:33.237 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:33.402 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:33.402 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:33.603 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:33.603 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:33.951 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:33.951 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:34.054 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:34.054 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:34.226 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:34.226 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:34.418 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:34.419 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:34.520 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:34.520 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:34.684 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:34.684 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:34.881 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:34.882 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:34.985 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:34.986 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:35.189 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:35.189 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:35.291 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:35.292 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:35.473 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:35.474 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:35.618 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:35.618 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:35.945 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:35.945 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:36.069 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:36.069 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:36.236 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:36.236 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:36.394 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:36.394 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:36.637 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:36.637 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:37.025 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:37.025 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:37.367 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:37.367 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:37.468 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:37.469 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:37.775 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:37.775 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:37.877 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:37.877 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:38.066 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:38.067 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:38.193 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:38.193 Df PulseLab[34970:19184] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:38.572 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:38.573 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:38.675 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:38.675 Df PulseLab[34970:1911a] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:38.998 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:38.999 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:39.099 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:39.100 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:39.255 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:39.255 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:39.446 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x1091bb9e0
+2026-12-09 06:11:39.446 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:39.769 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108b42050
+2026-12-09 06:11:39.770 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame
+2026-12-09 06:11:39.871 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBLayer: full image queue, 0x108bd91b0
+2026-12-09 06:11:39.871 Df PulseLab[34970:19193] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame

@@ -1,0 +1,202 @@
+2026-12-09 06:16:33.246 Df PulseLabWatch[42766:1e7dd] [com.apple.xpc:connection] [0x10f858dc0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-09 06:16:33.251 Df PulseLabWatch[42766:1e7dd] [com.apple.wcd:WC] -[WCSession _init] WCSession initialized
+2026-12-09 06:16:33.252 Df PulseLabWatch[42766:1e7dd] [com.apple.wcd:WC] -[WCSession setDelegate:] delegateSupportsAsyncActivate: YES, delegateSupportsActiveDeviceSwitch: NO
+2026-12-09 06:16:33.252 A  PulseLabWatch[42766:1e7dd] (WatchConnectivity) activateSession
+2026-12-09 06:16:33.252 Df PulseLabWatch[42766:1e7dd] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke
+2026-12-09 06:16:33.252 Df PulseLabWatch[42766:1e7dd] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke informing daemon ready for session state
+2026-12-09 06:16:33.252 Df PulseLabWatch[42766:1e7dd] [com.apple.xpc:connection] [0x10f858f00] activating connection: mach=true listener=false peer=false name=com.apple.wcd
+2026-12-09 06:16:33.268 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] WKApplicationExtensionMain:127: applicationDelegateClassName=SwiftUI.ExtensionDelegate
+2026-12-09 06:16:33.271 Df PulseLabWatch[42766:1e7dd] [com.apple.xpc:connection] [0x10f859540] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-09 06:16:33.278 Df PulseLabWatch[42766:1e7dd] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=42766 task=PulseLabWatch[42766]/0#-1 LF=22
+2026-12-09 06:16:33.279 A  PulseLabWatch[42766:1e7f6] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-09 06:16:33.280 Df PulseLabWatch[42766:1e7f9] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-09 06:16:33.281 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:SaltUICore] SaltUICore was linked successfully!
+2026-12-09 06:16:33.284 Df PulseLabWatch[42766:1e7f4] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-09 06:16:33.284 Df PulseLabWatch[42766:1e7f4] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-09 06:16:33.284 Df PulseLabWatch[42766:1e7f7] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-09 06:16:33.284 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-09 06:16:33.284 Df PulseLabWatch[42766:1e7f4] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x10f814e10>
+2026-12-09 06:16:33.285 Df PulseLabWatch[42766:1e7f4] [com.apple.runningboard:connection] Initializing connection
+2026-12-09 06:16:33.285 Df PulseLabWatch[42766:1e7f4] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-09 06:16:33.285 Df PulseLabWatch[42766:1e7f8] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-09 06:16:33.285 Df PulseLabWatch[42766:1e7f8] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-09 06:16:33.285 Df PulseLabWatch[42766:1e7f8] [com.apple.xpc:connection] [0x10f859f40] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-09 06:16:33.286 Df PulseLabWatch[42766:1e7dd] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-09 06:16:33.286 Df PulseLabWatch[42766:1e7f7] [com.apple.xpc:connection] [0x10f85a1c0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-09 06:16:33.288 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplication init]:58: Inited
+2026-12-09 06:16:33.288 Df PulseLabWatch[42766:1e7dd] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-09 06:16:33.289 Df PulseLabWatch[42766:1e7f8] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-09 06:16:33.290 A  PulseLabWatch[42766:1e7f6] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:16:33.290 Df PulseLabWatch[42766:1e7dd] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-09 06:16:33.290 Df PulseLabWatch[42766:1e7f8] [com.apple.runningboard:connection] Identity resolved as app<com.troydunn.pulselab.watchkitapp((null))>
+2026-12-09 06:16:33.292 Df PulseLabWatch[42766:1e7f4] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10f814e10>
+2026-12-09 06:16:33.293 Df PulseLabWatch[42766:1e7dd] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x10f98d340; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-09 06:16:33.298 Df PulseLabWatch[42766:1e7f4] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10f99ea40>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 2298 (elapsed = 0).
+2026-12-09 06:16:33.298 Df PulseLabWatch[42766:1e7dd] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10f879c20 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-09 06:16:33.298 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-09 06:16:33.299 Df PulseLabWatch[42766:1e7dd] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x10f879c20 com.apple.frontboard.systemappservices> sent handshake
+2026-12-09 06:16:33.299 Df PulseLabWatch[42766:1e7dd] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x10f98f440>
+2026-12-09 06:16:33.300 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-09 06:16:33.301 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-09 06:16:33.302 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-09 06:16:33.302 Df PulseLabWatch[42766:1e7dd] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-09 06:16:33.302 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-09 06:16:33.302 Df PulseLabWatch[42766:1e7dd] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:16:33.303 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-09 06:16:33.303 Df PulseLabWatch[42766:1e7dd] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:16:33.303 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-09 06:16:33.303 Df PulseLabWatch[42766:1e7dd] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:16:33.304 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-09 06:16:33.304 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-09 06:16:33.305 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-09 06:16:33.305 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-09 06:16:33.305 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-09 06:16:33.306 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-09 06:16:33.307 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-09 06:16:33.309 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10f85a080> for initial
+2026-12-09 06:16:33.309 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-09 06:16:33.310 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10f85a080> for CADisplay KVO
+2026-12-09 06:16:33.310 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-09 06:16:33.310 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-09 06:16:33.311 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-09 06:16:33.311 Df PulseLabWatch[42766:1e7f4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-09 06:16:33.312 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <CUISWatchKitApplicationSceneTransitionContext> on FBSSceneTransitionContext
+2026-12-09 06:16:33.313 Df PulseLabWatch[42766:1e7dd] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-09 06:16:33.313 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] PUICApplicationSceneSettings setting counterpart class: PUICMutableApplicationSceneSettings
+2026-12-09 06:16:33.313 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] Realizing settings extension PUICApplicationSceneSettingsExtension on FBSSceneSettings
+2026-12-09 06:16:33.316 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-09 06:16:33.317 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] PUICApplicationSceneClientSettings setting counterpart class: PUICMutableApplicationSceneClientSettings
+2026-12-09 06:16:33.318 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] Realizing settings extension PUICApplicationSceneClientSettingsExtension on FBSSceneClientSettings
+2026-12-09 06:16:33.321 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-09 06:16:33.324 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <PUICApplicationSceneTransitionContextInterface> on FBSSceneTransitionContext
+2026-12-09 06:16:33.325 Df PulseLabWatch[42766:1e7fa] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-09 06:16:33.351 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate application:didFinishLaunchingSuspendedWithOptions:]:780: launched suspended
+2026-12-09 06:16:33.363 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:extension_loading] -[SPExtensionConnection _setupApp]:353: com.troydunn.pulselab.watchkitapp
+2026-12-09 06:16:33.364 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] setMainExtensionAndApplicationBundles:24: extensionBundle: /Users/runner/Library/Developer/CoreSimulator/Devices/6D07DD7B-1060-4DAD-A81C-FCD3AB822D9A/data/Containers/Bundle/Application/B50F1A8B-D8BD-45E7-9334-77E8842CDDE6/PulseLabWatch.app, appBundle /Users/runner/Library/Developer/CoreSimulator/Devices/6D07DD7B-1060-4DAD-A81C-FCD3AB822D9A/data/Containers/Bundle/Application/B50F1A8B-D8BD-45E7-9334-77E8842CDDE6/PulseLabWatch.app
+2026-12-09 06:16:33.364 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:extension_loading] +[SPRemoteInterface startRemoteInterfaceWithBundle:]:308: startRemoteInterfaceWithBundle:NSBundle </Users/runner/Library/Developer/CoreSimulator/Devices/6D07DD7B-1060-4DAD-A81C-FCD3AB822D9A/data/Containers/Bundle/Application/B50F1A8B-D8BD-45E7-9334-77E8842CDDE6/PulseLabWatch.app> (loaded)
+2026-12-09 06:16:33.365 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:extension_loading] -[SPRemoteInterface createExtensionDelegateWithClassName:]:3862: SwiftUI.ExtensionDelegate
+2026-12-09 06:16:33.365 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface createExtensionDelegateWithClassName:]:3876: Created WKExtensionDelegate of class SwiftUI.ExtensionDelegate
+2026-12-09 06:16:33.366 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface _extensionDelegateDidChange]:3883: delegate <SwiftUI.ExtensionDelegate: 0x10f96de60> _handlesBGTasks=1
+2026-12-09 06:16:33.366 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] +[SPRemoteInterface _remoteIdentifier]_block_invoke:344: ComF:->ComD Gizmo app identifier com.troydunn.pulselab.watchkitapp
+2026-12-09 06:16:33.366 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:extension_loading] -[SPRemoteInterface setApplicationConnection:]:4091: connection=<SPExtensionConnection: 0x10f85b340>
+2026-12-09 06:16:33.366 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:extension_loading] -[SPRemoteInterface extensionDidBeginUsingWithLaunchEnv:launchArgs:launchedSuspendedNotInDock:]:3951: did begin using
+2026-12-09 06:16:33.366 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:extension_loading] -[SPRemoteInterface extensionDidBeginUsingWithLaunchEnv:launchArgs:launchedSuspendedNotInDock:]:3970: no complication implemented so not instantiating complication server.
+2026-12-09 06:16:33.369 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:extension_loading] -[SPExtensionConnection _setupApp]:378: Set up native app for com.troydunn.pulselab.watchkitapp
+2026-12-09 06:16:33.369 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate application:_didFinishLaunchingWithOptions:]_block_invoke:873: Got applicationRootInterfaceControllerClass SwiftUI.InterfaceController from extensionDelegate
+2026-12-09 06:16:33.371 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate application:_didFinishLaunchingWithOptions:]:933: self.hasReceivedNonClockKitEvent == NO
+2026-12-09 06:16:33.371 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-09 06:16:33.373 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-09 06:16:33.373 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-09 06:16:33.374 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-09 06:16:33.379 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate didReceiveNonClockKitEvent]:3358: firstNonClockKitEvent=1
+2026-12-09 06:16:33.381 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPExtensionConnection connectWithIdentifier:completion:]_block_invoke:282: connecting to gizmoappd for serverIdentifier=com.troydunn.pulselab.watchkitapp clientIdentifier=A70E0001
+2026-12-09 06:16:33.381 Df PulseLabWatch[42766:1e7dd] [com.apple.xpc:connection] [0x10f85a6c0] activating connection: mach=true listener=false peer=false name=com.apple.gizmoappd
+2026-12-09 06:16:33.382 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPExtensionConnection connectWithIdentifier:completion:]_block_invoke:291: Began suspended launch
+2026-12-09 06:16:33.384 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate application:_didFinishLaunchingWithOptions:]:945: root view controller hasn't loaded yet
+2026-12-09 06:16:33.385 A  PulseLabWatch[42766:1e7dd] (PepperUICore) Scene didInitializeWithEvent
+2026-12-09 06:16:33.386 Df PulseLabWatch[42766:1e7fa] [com.apple.watchkit:default] -[SPExtensionConnection setExtensionIsDebugging:]:1014: for com.troydunn.pulselab.watchkitapp, extensionIsDebugging=0
+2026-12-09 06:16:33.401 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate application:configurationForConnectingSceneSession:options:]:1511: connectingSceneSession.role=UIWindowSceneSessionRoleApplication, connectingSceneSession.persistentIdentifier=com.troydunn.pulselab.watchkitapp
+2026-12-09 06:16:33.401 E  PulseLabWatch[42766:1e7dd] [com.apple.UIKit:SceneConfiguration] Info.plist contained no UIScene configuration dictionary (looking for configuration named "Default Configuration")
+2026-12-09 06:16:33.401 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate application:configurationForConnectingSceneSession:options:]:1516: Returning configuration.delegateClass=SPApplicationSceneDelegate
+2026-12-09 06:16:33.402 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x7ff9424182b0>
+2026-12-09 06:16:33.402 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x10f814e10>
+2026-12-09 06:16:33.402 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x10f814e10>
+2026-12-09 06:16:33.402 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10f9c4ec0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 2298 (elapsed = 0).
+2026-12-09 06:16:33.403 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 2 -> 2, <UIWindowScene: 0x10f9fd200> (com.troydunn.pulselab.watchkitapp)
+2026-12-09 06:16:33.404 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomWatch to LastOneWins
+2026-12-09 06:16:33.407 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:EventDeferring] [0x10fa20700] Initialized with scene: <UIWindowScene: 0x10f9fd200>; behavior: <_UIEventDeferringBehavior_Default: 0x10fad8360>; availableForProcess: 1, systemShellManagesKeyboardFocus: 0
+2026-12-09 06:16:33.408 Df PulseLabWatch[42766:1e7dd] [com.apple.BacklightServices:scenes] 0x10f8125b0 setDelegate:<0x10f926e50 _UIBacklightEnvironment> hasDelegate:YES for environment:com.troydunn.pulselab.watchkitapp
+2026-12-09 06:16:33.409 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:UIBacklightEnvironment] Updated traitOverrides: <UITraitCollection: 0x10f85bc00; >
+2026-12-09 06:16:33.409 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:UIBacklightEnvironment] Updated traitOverrides: <UITraitCollection: 0x10f85bc00; >
+2026-12-09 06:16:33.409 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:UIBacklightEnvironment] Updated traitOverrides: <UITraitCollection: 0x10f844000; >
+2026-12-09 06:16:33.413 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.413 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.416 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:UIBacklightEnvironment] Updated traitOverrides: <UITraitCollection: 0x10f85bc00; >
+2026-12-09 06:16:33.428 Df PulseLabWatch[42766:1e7dd] [com.apple.xpc:connection] [0x10f844280] activating connection: mach=true listener=false peer=false name=com.apple.Carousel.CSLSDetentService
+2026-12-09 06:16:33.430 Df PulseLabWatch[42766:1e7fa] [com.apple.Carousel:detents] received preferences
+2026-12-09 06:16:33.430 Df PulseLabWatch[42766:1e7fa] [com.apple.Carousel:detents] CSLSDetentServiceConnection: service com.apple.Carousel.CSLSDetentService connected
+2026-12-09 06:16:33.431 Df PulseLabWatch[42766:1e7fa] [com.apple.Carousel:detents] received detents, mapped by type {
+2026-12-09 06:16:33.432 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate application:_didFinishLaunchingWithOptions:]_block_invoke_2:973: Calling applicationDidFinishLaunching on <SwiftUI.ExtensionDelegate: 0x10f96de60>
+2026-12-09 06:16:33.439 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPExtensionConnection interfaceViewController:createCompanionControllerClass:properties:initializationContextID:info:gestureDescriptions:interfaceControllerCreationCompletion:]:1753: GizF:<-GizApp controllerClass=SwiftUI.InterfaceController
+2026-12-09 06:16:33.440 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface createViewController:className:properties:contextID:info:gestureDescriptions:clientIdentifier:interfaceControllerCreationCompletion:]_block_invoke_3:3149: !!! Create controller - clientIdentifier:A70E0001, viewControllerIdentifier:A70E0002, className:SwiftUI.InterfaceController
+2026-12-09 06:16:33.440 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] spUtils_enterAPICallbackCriticalSection:624: __isInAPICallbackCriticalSectionRefCount=1
+2026-12-09 06:16:33.440 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface _registerInterfaceController:interfaceControllerID:interfaceControllerClientID:applicationRootController:]:2439: registering controller <SwiftUI.InterfaceController: 0x10fb86920> with id A70E0002 and clientIdentifier A70E0001
+2026-12-09 06:16:33.440 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface _registerInterfaceController:interfaceControllerID:interfaceControllerClientID:applicationRootController:]:2452: _interfaceControllers={
+2026-12-09 06:16:33.440 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface _registerInterfaceController:interfaceControllerID:interfaceControllerClientID:applicationRootController:]:2462: Found 0 pending blocks for view controller with ID A70E0002. Executing them now.
+2026-12-09 06:16:33.440 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] spUtils_exitAPICallbackCriticalSection:631: __isInAPICallbackCriticalSectionRefCount=0
+2026-12-09 06:16:33.455 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.463 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.464 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-09 06:16:33.464 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10f9fd200: Window became key in scene: UIWindow: 0x10fba2000; contextId: 0xAA20421C: reason: UIWindowScene: 0x10f9fd200: Window requested to become key in scene: 0x10fba2000
+2026-12-09 06:16:33.464 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10f9fd200; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10fba2000; reason: UIWindowScene: 0x10f9fd200: Window requested to become key in scene: 0x10fba2000
+2026-12-09 06:16:33.464 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10fba2000; contextId: 0xAA20421C; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:com.troydunn.pulselab.watchkitapp
+2026-12-09 06:16:33.464 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:EventDeferring] [0x10fa20700] Begin local event deferring requested for token: 0x10f96c660; environments: 1; reason: UIWindowScene: 0x10f9fd200: Begin event deferring in keyboardFocus for window: 0x10fba2000
+2026-12-09 06:16:33.465 Df PulseLabWatch[42766:1e7dd] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-09 06:16:33.465 Df PulseLabWatch[42766:1e7dd] [com.apple.xpc:connection] [0x10f845680] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-09 06:16:33.467 Df PulseLabWatch[42766:1e7fa] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-09 06:16:33.468 Df PulseLabWatch[42766:1e7dd] [com.apple.WatchGestures:ui] WAGUIGestureRecognizerInstaller(<WAGUIPrimaryGestureNegativeInteraction: 0x10f814f00>) installed: NO -> YES
+2026-12-09 06:16:33.468 Df PulseLabWatch[42766:1e7dd] [com.apple.WatchGestures:ui] WAGUIGestureRecognizerInstaller(<WAGUICrownPressDismissGestureInteraction: 0x113010c40>) installed: NO -> YES
+2026-12-09 06:16:33.470 Df PulseLabWatch[42766:1e7dd] [com.apple.WatchGestures:ui] didMoveToView: <WAGUIPrimaryGestureNegativeInteraction: 0x10f814f00> -> <UIWindow: 0x10fba2000; frame = (0 0; 211 257); gestureRecognizers = <NSArray: 0x10f80fac0>; backgroundColor = <UIDynamicSystemColor: 0x10fbbcb80; name = _windowBackgroundColor>; layer = <UIWindowLayer: 0x10fbbcd00>>
+2026-12-09 06:16:33.470 Df PulseLabWatch[42766:1e7dd] [com.apple.WatchGestures:ui] didMoveToView: <WAGUICrownPressDismissGestureInteraction: 0x113010c40> -> <UIWindow: 0x10fba2000; frame = (0 0; 211 257); gestureRecognizers = <NSArray: 0x113002580>; backgroundColor = <UIDynamicSystemColor: 0x10fbbcb80; name = _windowBackgroundColor>; layer = <UIWindowLayer: 0x10fbbcd00>>
+2026-12-09 06:16:33.470 Df PulseLabWatch[42766:1e7dd] [com.apple.WatchGestures:WatchGesturesApplication] Enabled default watch gesture pinch interactions for key window: <UIWindow: 0x10fba2000; frame = (0 0; 211 257); gestureRecognizers = <NSArray: 0x113002580>; backgroundColor = <UIDynamicSystemColor: 0x10fbbcb80; name = _windowBackgroundColor>; layer = <UIWindowLayer: 0x10fbbcd00>>
+2026-12-09 06:16:33.472 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate applicationWillEnterForeground:]:677: isSuspended=1, isSuspendedUnderLock=0, isSuspendedEventsOnly=0
+2026-12-09 06:16:33.474 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface forwardDidEnterForegroundToScenesInViewController:]:3567: viewControllerID=A70E0002
+2026-12-09 06:16:33.474 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate applicationWillEnterForeground:]:705: Updating appState
+2026-12-09 06:16:33.474 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate _updateAppState:]:3505: Updating appState to 0, suspendedUnderLock=0
+2026-12-09 06:16:33.474 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate _updateAppState:]_block_invoke:3509: GizF:<-GizApp state=0, suspendedUnderLock=0
+2026-12-09 06:16:33.474 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[WKApplication setApplicationState:]:74: Updating appState from 1 to 0
+2026-12-09 06:16:33.475 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[WKExtension setApplicationState:]:109: Updating appState from 1 to 0
+2026-12-09 06:16:33.475 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate applicationDidBecomeActive:]:1023: Updating appState
+2026-12-09 06:16:33.475 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate _updateAppState:]:3505: Updating appState to 0, suspendedUnderLock=0
+2026-12-09 06:16:33.475 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate _updateAppState:]_block_invoke:3509: GizF:<-GizApp state=0, suspendedUnderLock=0
+2026-12-09 06:16:33.475 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[WKApplication setApplicationState:]:74: Updating appState from 0 to 0
+2026-12-09 06:16:33.475 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[WKExtension setApplicationState:]:109: Updating appState from 0 to 0
+2026-12-09 06:16:33.475 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate applicationDidBecomeActive:]_block_invoke:1041: creating os_transaction appActive-D5841A83-0954-4FA7-AAF9-892C70668621
+2026-12-09 06:16:33.476 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPApplicationDelegate applicationDidBecomeActive:]_block_invoke:1047: Calling applicationDidBecomeActive on <SwiftUI.ExtensionDelegate: 0x10f96de60>
+2026-12-09 06:16:33.476 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPExtensionConnection interfaceViewControllerActivate:]:1771: GizF:<-GizApp vcID=A70E0002
+2026-12-09 06:16:33.476 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface _createActiveViewControllerTransaction:]:4729: created os_transaction activeVC-A70E0002-1602DCBB-4F6C-45B0-AF1F-8B5C5F20309B, _activeViewControllerTransactions={
+2026-12-09 06:16:33.476 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] +[SPRemoteInterface setControllerActive:]:1140: after setting A70E0002 active, __controllerActive={
+2026-12-09 06:16:33.476 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] spUtils_enterAPICallbackCriticalSection:624: __isInAPICallbackCriticalSectionRefCount=1
+2026-12-09 06:16:33.476 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface _activateViewController:clientIdentifier:]:3273: Calling willActivate for A70E0002
+2026-12-09 06:16:33.476 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] spUtils_exitAPICallbackCriticalSection:631: __isInAPICallbackCriticalSectionRefCount=0
+2026-12-09 06:16:33.477 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: com.troydunn.pulselab.watchkitapp  persistentID: com.troydunn.pulselab.watchkitapp
+2026-12-09 06:16:33.478 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2048 -> 6144; animating application lifecycle event: 0
+2026-12-09 06:16:33.478 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6144 -> 4096; animating application lifecycle event: 0
+2026-12-09 06:16:33.479 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4096 -> 0; animating application lifecycle event: 0
+2026-12-09 06:16:33.479 Df PulseLabWatch[42766:1e7dd] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-09 06:16:33.479 Df PulseLabWatch[42766:1e7fa] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-09 06:16:33.480 Df PulseLabWatch[42766:1e7fa] [com.apple.xpc:session] [0x10f817110] Session created.
+2026-12-09 06:16:33.480 Df PulseLabWatch[42766:1e7fa] [com.apple.xpc:session] [0x10f817110] Session created from connection [0x10f845e00]
+2026-12-09 06:16:33.480 Df PulseLabWatch[42766:1e7fa] [com.apple.xpc:connection] [0x10f845e00] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-09 06:16:33.480 Df PulseLabWatch[42766:1e7fa] [com.apple.xpc:session] [0x10f817110] Session activated
+2026-12-09 06:16:33.763 Df PulseLabWatch[42766:1e7dd] [com.apple.WatchGestures:ui] WAGUIGestureRecognizerInstaller(<WAGUIPrimaryGestureViewInteraction: 0x10f8730c0>) installed: NO -> YES
+2026-12-09 06:16:33.765 Df PulseLabWatch[42766:1e7dd] [com.apple.WatchGestures:ui] didMoveToView: <WAGUIPrimaryGestureViewInteraction: 0x10f8730c0> -> <SwiftUI.HostingScrollView: 0x11311c000; baseClass = UIScrollView; frame = (0 0; 0 0); clipsToBounds = YES; gestureRecognizers = <NSArray: 0x118831cb0>; layer = <CALayer: 0x118831920>; contentOffset: {0, 0}; contentSize: {0, 0}; adjustedContentInset: {0, 0, 0, 0}>
+2026-12-09 06:16:33.820 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.822 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] status bar hidden updated to 0
+2026-12-09 06:16:33.850 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.851 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] status bar hidden updated to 0
+2026-12-09 06:16:33.895 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.896 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] status bar hidden updated to 0
+2026-12-09 06:16:33.915 Df PulseLabWatch[42766:1e7fd] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-09 06:16:33.915 Df PulseLabWatch[42766:1e7fd] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x10f9c4ec0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 2298 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x7ff9424182b0>
+2026-12-09 06:16:33.916 Df PulseLabWatch[42766:1e7fd] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10f814e10> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x10f9c4ec0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 2298 (elapsed = 0))
+2026-12-09 06:16:33.916 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface finishActivatingVCWithID:completion:]:3396: interfaceViewControllerId is active, calling block immediately = A70E0002
+2026-12-09 06:16:33.916 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] spUtils_enterAPICallbackCriticalSection:624: __isInAPICallbackCriticalSectionRefCount=1
+2026-12-09 06:16:33.917 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] -[SPRemoteInterface didAppearViewController:clientIdentifier:]_block_invoke_4:3340: Calling didAppear for A70E0002
+2026-12-09 06:16:33.917 Df PulseLabWatch[42766:1e7dd] [com.apple.watchkit:default] spUtils_exitAPICallbackCriticalSection:631: __isInAPICallbackCriticalSectionRefCount=0
+2026-12-09 06:16:33.917 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.918 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] status bar hidden updated to 0
+2026-12-09 06:16:33.918 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] [com.troydunn.pulselab.watchkitapp] updating status bar hidden = NO
+2026-12-09 06:16:33.919 Df PulseLabWatch[42766:1e7dd] [com.apple.PepperUICore:Navigation] status bar hidden updated to 0
+2026-12-09 06:16:33.920 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:ExternalGestureCollector] Active external gesture recognizers did change: <_UIExternalGestureCollection: 0x1133af3e0; active gestures: "doubleTap, flick">
+2026-12-09 06:16:33.922 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-09 06:16:33.922 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x10f99ea40>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 2298 (elapsed = 0), _expireHandler: (null)
+2026-12-09 06:16:33.922 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x10f814e10> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x10f99ea40>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 2298 (elapsed = 0))
+2026-12-09 06:16:33.922 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x10f814e10> for task identifier: 1
+2026-12-09 06:16:33.923 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-09 06:16:33.924 A  PulseLabWatch[42766:1e7dd] (PepperUICore) Scene handleEvent
+2026-12-09 06:16:33.925 Df PulseLabWatch[42766:1e7dd] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: com.troydunn.pulselab.watchkitapp  persistentID: com.troydunn.pulselab.watchkitapp
+2026-12-09 06:16:33.963 Df PulseLabWatch[42766:1e7dd] [com.apple.network:activity] Unsetting the global parent activity (null)
+2026-12-09 06:16:33.963 Df PulseLabWatch[42766:1e7dd] [com.apple.network:activity] Unset the global parent activity
+2026-12-09 06:16:34.289 A  PulseLabWatch[42766:1e7fd] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:16:34.416 A  PulseLabWatch[42766:1e7fd] (RunningBoardServices) didChangeInheritances

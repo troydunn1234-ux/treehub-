@@ -1,0 +1,2 @@
+2026-12-09 06:04:24.270 E  PulseLab[24155:12298] [com.apple.wcd:WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-09 06:04:24.338 E  PulseLab[24155:12298] [com.apple.wcd:WC] WCSession is not paired

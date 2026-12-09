@@ -1,0 +1,235 @@
+2026-12-09 06:00:10.454 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fe04940] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-09 06:00:10.965 A  PulseLab[17677:dbdc] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-09 06:00:10.970 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-09 06:00:10.970 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-09 06:00:10.970 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002127840>
+2026-12-09 06:00:10.970 Df PulseLab[17677:dbf1] [com.apple.runningboard:connection] Initializing connection
+2026-12-09 06:00:10.971 Df PulseLab[17677:dbf1] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-09 06:00:10.971 Df PulseLab[17677:dbdc] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-09 06:00:10.971 Df PulseLab[17677:dbdc] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-09 06:00:10.971 Df PulseLab[17677:dbdc] [com.apple.xpc:connection] [0x10fd0a430] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-09 06:00:10.972 Df PulseLab[17677:dba3] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=17677 task=PulseLab[17677]/0#-1 LF=22
+2026-12-09 06:00:10.974 Df PulseLab[17677:dba3] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-09 06:00:10.975 Df PulseLab[17677:dbf5] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-09 06:00:10.975 Df PulseLab[17677:dbf5] [com.apple.xpc:connection] [0x10fe14370] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-09 06:00:10.989 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-09 06:00:10.990 Df PulseLab[17677:dba3] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-09 06:00:10.991 Df PulseLab[17677:dba3] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-09 06:00:10.992 Df PulseLab[17677:dba3] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-09 06:00:10.998 Df PulseLab[17677:dba3] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600000223620; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-09 06:00:10.999 Df PulseLab[17677:dba3] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003009560 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-09 06:00:10.999 Df PulseLab[17677:dba3] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003009560 com.apple.frontboard.systemappservices> sent handshake
+2026-12-09 06:00:11.000 Df PulseLab[17677:dba3] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x600000226c20>
+2026-12-09 06:00:11.002 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-09 06:00:11.003 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-09 06:00:11.004 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-09 06:00:11.004 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-09 06:00:11.004 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-09 06:00:11.005 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-09 06:00:11.006 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-09 06:00:11.006 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-09 06:00:11.007 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-09 06:00:11.007 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-09 06:00:11.007 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-09 06:00:11.008 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-09 06:00:11.008 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-09 06:00:11.008 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-09 06:00:11.009 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-09 06:00:11.010 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-09 06:00:11.011 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-09 06:00:11.021 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-09 06:00:11.021 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-09 06:00:11.022 Df PulseLab[17677:dbf7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-09 06:00:11.027 Df PulseLab[17677:dba3] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10fd0bcf0> for initial
+2026-12-09 06:00:11.028 Df PulseLab[17677:dba3] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10fd0bcf0> for CADisplay KVO
+2026-12-09 06:00:11.034 Df PulseLab[17677:dba3] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-09 06:00:11.035 Df PulseLab[17677:dba3] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = UICTContentSizeCategoryL
+2026-12-09 06:00:11.049 Df PulseLab[17677:dba3] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-09 06:00:11.053 Df PulseLab[17677:dba3] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:00:11.054 Df PulseLab[17677:dba3] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:00:11.055 Df PulseLab[17677:dba3] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-09 06:00:11.057 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-09 06:00:12.092 A  PulseLab[17677:dbf8] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:00:12.094 Df PulseLab[17677:dbdc] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-09 06:00:12.094 Df PulseLab[17677:dbdc] [com.apple.runningboard:connection] Identity resolved as app<com.troydunn.pulselab((null))>
+2026-12-09 06:00:12.095 Df PulseLab[17677:dba3] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Creating a user notification center
+2026-12-09 06:00:12.096 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002127840>
+2026-12-09 06:00:12.096 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001713bc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1317 (elapsed = 0).
+2026-12-09 06:00:12.096 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-09 06:00:12.096 Df PulseLab[17677:dba3] [com.apple.wcd:WC] -[WCSession _init] WCSession initialized
+2026-12-09 06:00:12.097 Df PulseLab[17677:dba3] [com.apple.wcd:WC] -[WCSession setDelegate:] delegateSupportsAsyncActivate: YES, delegateSupportsActiveDeviceSwitch: YES
+2026-12-09 06:00:12.097 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-09 06:00:12.097 A  PulseLab[17677:dba3] (WatchConnectivity) activateSession
+2026-12-09 06:00:12.098 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-09 06:00:12.098 Df PulseLab[17677:dba3] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke
+2026-12-09 06:00:12.099 Df PulseLab[17677:dba3] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke informing daemon ready for session state
+2026-12-09 06:00:12.100 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-09 06:00:12.100 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fa05170] activating connection: mach=true listener=false peer=false name=com.apple.wcd
+2026-12-09 06:00:12.101 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-09 06:00:12.102 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-09 06:00:12.103 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-09 06:00:12.103 Df PulseLab[17677:dba3] [com.apple.BackgroundTasks:Framework] submitTaskRequest: <BGAppRefreshTaskRequest: com.troydunn.pulselab.refresh, earliestBeginDate: 2026-12-09 06:30:12 +0000>
+2026-12-09 06:00:12.103 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-09 06:00:12.104 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-09 06:00:12.104 Df PulseLab[17677:dbf1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-09 06:00:12.105 Df PulseLab[17677:dba3] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-09 06:00:12.105 Df PulseLab[17677:dba3] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-09 06:00:12.105 Df PulseLab[17677:dba3] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-09 06:00:12.111 Df PulseLab[17677:dbf7] [com.apple.wcd:WC] -[WCSession handleSessionStateChanged:]_block_invoke <WCSessionState: 0x600000c1dce0, reachable: NO, paired: NO, appInstalled: NO, complicationEnabled: NO(50), pairingID: (null), pairedDevicesPairingIDs: (null), appInstallationID: (null)>
+2026-12-09 06:00:12.111 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10ff09590] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-09 06:00:12.111 Df PulseLab[17677:dbf7] [com.apple.wcd:WC] -[WCSession onqueue_completeSwitchTask:withSessionState:] <WCActiveDeviceSwitchTask: 0x6000002015a0, clientReadyForSessionState: YES, taskState: ActivationRequested>
+2026-12-09 06:00:12.112 Df PulseLab[17677:dbf7] [com.apple.wcd:WC] -[WCSession onDelegateQueueIfTriggeringKVO_updateSessionState:triggerKVO:] <WCSessionState: 0x600000c1dce0, reachable: NO, paired: NO, appInstalled: NO, complicationEnabled: NO(50), pairingID: (null), pairedDevicesPairingIDs: (null), appInstallationID: (null)>, triggerKVO: NO
+2026-12-09 06:00:12.112 Df PulseLab[17677:dbf7] [com.apple.wcd:WC] -[WCSession handleSessionStateChanged:]_block_invoke <WCSessionState: 0x600000c1dce0, reachable: NO, paired: NO, appInstalled: NO, complicationEnabled: NO(50), pairingID: (null), pairedDevicesPairingIDs: (null), appInstallationID: (null)>
+2026-12-09 06:00:12.113 Df PulseLab[17677:dbfb] [com.apple.wcd:WC] -[WCSession onqueue_completeSwitchTask:withSessionState:]_block_invoke_2 hasContentPending: NO
+2026-12-09 06:00:12.113 E  PulseLab[17677:dbfb] [com.apple.wcd:WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-09 06:00:12.113 Df PulseLab[17677:dbf1] [com.apple.wcd:WC] -[WCSession onqueue_startNextDeviceSwitch] no tasks queued after <WCActiveDeviceSwitchTask: 0x6000002015a0, clientReadyForSessionState: YES, taskState: ActivationCompleted>
+2026-12-09 06:00:12.116 E  PulseLab[17677:dbfb] [com.apple.wcd:WC] WCSession is not paired
+2026-12-09 06:00:12.117 Df PulseLab[17677:dbfb] [com.apple.wcd:WC] -[WCSession didSessionStateChange:withChangeHandler:] no change
+2026-12-09 06:00:12.154 Df PulseLab[17677:dba3] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-09 06:00:12.154 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fa13bc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-09 06:00:12.156 Df PulseLab[17677:dbf1] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-09 06:00:12.157 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-09 06:00:12.158 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 2 -> 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:12.159 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:12.159 Df PulseLab[17677:dba3] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x600002941a40>; with scene: <UIWindowScene: 0x10fa1c1f0>
+2026-12-09 06:00:12.159 Df PulseLab[17677:dba3] [com.apple.BacklightServices:scenes] 0x600000c28390 setDelegate:<0x600000c17f90 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.troydunn.pulselab-default
+2026-12-09 06:00:12.160 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:12.160 Df PulseLab[17677:dba3] [com.apple.UIKit:EventDeferring] [0x600002941c00] Initialized with scene: <UIWindowScene: 0x10fa1c1f0>; behavior: <_UIEventDeferringBehavior_iOS: 0x600000237dc0>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-09 06:00:12.162 Df PulseLab[17677:dbf1] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-09 06:00:12.162 Df PulseLab[17677:dba3] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x6000026132a0; process scope; status: target> was:none
+2026-12-09 06:00:12.163 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-09 06:00:12.163 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10fa1c1f0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default
+2026-12-09 06:00:12.163 Df PulseLab[17677:dba3] [com.apple.UIKit:EventDeferring] [0x600002941c00] Scene target of event deferring environments did update: scene: 0x10fa1c1f0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-09 06:00:12.163 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10fa1c1f0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default
+2026-12-09 06:00:12.163 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c30390: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-09 06:00:12.163 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-09 06:00:12.163 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10fa1c1f0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10fa1c1f0: Window scene became target of keyboard environment
+2026-12-09 06:00:12.164 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:12.164 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:12.166 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:12.192 A  PulseLab[17677:dbfb] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:00:12.237 Df PulseLab[17677:dba3] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91) Scene updated orientation preferences: none -> ( Pu )
+2026-12-09 06:00:12.244 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-09 06:00:12.244 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10fa1c1f0: Window became key in scene: UIWindow: 0x10ff12cd0; contextId: 0xBACAAD68: reason: UIWindowScene: 0x10fa1c1f0: Window requested to become key in scene: 0x10ff12cd0
+2026-12-09 06:00:12.244 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10fa1c1f0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10ff12cd0; reason: UIWindowScene: 0x10fa1c1f0: Window requested to become key in scene: 0x10ff12cd0
+2026-12-09 06:00:12.244 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10ff12cd0; contextId: 0xBACAAD68; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default
+2026-12-09 06:00:12.244 Df PulseLab[17677:dba3] [com.apple.UIKit:EventDeferring] [0x600002941c00] Begin local event deferring requested for token: 0x60000261e940; environments: 1; reason: UIWindowScene: 0x10fa1c1f0: Begin event deferring in keyboardFocus for window: 0x10ff12cd0
+2026-12-09 06:00:12.247 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:12.247 Df PulseLab[17677:dbf1] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x6000026132a0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default; status: ancestor> was:target
+2026-12-09 06:00:12.248 Df PulseLab[17677:dba3] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.troydunn.pulselab-default  persistentID: 6725991C-FA3E-46DE-BC43-89C113BC3B91
+2026-12-09 06:00:12.248 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-09 06:00:12.249 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-09 06:00:12.249 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-09 06:00:12.249 Df PulseLab[17677:dba3] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-09 06:00:12.249 Df PulseLab[17677:dbdc] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-09 06:00:12.250 Df PulseLab[17677:dbdc] [com.apple.xpc:session] [0x6000021254a0] Session created.
+2026-12-09 06:00:12.250 Df PulseLab[17677:dbdc] [com.apple.xpc:session] [0x6000021254a0] Session created from connection [0x10fd18250]
+2026-12-09 06:00:12.250 Df PulseLab[17677:dbdc] [com.apple.xpc:connection] [0x10fd18250] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-09 06:00:12.250 Df PulseLab[17677:dbdc] [com.apple.xpc:session] [0x6000021254a0] Session activated
+2026-12-09 06:00:12.251 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:12.257 A  PulseLab[17677:dba3] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-09 06:00:12.436 A  PulseLab[17677:dba3] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-09 06:00:12.544 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:12.544 Df PulseLab[17677:dba3] [com.apple.securityd:secitemratelimit] Not internal release, disabling SIRL
+2026-12-09 06:00:12.544 Df PulseLab[17677:dba3] [com.apple.securityd:thread-local-client-debug] SecSecurityClientGet new thread!
+2026-12-09 06:00:12.545 Df PulseLab[17677:dba3] [com.apple.securityd:keychain] System Keychain Always Supported set via feature flag to disabled
+2026-12-09 06:00:12.545 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10ff0b440] activating connection: mach=true listener=false peer=false name=com.apple.securityd
+2026-12-09 06:00:12.546 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:12.550 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:12.551 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:12.552 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:12.552 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:12.849 Df PulseLab[17677:dbf1] [com.apple.xpc:connection] [0x10fa20380] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-09 06:00:12.850 Df PulseLab[17677:dbdc] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=17677 task=PulseLab[17677]/0#-1 LF=22
+2026-12-09 06:00:13.102 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-09 06:00:13.102 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001713bc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1317 (elapsed = 1), _expireHandler: (null)
+2026-12-09 06:00:13.102 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002127840> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001713bc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1317 (elapsed = 1))
+2026-12-09 06:00:13.102 Df PulseLab[17677:dbf1] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002127840> for task identifier: 1
+2026-12-09 06:00:14.456 Df PulseLab[17677:dba3] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=17677 task=PulseLab[17677]/0#-1 LF=22
+2026-12-09 06:00:14.458 E  PulseLab[17677:dba3] [com.apple.coreui:framework] CoreUI: CUIThemeStore: No theme registered with id=0
+2026-12-09 06:00:14.460 F  PulseLab[17677:dba3] [com.apple.coreui:framework] CoreUI: CUIThemeStore: No theme registered with id=0
+2026-12-09 06:00:14.460 A  PulseLab[17677:dba3] (libsystem_trace.dylib) Activity for state dumps
+2026-12-09 06:00:14.523 Df PulseLab[17677:dba3] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.troydunn.pulselab-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-09 06:00:14.526 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:14.752 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fd60890] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-09 06:00:14.753 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fa4fef0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-09 06:00:14.753 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x11790a590] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-09 06:00:15.007 Df PulseLab[17677:dba3] [com.apple.renderbox:misc] RBDevice: initialized bg state: false
+2026-12-09 06:00:15.008 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fd81af0] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-09 06:00:15.057 A  PulseLab[17677:dbf1] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:00:15.059 Df PulseLab[17677:dba3] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [4431D078-49C3-4E3C-86C8-2EEE2999AC72] (reporting strategy default)>
+2026-12-09 06:00:15.059 Df PulseLab[17677:dba3] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [D3D5B61E-5EAD-444C-BC56-216BD2D103F2] (reporting strategy default)>
+2026-12-09 06:00:15.059 Df PulseLab[17677:dba3] [com.apple.network:activity] Set activity <nw_activity 50:1 [4431D078-49C3-4E3C-86C8-2EEE2999AC72] (reporting strategy default)> as the global parent
+2026-12-09 06:00:15.061 Df PulseLab[17677:dba3] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-09 06:00:15.061 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fa39690] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-09 06:00:15.063 A  PulseLab[17677:dbf7] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:00:15.064 Df PulseLab[17677:dba3] [com.apple.runningboard:process] Hit the server for a process handle 17523c630000450d that resolved to: [app<com.troydunn.pulselab((null))>:17677]
+2026-12-09 06:00:15.065 Df PulseLab[17677:dba3] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-09 06:00:15.066 Df PulseLab[17677:dba3] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.troydunn.pulselab-default  persistentID: 6725991C-FA3E-46DE-BC43-89C113BC3B91
+2026-12-09 06:00:15.067 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:15.068 Df PulseLab[17677:dba3] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-09 06:00:15.068 Df PulseLab[17677:dba3] [com.apple.BackgroundTasks:Framework] Handling app launch
+2026-12-09 06:00:15.089 Df PulseLab[17677:dba3] [com.apple.UIKit:EventDeferring] [0x600002941c00] Scene target of event deferring environments did update: scene: 0x10fa1c1f0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-09 06:00:15.089 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10fa1c1f0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.troydunn.pulselab-default
+2026-12-09 06:00:15.155 Df PulseLab[17677:dba3] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-09 06:00:15.157 Df PulseLab[17677:dba3] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-09 06:00:15.158 Df PulseLab[17677:dba3] [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=17677 task=PulseLab[17677]/0#-1 LF=22
+2026-12-09 06:00:15.159 Sd PulseLab[17677:0] (EB73264B-09AE-3310-B642-B0B5D9390089) IOHIDManager State
+2026-12-09 06:00:15.159 Df PulseLab[17677:dbf7] [com.apple.CFNetwork:Default] Task <634050B4-174F-411F-9AEB-D0DF7771AA46>.<1> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-09 06:00:15.159 A  PulseLab[17677:dbf7] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-09 06:00:15.168 A  PulseLab[17677:dbf7] (RunningBoardServices) didChangeInheritances
+2026-12-09 06:00:15.179 Df PulseLab[17677:dbf1] [com.apple.CFNetwork:Summary] Task <634050B4-174F-411F-9AEB-D0DF7771AA46>.<1> summary for task success {transaction_duration_ms=16, response_status=200, cache_hit=true}
+2026-12-09 06:00:15.179 Df PulseLab[17677:dbf1] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-09 06:00:15.179 Df PulseLab[17677:dbf1] [com.apple.CFNetwork:Default] Task <634050B4-174F-411F-9AEB-D0DF7771AA46>.<1> finished successfully
+2026-12-09 06:00:15.323 Df PulseLab[17677:dba3] [com.apple.chrono:widget] Creating WidgetCenter connection.
+2026-12-09 06:00:15.589 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fd49120] activating connection: mach=true listener=false peer=false name=com.apple.chrono.widgetcenterconnection
+2026-12-09 06:00:15.628 Df PulseLab[17677:dba3] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Removing 1 pending notification requests with identifiers (
+2026-12-09 06:00:15.639 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fe7c200] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.listener
+2026-12-09 06:00:15.728 Df PulseLab[17677:dba3] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-09 06:00:15.780 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:15.785 Df PulseLab[17677:dba3] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10fa1c1f0> (6725991C-FA3E-46DE-BC43-89C113BC3B91)
+2026-12-09 06:00:15.819 Df PulseLab[17677:dbf7] [com.apple.chrono:widget] reloadAllTimelines() - reloaded all timelines
+2026-12-09 06:00:15.954 Df PulseLab[17677:dba3] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.troydunn.pulselab-default  persistentID: 6725991C-FA3E-46DE-BC43-89C113BC3B91
+2026-12-09 06:00:15.954 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-09 06:00:15.955 Df PulseLab[17677:dba3] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-09 06:00:15.955 Df PulseLab[17677:dba3] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-09 06:00:15.962 Df PulseLab[17677:dba3] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-09 06:00:15.962 Df PulseLab[17677:dbf7] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Removing 14 pending notification requests with identifiers (
+2026-12-09 06:00:15.963 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fa1c0b0] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-09 06:00:15.963 Df PulseLab[17677:dbf7] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Getting notification settings (async)
+2026-12-09 06:00:15.971 Df PulseLab[17677:dbf1] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-09 06:00:15.979 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:15.980 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:15.980 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:15.981 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:16.041 Df PulseLab[17677:dba3] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.troydunn.pulselab-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-09 06:00:16.294 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fe791c0] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-09 06:00:16.426 Df PulseLab[17677:dba3] [com.apple.xpc:connection] [0x10fe84990] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-09 06:00:16.427 A  PulseLab[17677:dbf1] (Metal) Metal Compiling Shader
+2026-12-09 06:00:17.004 A  PulseLab[17677:dbf1] (Metal) Metal Compiling Shader
+2026-12-09 06:00:17.074 F  PulseLab[17677:dba3] [com.apple.renderbox:error] building pipeline path_exterior-jba6la8feba4 took 0.778885 seconds
+2026-12-09 06:00:17.074 A  PulseLab[17677:dba3] (libsystem_trace.dylib) Activity for state dumps
+2026-12-09 06:00:17.074 A  PulseLab[17677:dbf5] (Metal) Metal Compiling Shader
+2026-12-09 06:00:17.084 A  PulseLab[17677:dbf5] (Metal) Metal Compiling Shader
+2026-12-09 06:00:17.103 A  PulseLab[17677:dbf5] (Metal) Metal Compiling Shader
+2026-12-09 06:00:17.123 A  PulseLab[17677:dbf5] (Metal) Metal Compiling Shader
+2026-12-09 06:00:17.133 A  PulseLab[17677:dbf1] (Metal) Metal Compiling Shader
+2026-12-09 06:00:17.142 A  PulseLab[17677:dbf1] (Metal) Metal Compiling Shader
+2026-12-09 06:00:17.293 Df PulseLab[17677:dba3] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Removing 1 pending notification requests with identifiers (
+2026-12-09 06:00:17.297 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:17.299 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:17.300 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:17.301 A  PulseLab[17677:dba3] (Security) SecItemCopyMatching_ios
+2026-12-09 06:00:17.337 Df PulseLab[17677:dba3] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.troydunn.pulselab-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-09 06:00:17.411 Df PulseLab[17677:dbf7] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Removing 14 pending notification requests with identifiers (
+2026-12-09 06:00:17.411 Df PulseLab[17677:dba3] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-09 06:00:17.412 Df PulseLab[17677:dbf7] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Getting notification settings (async)
+2026-12-09 06:00:17.413 Df PulseLab[17677:dbf7] [com.apple.UserNotifications:Connections] [com.troydunn.pulselab] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-09 06:00:17.415 Df PulseLab[17677:dba3] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-09 06:00:17.415 Sd PulseLab[17677:0] (8932B5E7-350E-3E7D-A9DF-0DAD1BBE74A3) UAUserActivity
+2026-12-09 06:00:19.014 Df PulseLab[17677:dba3] [com.apple.network:activity] <nw_activity 50:1 [4431D078-49C3-4E3C-86C8-2EEE2999AC72] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 10329ms
+2026-12-09 06:00:19.014 Df PulseLab[17677:dba3] [com.apple.network:activity] <nw_activity 50:2 [D3D5B61E-5EAD-444C-BC56-216BD2D103F2] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 10328ms
+2026-12-09 06:00:19.014 Df PulseLab[17677:dba3] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [4431D078-49C3-4E3C-86C8-2EEE2999AC72] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-09 06:00:19.014 Df PulseLab[17677:dba3] [com.apple.network:activity] Unset the global parent activity
+2026-12-09 06:00:40.938 Df PulseLab[17677:dbf1] [com.apple.renderbox:error] RBLayer: full image queue, 0x10fd869e0
+2026-12-09 06:00:40.939 Df PulseLab[17677:dbf1] [com.apple.renderbox:error] RBDrawable: no surface, dropping frame

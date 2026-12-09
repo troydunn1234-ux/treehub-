@@ -1,0 +1,62 @@
+[00:15] iPhone simulator: iPhone 17 Pro Max com.apple.CoreSimulator.SimRuntime.iOS-26-2; budget 50 min; load 9.0 on 4 cpus; ~8958 MB free; swap 0 MB; busiest: com.apple.CoreSimulator.CoreSimulatorService 76.9% 16 MB, tccd 6.9% 13 MB, Python 6.6% 13 MB
+[00:16]   graphics: Chipset Model: Apple Paravirtualized Graphics Device; VRAM (Total): 64 MB; Vendor: Apple (0x106b); Metal Support: Metal 2
+[02:04]   ... still on simctl bootstatus -b (96s); load 128.3 on 4 cpus; ~6745 MB free; swap 0 MB; busiest: lsd 83.1% 47 MB, diagnosticd 58.6% 85 MB, diagnosticd 46.8% 7 MB
+[03:25]   ... still on simctl bootstatus -b (162s); load 340.2 on 4 cpus; ~5674 MB free; swap 0 MB; busiest: diagnosticd 48.8% 123 MB, apsd 36.8% 46 MB, diagnosticd 28.0% 8 MB
+[04:01] iPhone simulator booted in 221s; load 506.0 on 4 cpus; ~5791 MB free; swap 0 MB; busiest: STExtractionService 94.0% 31 MB, CalendarWidgetExtension 57.0% 109 MB, WeatherWidget 43.0% 42 MB
+[08:39]   ... still on simctl io screenshot qa-out/01-today.png (108s); load 370.1 on 4 cpus; ~5542 MB free; swap 0 MB; busiest: backboardd 58.4% 105 MB, diagnosticd 53.1% 123 MB, diagnosticd 30.7% 8 MB
+[10:41] OK    01-today  -demo -pro -tab today  (336s, 150 MB)
+[10:45]   load 397.4 on 4 cpus; ~5667 MB free; swap 0 MB; busiest: backboardd 92.6% 100 MB, diagnosticd 48.7% 8 MB, diagnosticd 48.3% 122 MB
+[12:10] OK    02-alldata  -demo -pro -open alldata  (81s, 255 MB)
+[12:12]   load 452.1 on 4 cpus; ~5457 MB free; swap 0 MB; busiest: SpringBoard 65.0% 376 MB, backboardd 57.2% 119 MB, diagnosticd 53.5% 113 MB
+[13:16] OK    03-sources  -demo -pro -open sources  (60s, 222 MB)
+[13:17]   load 225.9 on 4 cpus; ~5518 MB free; swap 0 MB; busiest: diagnosticd 97.8% 104 MB, SpringBoard 60.3% 375 MB, diagnosticd 39.4% 8 MB
+[13:52] OK    04-logwhoop  -demo -pro -open logwhoop  (32s, 214 MB)
+[13:54]   load 224.7 on 4 cpus; ~5565 MB free; swap 0 MB; busiest: diagnosticd 81.8% 104 MB, backboardd 51.8% 126 MB, SpringBoard 43.4% 376 MB
+[14:25] OK    05-logwhoop-morning  -demo -pro -open logwhoopauto  (28s, 216 MB)
+[14:26]   load 201.6 on 4 cpus; ~5501 MB free; swap 0 MB; busiest: backboardd 72.6% 119 MB, WeatherWidget 61.1% 39 MB, diagnosticd 51.7% 104 MB
+[15:40] OK    06-settings  -demo -pro -tab settings  (71s, 238 MB)
+[15:41]   load 233.9 on 4 cpus; ~5719 MB free; swap 0 MB; busiest: diagnosticd 67.6% 112 MB, SpringBoard 63.1% 375 MB, backboardd 58.2% 120 MB
+[16:41] OK    07-vs-free-teaser  -demo -free -tab vs  (56s, 201 MB)
+[16:41]   load 194.4 on 4 cpus; ~5532 MB free; swap 0 MB; busiest: backboardd 74.2% 122 MB, SpringBoard 60.0% 376 MB, diagnosticd 48.8% 107 MB
+[17:19] OK    08-paywall  -demo -paywall -demoPrice 39.99 -demoPlans 19.99,2.99  (34s, 209 MB)
+[17:20]   load 175.4 on 4 cpus; ~5509 MB free; swap 0 MB; busiest: backboardd 74.8% 121 MB, SpringBoard 71.4% 376 MB, diagnosticd 67.2% 91 MB
+[17:47] OK    09-moreapps  -demo -pro -tab today -open moreapps  (23s, 220 MB)
+[17:48]   load 163.1 on 4 cpus; ~5589 MB free; swap 0 MB; busiest: SpringBoard 68.9% 376 MB, diagnosticd 53.9% 83 MB, BackgroundShortcutRunner 50.9% 112 MB
+[18:37] OK    10-today-largetype  -demo -pro -tab today  (46s, 259 MB)
+[18:39]   load 215.0 on 4 cpus; ~5482 MB free; swap 0 MB; busiest: SpringBoard 69.5% 379 MB, diagnosticd 54.9% 83 MB, diagnosticd 39.0% 8 MB
+[19:16] OK    11-logwhoop-largetype  -demo -pro -open logwhoop  (34s, 244 MB)
+[19:17]   load 188.2 on 4 cpus; ~5458 MB free; swap 0 MB; busiest: SpringBoard 70.2% 379 MB, backboardd 64.2% 123 MB, diagnosticd 54.6% 83 MB
+[19:56] OK    12-alldata-largetype  -demo -pro -open alldata  (36s, 531 MB)
+[19:58]   load 136.3 on 4 cpus; ~5368 MB free; swap 0 MB; busiest: SpringBoard 70.1% 374 MB, backboardd 56.3% 121 MB, diagnosticd 47.8% 83 MB
+[20:47] OK    13-today-light  -demo -pro -tab today  (46s, 212 MB)
+[20:49]   load 176.4 on 4 cpus; ~5663 MB free; swap 0 MB; busiest: diagnosticd 70.5% 84 MB, SpringBoard 59.2% 379 MB, (managedappdistri) 49.6% 4 MB
+[21:41] OK    14-vs  -demo -pro -tab vs  (49s, 205 MB)
+[21:43]   load 271.9 on 4 cpus; ~5678 MB free; swap 0 MB; busiest: backboardd 80.6% 122 MB, diagnosticd 70.0% 87 MB, SpringBoard 48.0% 379 MB
+[22:27] OK    15-sleep  -demo -pro -tab sleep  (41s, 187 MB)
+[22:28]   load 230.5 on 4 cpus; ~5561 MB free; swap 0 MB; busiest: SpringBoard 86.0% 379 MB, backboardd 74.7% 122 MB, diagnosticd 63.7% 87 MB
+[23:15] OK    16-heart  -demo -pro -tab heart  (43s, 232 MB)
+[23:16]   load 213.0 on 4 cpus; ~5485 MB free; swap 0 MB; busiest: SpringBoard 75.8% 379 MB, diagnosticd 68.0% 87 MB, backboardd 45.3% 122 MB
+[24:13] OK    17-stack  -demo -pro -tab stack  (54s, 167 MB)
+[24:14]   load 281.6 on 4 cpus; ~5452 MB free; swap 0 MB; busiest: backboardd 67.6% 122 MB, SpringBoard 61.6% 379 MB, diagnosticd 52.8% 87 MB
+[24:55] OK    18-moves  -demo -pro -tab moves  (37s, 204 MB)
+[24:56]   load 254.4 on 4 cpus; ~5446 MB free; swap 0 MB; busiest: backboardd 69.4% 123 MB, SpringBoard 66.1% 379 MB, diagnosticd 59.1% 87 MB
+[25:28] OK    19-readiness  -demo -pro -open readiness  (29s, 234 MB)
+[25:31]   load 222.0 on 4 cpus; ~5490 MB free; swap 0 MB; busiest: com.apple.MapKit.SnapshotService 67.3% 105 MB, diagnosticd 66.3% 96 MB, backboardd 51.1% 125 MB
+[26:02] OK    20-hrv  -demo -pro -open hrv  (28s, 267 MB)
+[26:03]   load 231.8 on 4 cpus; ~5482 MB free; swap 0 MB; busiest: diagnosticd 87.8% 104 MB, SpringBoard 48.2% 379 MB, backboardd 48.2% 144 MB
+[26:43] OK    21-moves-largetype  -demo -pro -tab moves  (37s, 285 MB)
+[26:44]   load 264.7 on 4 cpus; ~5565 MB free; swap 0 MB; busiest: SpringBoard 75.2% 379 MB, backboardd 73.5% 123 MB, diagnosticd 61.1% 111 MB
+[27:42] OK    22-vs-largetype  -demo -pro -tab vs  (52s, 243 MB)
+[27:43]   load 231.3 on 4 cpus; ~5644 MB free; swap 0 MB; busiest: SpringBoard 76.2% 379 MB, diagnosticd 69.1% 91 MB, backboardd 49.1% 123 MB
+[28:15] OK    23-readiness-largetype  -demo -pro -open readiness  (29s, 383 MB)
+[28:16]   load 217.4 on 4 cpus; ~5436 MB free; swap 0 MB; busiest: diagnosticd 75.6% 86 MB, SpringBoard 66.2% 380 MB, diagnosticd 38.4% 9 MB
+[28:45] OK    24-hrv-largetype  -demo -pro -open hrv  (26s, 357 MB)
+[28:47]   load 174.1 on 4 cpus; ~5463 MB free; swap 0 MB; busiest: SpringBoard 79.4% 379 MB, diagnosticd 63.7% 85 MB, backboardd 43.6% 153 MB
+[29:01]   app logs: 9254 lines for 24 screens
+[29:09] Watch simulator: Apple Watch Ultra 3 (49mm) com.apple.CoreSimulator.SimRuntime.watchOS-26-2
+[30:45] Watch simulator booted in 95s; load 240.1 on 4 cpus; ~5933 MB free; swap 0 MB; busiest: STExtractionService 80.9% 28 MB, diagnosticd 44.5% 9 MB, provjobd1277071229 40.3% 30 MB
+[31:07] OK    watch-w1-home  -demo  (13s, 116 MB)
+[31:07]   load 169.4 on 4 cpus; ~5938 MB free; swap 0 MB; busiest: diagnosticd 54.2% 165 MB, diagnosticd 33.4% 8 MB, triald 20.6% 38 MB
+[31:25] OK    watch-w2-empty    (13s, 112 MB)
+[31:26]   load 138.7 on 4 cpus; ~6207 MB free; swap 0 MB; busiest: diagnosticd 85.1% 165 MB, ReportCrash 31.1% 38 MB, diagnosticd 29.7% 8 MB
+[31:30]   app logs: 393 lines for 2 screens

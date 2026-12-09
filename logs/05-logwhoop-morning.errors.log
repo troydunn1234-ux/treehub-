@@ -1,0 +1,5 @@
+2026-12-09 05:59:39.740 E  PulseLab[16910:d37a] [com.apple.wcd:WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-09 05:59:39.743 E  PulseLab[16910:d37a] [com.apple.wcd:WC] WCSession is not paired
+2026-12-09 05:59:40.612 E  PulseLab[16910:d36f] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-09 06:00:00.644 E  PulseLab[16910:d32b] [com.apple.app_launch_measurement:General] CA Telemetry timedout after 20 seconds due to app launch has not reached all responsive milestones
+2026-12-09 06:00:00.645 E  PulseLab[16910:d376] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics

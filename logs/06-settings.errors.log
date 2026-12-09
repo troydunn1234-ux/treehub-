@@ -1,0 +1,5 @@
+2026-12-09 06:00:12.113 E  PulseLab[17677:dbfb] [com.apple.wcd:WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-09 06:00:12.116 E  PulseLab[17677:dbfb] [com.apple.wcd:WC] WCSession is not paired
+2026-12-09 06:00:14.458 E  PulseLab[17677:dba3] [com.apple.coreui:framework] CoreUI: CUIThemeStore: No theme registered with id=0
+2026-12-09 06:00:14.460 F  PulseLab[17677:dba3] [com.apple.coreui:framework] CoreUI: CUIThemeStore: No theme registered with id=0
+2026-12-09 06:00:17.074 F  PulseLab[17677:dba3] [com.apple.renderbox:error] building pipeline path_exterior-jba6la8feba4 took 0.778885 seconds
