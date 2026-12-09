@@ -424,6 +424,7 @@
 		D8047862EB375A268C432A11 /* RoamrTreeLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 707A82E99B82D6629DCB321C /* RoamrTreeLinks.swift */; };
 		D83E2FAD990E00783FF59E4D /* DriveEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBA08322BE0892A542B9F9C2 /* DriveEffects.swift */; };
 		D865ED5B319BD2370BA7F342 /* DataGuardSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB37EBBA074A08F26FDF957 /* DataGuardSupport.swift */; };
+		D881B3BCD8D6F46DF879FA4D /* OuraDetailCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 914D73F0131A1CCFF4AEA508 /* OuraDetailCard.swift */; };
 		D8F303AD24EE0E046362BFE9 /* StatInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23D298B2B251C80B0B9C56FE /* StatInfo.swift */; };
 		D934B55D13476E521593D35E /* ClankerrWatch.app in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = A28DDBC93021FD58B540B885 /* ClankerrWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D9BE480B0F80C2A122543355 /* RescueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D6893033DA8D7BD63ED30B /* RescueTests.swift */; };
@@ -1106,6 +1107,7 @@
 		8FB4AA42B14F13AE2510A7FD /* StillPointWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StillPointWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8FC29CE747EEB9D497F7C4DA /* ClankerrWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClankerrWidgets.entitlements; sourceTree = "<group>"; };
 		90838610D11C48E487659459 /* Briefing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Briefing.swift; sourceTree = "<group>"; };
+		914D73F0131A1CCFF4AEA508 /* OuraDetailCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OuraDetailCard.swift; sourceTree = "<group>"; };
 		9188B5F8577C72BE59A2FAE3 /* NatalOrbitWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = NatalOrbitWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		91E406F646274B983FD866CF /* BreathEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathEngine.swift; sourceTree = "<group>"; };
 		9232467C1686C678F705B0C5 /* CelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationView.swift; sourceTree = "<group>"; };
@@ -1319,6 +1321,7 @@
 				A209A8DCC257D2F656E358A7 /* OuraAuth.swift */,
 				57F9734E591A727C3C887703 /* OuraClient.swift */,
 				073CAB38FCFA0AEA35CD09CF /* OuraConnectView.swift */,
+				914D73F0131A1CCFF4AEA508 /* OuraDetailCard.swift */,
 				C68EFAAEC19F7163A00C639D /* OuraHero.swift */,
 				B0CE8B04645F2B69DB03B7E8 /* OuraStore.swift */,
 			);
@@ -3417,6 +3420,7 @@
 				FA05724752680A4B9604F70E /* OuraAuth.swift in Sources */,
 				F972A67E1450D75288D5A8D6 /* OuraClient.swift in Sources */,
 				C5B0F6D36081DDB4AEEC275C /* OuraConnectView.swift in Sources */,
+				D881B3BCD8D6F46DF879FA4D /* OuraDetailCard.swift in Sources */,
 				CEE9106E08CD1588BB8C5FA1 /* OuraHero.swift in Sources */,
 				0D8CA4E4EC9DDABA77D96E57 /* OuraStore.swift in Sources */,
 				C9321EF45A195B6A09FE4705 /* PaywallView.swift in Sources */,
