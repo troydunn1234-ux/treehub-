@@ -9,13 +9,13 @@ struct ActivityScreen: View {
     @State private var stepsDay: Date?
 
     var body: some View {
-        let steps = Trio(watch: store.reading(.watch, \.steps)?.value,
+        let stepTrio = Trio(watch: store.reading(.watch, \.steps)?.value,
                          whoop: store.reading(.whoop, \.steps, manual: .steps)?.value)
         LabScroll(kicker: "Output", title: "Moves") {
-            StatHero(label: "Steps today", values: steps,
+            StatHero(label: "Steps today", values: stepTrio,
                      format: { $0.formatted(.number.precision(.fractionLength(0))) })
             TrioTable(rows: [
-                TrioRow(id: "steps", title: "Steps", unit: "today", symbol: "figure.walk", values: steps,
+                TrioRow(id: "steps", title: "Steps", unit: "today", symbol: "figure.walk", values: stepTrio,
                         format: { $0.formatted(.number.precision(.fractionLength(0))) }, metric: .steps),
                 TrioRow(id: "active", title: "Active energy", unit: "kcal", symbol: "flame",
                         values: Trio(watch: store.reading(.watch, \.activeKcal)?.value), metric: .activeKcal),

@@ -29,8 +29,8 @@ struct HeartScreen: View {
                                      whoop: store.reading(.whoop, \.spo2)?.value), metric: .spo2),
                 TrioRow(id: "temp", title: "Temperature", unit: Units.fahrenheit ? "°F vs your baseline" : "°C vs your baseline",
                         symbol: "thermometer.medium",
-                        values: Trio(watch: store.reading(.watch, \.tempDev)?.value.flatMap { Units.tempDelta($0).0 },
-                                     whoop: store.reading(.whoop, \.tempDev)?.value.flatMap { Units.tempDelta($0).0 }),
+                        values: Trio(watch: Units.tempDelta(store.reading(.watch, \.tempDev)?.value).0,
+                                     whoop: Units.tempDelta(store.reading(.whoop, \.tempDev)?.value).0),
                         format: { String(format: "%+.1f", $0) }, metric: .temp),
             ], onOpen: { store.detail = $0 })
             Text("Trends").font(.system(.title3, design: .serif)).foregroundStyle(Lab.text)
