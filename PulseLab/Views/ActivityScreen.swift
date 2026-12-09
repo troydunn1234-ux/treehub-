@@ -10,7 +10,8 @@ struct ActivityScreen: View {
 
     var body: some View {
         let stepTrio = Trio(watch: store.reading(.watch, \.steps)?.value,
-                         whoop: store.reading(.whoop, \.steps, manual: .steps)?.value)
+                         whoop: store.reading(.whoop, \.steps, manual: .steps)?.value,
+                         oura: OuraStore.shared.recentValue(\.steps))
         LabScroll(kicker: "Output", title: "Moves") {
             StatHero(label: "Steps today", values: stepTrio,
                      format: { $0.formatted(.number.precision(.fractionLength(0))) })
@@ -18,10 +19,12 @@ struct ActivityScreen: View {
                 TrioRow(id: "steps", title: "Steps", unit: "today", symbol: "figure.walk", values: stepTrio,
                         format: { $0.formatted(.number.precision(.fractionLength(0))) }, metric: .steps),
                 TrioRow(id: "active", title: "Active energy", unit: "kcal", symbol: "flame",
-                        values: Trio(watch: store.reading(.watch, \.activeKcal)?.value), metric: .activeKcal),
+                        values: Trio(watch: store.reading(.watch, \.activeKcal)?.value,
+                                     oura: OuraStore.shared.recentValue(\.activeKcal)), metric: .activeKcal),
                 TrioRow(id: "kcal", title: "Total calories", unit: "kcal", symbol: "flame.fill",
                         values: Trio(watch: store.reading(.watch, \.totalKcal)?.value,
-                                     whoop: store.reading(.whoop, \.totalKcal, manual: .kcal)?.value), metric: .calories),
+                                     whoop: store.reading(.whoop, \.totalKcal, manual: .kcal)?.value,
+                                     oura: OuraStore.shared.recentValue(\.totalKcal)), metric: .calories),
                 TrioRow(id: "exercise", title: "Exercise", unit: "min", symbol: "figure.run",
                         values: Trio(watch: store.reading(.watch, \.exerciseMin)?.value)),
                 TrioRow(id: "strain", title: "Strain", unit: "WHOOP, out of 21", symbol: "bolt.fill",

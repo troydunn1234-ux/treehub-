@@ -59,6 +59,7 @@ struct StatDetailSheet: View {
                         } else {
                             emptyHero
                         }
+                        OuraDetailCard(statID: def.id)
                         if let edit = whoopEdit { whoopEditButton(edit, series) }
                         chartPanel(series, primary, band)
                         statsPanel(series)

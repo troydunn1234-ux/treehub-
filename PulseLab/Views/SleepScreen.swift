@@ -12,8 +12,7 @@ struct SleepScreen: View {
     private func stageColor(_ s: SleepStage) -> Color { NightSkyHypnogram.color(s) }
 
     var body: some View {
-        let oura = OuraStore.shared.recent
-        let asleep = Trio(watch: hoursLastNight(.watch), whoop: hoursLastNight(.whoop), oura: oura?.asleepHours)
+        let asleep = Trio(watch: hoursLastNight(.watch), whoop: hoursLastNight(.whoop), oura: OuraStore.shared.recentValue(\.asleepHours))
         LabScroll(kicker: "Night shift", title: "Sleep") {
             StatHero(label: "Asleep last night", values: asleep, format: TrioRow.hours,
                      caption: asleep.mean.map { $0 >= 7 ? "Well rested" : $0 >= 6 ? "A bit short" : "Short night" },
@@ -22,15 +21,15 @@ struct SleepScreen: View {
                 TrioRow(id: "asleep", title: "Asleep", unit: "last night", symbol: "moon.fill",
                         values: asleep, format: TrioRow.hours, metric: .sleep),
                 TrioRow(id: "score", title: "Sleep score", unit: "out of 100", symbol: "bed.double.fill",
-                        values: Trio(oura: oura?.sleep)),
+                        values: Trio(oura: OuraStore.shared.recentValue(\.sleep))),
                 TrioRow(id: "rhr", title: "Lowest heart rate", unit: "bpm overnight", symbol: "heart.fill",
                         values: Trio(watch: store.reading(.watch, \.rhr, recent: "rhr")?.value,
                                      whoop: store.reading(.whoop, \.rhr, manual: .rhr)?.value,
-                                     oura: oura?.restingHR), metric: .rhr),
+                                     oura: OuraStore.shared.recentValue(\.restingHR)), metric: .rhr),
                 TrioRow(id: "resp", title: "Breathing rate", unit: "breaths/min", symbol: "lungs.fill",
                         values: Trio(watch: store.reading(.watch, \.resp, recent: "resp")?.value,
                                      whoop: store.reading(.whoop, \.resp, manual: .resp)?.value,
-                                     oura: oura?.resp),
+                                     oura: OuraStore.shared.recentValue(\.resp)),
                         format: { String(format: "%.1f", $0) }, metric: .resp),
             ], onOpen: { store.detail = $0 })
             hypnogram

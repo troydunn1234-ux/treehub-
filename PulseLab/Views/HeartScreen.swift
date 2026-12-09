@@ -9,28 +9,29 @@ struct HeartScreen: View {
     @State private var recoveryDay: Date?
 
     var body: some View {
-        let oura = OuraStore.shared.recent
         let rhr = Trio(watch: store.reading(.watch, \.rhr, recent: "rhr")?.value,
-                       whoop: store.reading(.whoop, \.rhr, manual: .rhr)?.value, oura: oura?.restingHR)
+                       whoop: store.reading(.whoop, \.rhr, manual: .rhr)?.value, oura: OuraStore.shared.recentValue(\.restingHR))
         LabScroll(kicker: "Engine room", title: "Heart") {
             StatHero(label: "Resting heart rate", values: rhr, unit: "bpm")
             TrioTable(rows: [
                 TrioRow(id: "rhr", title: "Resting heart rate", unit: "bpm", symbol: "heart.fill", values: rhr, metric: .rhr),
                 TrioRow(id: "hrv", title: "HRV", unit: "ms", symbol: "waveform.path.ecg",
                         values: Trio(watch: store.reading(.watch, \.hrv, recent: "hrv")?.value,
-                                     whoop: store.reading(.whoop, \.hrv, manual: .hrv)?.value, oura: oura?.hrv),
+                                     whoop: store.reading(.whoop, \.hrv, manual: .hrv)?.value, oura: OuraStore.shared.recentValue(\.hrv)),
                         note: "ms · Watch uses SDNN, WHOOP and Oura RMSSD", metric: .hrv),
                 TrioRow(id: "resp", title: "Breathing rate", unit: "breaths/min", symbol: "lungs.fill",
                         values: Trio(watch: store.reading(.watch, \.resp, recent: "resp")?.value,
-                                     whoop: store.reading(.whoop, \.resp, manual: .resp)?.value, oura: oura?.resp),
+                                     whoop: store.reading(.whoop, \.resp, manual: .resp)?.value, oura: OuraStore.shared.recentValue(\.resp)),
                         format: { String(format: "%.1f", $0) }, metric: .resp),
                 TrioRow(id: "spo2", title: "Blood oxygen", unit: "%", symbol: "drop.fill",
                         values: Trio(watch: store.reading(.watch, \.spo2)?.value,
-                                     whoop: store.reading(.whoop, \.spo2)?.value), metric: .spo2),
+                                     whoop: store.reading(.whoop, \.spo2)?.value,
+                                     oura: OuraStore.shared.recentValue(\.spo2)), metric: .spo2),
                 TrioRow(id: "temp", title: "Temperature", unit: Units.fahrenheit ? "°F vs your baseline" : "°C vs your baseline",
                         symbol: "thermometer.medium",
                         values: Trio(watch: Units.tempDelta(store.reading(.watch, \.tempDev)?.value).0,
-                                     whoop: Units.tempDelta(store.reading(.whoop, \.tempDev)?.value).0),
+                                     whoop: Units.tempDelta(store.reading(.whoop, \.tempDev)?.value).0,
+                                     oura: Units.tempDelta(OuraStore.shared.recentValue(\.tempDev)).0),
                         format: { String(format: "%+.1f", $0) }, metric: .temp),
             ], onOpen: { store.detail = $0 })
             Text("Trends").font(.system(.title3, design: .serif)).foregroundStyle(Lab.text)

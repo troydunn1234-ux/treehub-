@@ -49,6 +49,33 @@ final class OuraClient {
         let type: String?
     }
 
+    struct Readiness: Identifiable { var id: String { day }; let day: String; let score: Double?; let tempDev: Double? }
+    struct Activity: Identifiable { var id: String { day }; let day: String; let steps: Double?; let activeKcal: Double?; let totalKcal: Double? }
+    struct Oxygen: Identifiable { var id: String { day }; let day: String; let spo2: Double? }
+
+    private struct ReadinessRow: Decodable { let day: String; let score: Double?; let temperature_deviation: Double? }
+    private struct ActivityRow: Decodable { let day: String; let steps: Double?; let active_calories: Double?; let total_calories: Double? }
+    private struct Spo2Avg: Decodable { let average: Double? }
+    private struct Spo2Row: Decodable { let day: String; let spo2_percentage: Spo2Avg? }
+
+    /// Readiness with Oura's temperature deviation (°C vs your baseline).
+    func readinessFull(from start: Date, to end: Date) async throws -> [Readiness] {
+        try await fetch("daily_readiness", from: start, to: end, as: ReadinessRow.self)
+            .map { Readiness(day: $0.day, score: $0.score, tempDev: $0.temperature_deviation) }
+    }
+
+    /// Steps and calories.
+    func activity(from start: Date, to end: Date) async throws -> [Activity] {
+        try await fetch("daily_activity", from: start, to: end, as: ActivityRow.self)
+            .map { Activity(day: $0.day, steps: $0.steps, activeKcal: $0.active_calories, totalKcal: $0.total_calories) }
+    }
+
+    /// Average overnight blood oxygen (needs the spo2 scope; Gen 3 rings and newer).
+    func oxygen(from start: Date, to end: Date) async throws -> [Oxygen] {
+        try await fetch("daily_spo2", from: start, to: end, as: Spo2Row.self)
+            .map { Oxygen(day: $0.day, spo2: $0.spo2_percentage?.average) }
+    }
+
     /// Daily readiness score for the date range (inclusive).
     func readiness(from start: Date, to end: Date) async throws -> [DayScore] {
         try await fetch("daily_readiness", from: start, to: end, as: ScoreRow.self)

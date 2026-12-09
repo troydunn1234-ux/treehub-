@@ -13,7 +13,7 @@ struct TodayScreen: View {
         let oura = OuraStore.shared.recent
         LabScroll(kicker: Date().formatted(.dateTime.weekday(.wide).month().day()), title: "Today") {
             // 1 · How ready you are, from every tracker that scored you.
-            ReadyHero(scores: Trio(watch: store.readinessToday, whoop: store.recoveryToday, oura: oura?.readiness))
+            ReadyHero(scores: Trio(watch: store.readinessToday, whoop: store.recoveryToday, oura: OuraStore.shared.recentValue(\.readiness)))
             // 2 · Every stat in one table; each shows only the trackers that have it.
             TrioTable(rows: trioRows(oura), onOpen: { openDetail($0) })
             allStatsButton
@@ -39,33 +39,36 @@ struct TodayScreen: View {
         }
         return [
             TrioRow(id: "sleep", title: "Sleep", unit: "last night", symbol: "moon.fill",
-                    values: Trio(watch: sleep(.watch), whoop: sleep(.whoop), oura: oura?.asleepHours),
+                    values: Trio(watch: sleep(.watch), whoop: sleep(.whoop), oura: OuraStore.shared.recentValue(\.asleepHours)),
                     format: TrioRow.hours, metric: .sleep),
             TrioRow(id: "sleepScore", title: "Sleep score", unit: "out of 100", symbol: "bed.double.fill",
-                    values: Trio(oura: oura?.sleep)),
+                    values: Trio(oura: OuraStore.shared.recentValue(\.sleep))),
             TrioRow(id: "rhr", title: "Resting heart rate", unit: "bpm", symbol: "heart.fill",
                     values: Trio(watch: store.reading(.watch, \.rhr, recent: "rhr")?.value,
                                  whoop: store.reading(.whoop, \.rhr, manual: .rhr)?.value,
-                                 oura: oura?.restingHR), metric: .rhr),
+                                 oura: OuraStore.shared.recentValue(\.restingHR)), metric: .rhr),
             TrioRow(id: "hrv", title: "HRV", unit: "ms", symbol: "waveform.path.ecg",
                     values: Trio(watch: store.reading(.watch, \.hrv, recent: "hrv")?.value,
                                  whoop: store.reading(.whoop, \.hrv, manual: .hrv)?.value,
-                                 oura: oura?.hrv),
+                                 oura: OuraStore.shared.recentValue(\.hrv)),
                     note: "ms · Watch uses SDNN, WHOOP and Oura RMSSD", metric: .hrv),
             TrioRow(id: "resp", title: "Breathing rate", unit: "breaths/min", symbol: "lungs.fill",
                     values: Trio(watch: store.reading(.watch, \.resp, recent: "resp")?.value,
                                  whoop: store.reading(.whoop, \.resp, manual: .resp)?.value,
-                                 oura: oura?.resp),
+                                 oura: OuraStore.shared.recentValue(\.resp)),
                     format: { String(format: "%.1f", $0) }, metric: .resp),
             TrioRow(id: "spo2", title: "Blood oxygen", unit: "%", symbol: "drop.fill",
                     values: Trio(watch: store.reading(.watch, \.spo2)?.value,
-                                 whoop: store.reading(.whoop, \.spo2)?.value), metric: .spo2),
+                                 whoop: store.reading(.whoop, \.spo2)?.value,
+                                 oura: OuraStore.shared.recentValue(\.spo2)), metric: .spo2),
             TrioRow(id: "kcal", title: "Calories", unit: "kcal", symbol: "flame.fill",
                     values: Trio(watch: store.reading(.watch, \.totalKcal)?.value,
-                                 whoop: store.reading(.whoop, \.totalKcal, manual: .kcal)?.value), metric: .calories),
+                                 whoop: store.reading(.whoop, \.totalKcal, manual: .kcal)?.value,
+                                 oura: OuraStore.shared.recentValue(\.totalKcal)), metric: .calories),
             TrioRow(id: "steps", title: "Steps", unit: "today", symbol: "figure.walk",
                     values: Trio(watch: store.reading(.watch, \.steps)?.value,
-                                 whoop: store.reading(.whoop, \.steps, manual: .steps)?.value),
+                                 whoop: store.reading(.whoop, \.steps, manual: .steps)?.value,
+                                 oura: OuraStore.shared.recentValue(\.steps)),
                     format: { $0.formatted(.number.precision(.fractionLength(0))) }, metric: .steps),
             TrioRow(id: "strain", title: "Strain", unit: "WHOOP day strain", symbol: "bolt.fill",
                     values: Trio(whoop: store.reading(.whoop, \.strain)?.value),

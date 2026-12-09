@@ -18,6 +18,11 @@ final class OuraStore {
         var restingHR: Double?
         var asleepHours: Double?
         var resp: Double?
+        var spo2: Double?
+        var tempDev: Double?      // °C vs Oura's baseline
+        var steps: Double?
+        var activeKcal: Double?
+        var totalKcal: Double?
     }
 
     private(set) var days: [Day] = []
@@ -30,6 +35,30 @@ final class OuraStore {
     /// Today's row, or the latest one when Oura hasn't scored today yet.
     var latest: Day? { days.last }
     var isToday: Bool { latest?.day == Self.key(Date()) }
+
+    /// Newest value of one stat from today or yesterday (each stat on its own, since Oura fills them at different times).
+    func recentValue(_ kp: KeyPath<Day, Double?>) -> Double? {
+        let y = Self.key(Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date())
+        guard let d = days.last(where: { $0[keyPath: kp] != nil }), d.day >= y else { return nil }
+        return d[keyPath: kp]
+    }
+
+    /// The Oura stat that matches a Pulse Lab stat id, if Oura measures it.
+    static func keyPath(forStat id: String) -> KeyPath<Day, Double?>? {
+        switch id {
+        case "readiness": \Day.readiness
+        case "asleep": \Day.asleepHours
+        case "rhr": \Day.restingHR
+        case "hrv": \Day.hrv
+        case "resp": \Day.resp
+        case "spo2": \Day.spo2
+        case "tempDev": \Day.tempDev
+        case "steps": \Day.steps
+        case "activeKcal": \Day.activeKcal
+        case "totalKcal": \Day.totalKcal
+        default: nil
+        }
+    }
 
     /// Oura's newest row if it's from today or yesterday (older numbers are not shown as current).
     var recent: Day? {
@@ -55,13 +84,23 @@ final class OuraStore {
         let end = Date()
         let start = Calendar.current.date(byAdding: .day, value: -13, to: end) ?? end
         do {
-            async let r = OuraClient.shared.readiness(from: start, to: end)
+            async let r = OuraClient.shared.readinessFull(from: start, to: end)
             async let s = OuraClient.shared.sleepScore(from: start, to: end)
             async let v = OuraClient.shared.nightVitals(from: start, to: end)
             let (ready, sleep, vitals) = try await (r, s, v)
             var byDay: [String: Day] = [:]
             func row(_ k: String) -> Day { byDay[k] ?? Day(day: k) }
-            for x in ready { var d = row(x.day); d.readiness = x.score; byDay[x.day] = d }
+            for x in ready { var d = row(x.day); d.readiness = x.score; d.tempDev = x.tempDev; byDay[x.day] = d }
+            // Extras: a missing scope or an older ring must not stop the core numbers.
+            if let act = try? await OuraClient.shared.activity(from: start, to: end) {
+                for x in act {
+                    var d = row(x.day); d.steps = x.steps; d.activeKcal = x.activeKcal; d.totalKcal = x.totalKcal
+                    byDay[x.day] = d
+                }
+            }
+            if let ox = try? await OuraClient.shared.oxygen(from: start, to: end) {
+                for x in ox where x.spo2 != nil { var d = row(x.day); d.spo2 = x.spo2; byDay[x.day] = d }
+            }
             for x in sleep { var d = row(x.day); d.sleep = x.score; byDay[x.day] = d }
             for x in vitals { var d = row(x.day); d.hrv = x.hrv ?? d.hrv; d.restingHR = x.restingHR ?? d.restingHR
                 d.asleepHours = x.asleepHours ?? d.asleepHours; d.resp = x.resp ?? d.resp; byDay[x.day] = d }
