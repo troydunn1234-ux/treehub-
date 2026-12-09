@@ -139,7 +139,7 @@ struct ReadyHero: View {
 
     /// Clear on good days, misty on low ones.
     private var scene: some View {
-        NatureScene(clarity: (scores.mean ?? 75) / 100)
+        NatureScene(clarity: (scores.mean ?? 75) / 100, cornerSky: true)
             .overlay(LinearGradient(stops: [
                 .init(color: .black.opacity(0.25), location: 0),
                 .init(color: .clear, location: 0.3),
@@ -230,11 +230,18 @@ struct TrioTable: View {
 
     private func rowView(_ row: TrioRow) -> some View {
         HStack(alignment: .center, spacing: 12) {
-            Image(systemName: row.symbol).font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(Lab.dim).frame(width: 22)
-            VStack(alignment: .leading, spacing: 1) {
+            ZStack {
+                Circle().fill(LinearGradient(colors: [Color.white.opacity(0.12), Color.white.opacity(0.03)],
+                                             startPoint: .top, endPoint: .bottom))
+                Circle().strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
+                Image(systemName: row.symbol).font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(LinearGradient(colors: [Lab.text, Lab.dim], startPoint: .top, endPoint: .bottom))
+            }
+            .frame(width: 34, height: 34)
+            VStack(alignment: .leading, spacing: 3) {
                 Text(L(row.title)).font(.subheadline.weight(.semibold)).foregroundStyle(Lab.text)
                 Text(row.note ?? row.unit).font(.caption2).foregroundStyle(Lab.faint).lineLimit(1)
+                if row.values.present.count > 1 { AgreementStrip(values: row.values).padding(.top, 3) }
             }
             Spacer(minLength: 8)
             HStack(spacing: 14) {
@@ -316,11 +323,46 @@ struct StatHero: View {
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 230)
         .background(
-            NatureScene(clarity: clarity, hourOverride: hour)
+            NatureScene(clarity: clarity, hourOverride: hour, cornerSky: true)
                 .overlay(LinearGradient(colors: [.black.opacity(0.15), .black.opacity(0.5)], startPoint: .top, endPoint: .bottom))
         )
         .clipShape(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Lab.radius, style: .continuous).stroke(Color.white.opacity(0.12)))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// A thin track with a dot per tracker, scaled to the spread between them: dots close together mean the
+/// trackers agree. The label says how far apart the highest and lowest are.
+struct AgreementStrip: View {
+    let values: Trio
+
+    var body: some View {
+        let vals = values.present.compactMap { t in values.value(t).map { (t, $0) } }
+        let lo = vals.map(\.1).min() ?? 0, hi = vals.map(\.1).max() ?? 0
+        let mid = (lo + hi) / 2
+        // Pad the scale so a tight spread sits close together and a wide one spreads out.
+        let span = max(hi - lo, abs(mid) * 0.12, 0.5)
+        let gapPct = mid == 0 ? 0 : (hi - lo) / abs(mid) * 100
+        HStack(spacing: 8) {
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.white.opacity(0.08)).frame(height: 3)
+                    ForEach(vals.map { $0.0 }) { t in
+                        let v = values.value(t) ?? mid
+                        let x = ((v - (mid - span)) / (2 * span)) * g.size.width
+                        Circle().fill(t.color).frame(width: 7, height: 7)
+                            .shadow(color: t.color.opacity(0.6), radius: 3)
+                            .offset(x: min(max(x - 3.5, 0), g.size.width - 7))
+                    }
+                }
+                .frame(maxHeight: .infinity)
+            }
+            .frame(width: 70, height: 8)
+            Text(gapPct < 5 ? "Agree" : gapPct < 15 ? "Close" : "Apart")
+                .font(.system(size: 9, weight: .bold)).tracking(1)
+                .foregroundStyle(gapPct < 5 ? Lab.good : gapPct < 15 ? Lab.dim : Lab.warn)
+        }
+        .accessibilityHidden(true)
     }
 }

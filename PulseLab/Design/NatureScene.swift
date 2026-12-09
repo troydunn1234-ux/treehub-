@@ -12,6 +12,8 @@ struct NatureScene: View {
     var animated = true
     /// Fixed hour for previews; nil follows the clock.
     var hourOverride: Double? = nil
+    /// Park the sun or moon in the top-right corner (for cards with a centred headline).
+    var cornerSky = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -59,13 +61,13 @@ struct NatureScene: View {
             // Sun or moon, on an arc across the sky.
             let isNight = pal.stars > 0.5
             let arcT = isNight ? Self.nightProgress(hour) : Self.dayProgress(hour)
-            let bodyX = w * (0.12 + 0.76 * arcT)
-            let bodyY = horizon - sin(arcT * .pi) * horizon * 0.78 + h * 0.04
+            let bodyX = cornerSky ? w * 0.86 : w * (0.12 + 0.76 * arcT)
+            let bodyY = cornerSky ? h * 0.14 : horizon - sin(arcT * .pi) * horizon * 0.78 + h * 0.04
             let bloom = isNight ? 90.0 : 190.0
             ctx.fill(Path(ellipseIn: CGRect(x: bodyX - bloom, y: bodyY - bloom, width: bloom * 2, height: bloom * 2)),
                      with: .radialGradient(Gradient(colors: [pal.sun.color.opacity(isNight ? 0.28 : 0.55), .clear]),
                                            center: CGPoint(x: bodyX, y: bodyY), startRadius: 0, endRadius: bloom))
-            let disc = isNight ? 9.0 : 13.0
+            let disc = (isNight ? 9.0 : 13.0) * (cornerSky ? 0.7 : 1)
             ctx.fill(Path(ellipseIn: CGRect(x: bodyX - disc, y: bodyY - disc, width: disc * 2, height: disc * 2)),
                      with: .color(pal.sun.color.opacity(isNight ? 0.85 : 0.95)))
 
