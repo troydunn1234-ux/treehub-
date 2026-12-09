@@ -24,11 +24,30 @@ enum Tracker: String, CaseIterable, Identifiable {
     }
 }
 
+/// A value for the table, optionally tagged with how old it is ("3D AGO") when it isn't from today or last night.
+protocol TrioInput { var trioValue: Double { get }; var trioAge: String? { get } }
+extension Double: TrioInput { var trioValue: Double { self }; var trioAge: String? { nil } }
+struct Tagged: TrioInput {
+    let trioValue: Double; let trioAge: String?
+    /// Temperature deviation in the user's unit (°F or °C), keeping the age.
+    var inTempUnit: Tagged { Tagged(trioValue: Units.tempDelta(trioValue).0 ?? trioValue, trioAge: trioAge) }
+}
+
 /// One stat's values from each tracker (nil = that tracker doesn't have it).
 struct Trio {
     var watch: Double?
     var whoop: Double?
     var oura: Double?
+    /// Trackers whose value is older than yesterday, with a short age label.
+    var ages: [Tracker: String] = [:]
+
+    init(watch: (any TrioInput)? = nil, whoop: (any TrioInput)? = nil, oura: (any TrioInput)? = nil) {
+        self.watch = watch?.trioValue; self.whoop = whoop?.trioValue; self.oura = oura?.trioValue
+        if let a = watch?.trioAge { ages[.watch] = a }
+        if let a = whoop?.trioAge { ages[.whoop] = a }
+        if let a = oura?.trioAge { ages[.oura] = a }
+    }
+    func age(_ t: Tracker) -> String? { ages[t] }
     func value(_ t: Tracker) -> Double? {
         switch t {
         case .watch: watch
@@ -37,7 +56,10 @@ struct Trio {
         }
     }
     var present: [Tracker] { Tracker.allCases.filter { value($0) != nil } }
-    var mean: Double? { Stats.mean(present.compactMap(value)) }
+    var mean: Double? {
+        let fresh = present.filter { ages[$0] == nil }
+        return Stats.mean((fresh.isEmpty ? present : fresh).compactMap(value))
+    }
 }
 
 // MARK: - Readiness hero
@@ -88,8 +110,9 @@ struct ReadyHero: View {
                                 .font(Lab.number(20, .semibold)).foregroundStyle(.white)
                         }
                         .frame(width: 66, height: 66)
-                        Text(t.name).font(.caption.weight(pick == t ? .bold : .regular))
-                            .foregroundStyle(.white.opacity(0.9))
+                        Text(scores.age(t).map { "\(t.name) · \($0.lowercased())" } ?? t.name)
+                            .font(.caption.weight(pick == t ? .bold : .regular))
+                            .foregroundStyle(.white.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -249,9 +272,12 @@ struct TrioTable: View {
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(row.format(row.values.value(t) ?? 0))
                             .font(Lab.number(19, .semibold)).foregroundStyle(t.color)
-                            .lineLimit(1).minimumScaleFactor(0.7)
-                        Text(t.name.uppercased()).font(.system(size: 9, weight: .bold)).tracking(1)
-                            .foregroundStyle(Lab.faint)
+                            .opacity(row.values.age(t) == nil ? 1 : 0.55)
+                            .lineLimit(1).minimumScaleFactor(0.5)
+                            .fixedSize(horizontal: true, vertical: false)
+                        Text(row.values.age(t).map { "\(t.name.uppercased()) · \($0)" } ?? t.name.uppercased())
+                            .font(.system(size: 9, weight: .bold)).tracking(1)
+                            .foregroundStyle(Lab.faint).lineLimit(1)
                     }
                     .frame(minWidth: 44, alignment: .trailing)
                 }
@@ -271,6 +297,11 @@ extension TrioRow {
         let m = Int((h * 60).rounded())
         return "\(m / 60)h \(m % 60)m"
     }
+    /// Short form for tight columns: 6h58.
+    static func hoursShort(_ h: Double) -> String {
+        let m = Int((h * 60).rounded())
+        return String(format: "%dh%02d", m / 60, m % 60)
+    }
 }
 
 // MARK: - Screen hero (Sleep, Heart, Moves)
@@ -285,6 +316,23 @@ struct StatHero: View {
     var caption: String? = nil
     var hour: Double? = nil
     var clarity: Double = 0.8
+
+    @ViewBuilder private var chips: some View {
+        ForEach(values.present) { t in
+            HStack(spacing: 6) {
+                Circle().fill(t.color).frame(width: 7, height: 7)
+                Text(t.name).font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.8))
+                Text(format(values.value(t) ?? 0)).font(Lab.number(15, .semibold)).foregroundStyle(.white)
+                if let a = values.age(t) {
+                    Text(a).font(.system(size: 9, weight: .bold)).foregroundStyle(.white.opacity(0.55))
+                }
+            }
+            .lineLimit(1)
+            .fixedSize()
+            .padding(.horizontal, 10).padding(.vertical, 7)
+            .background(Capsule().fill(.ultraThinMaterial).environment(\.colorScheme, .dark))
+        }
+    }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -306,16 +354,9 @@ struct StatHero: View {
                     .multilineTextAlignment(.center)
             }
             if values.present.count > 1 {
-                HStack(spacing: 8) {
-                    ForEach(values.present) { t in
-                        HStack(spacing: 6) {
-                            Circle().fill(t.color).frame(width: 7, height: 7)
-                            Text(t.name).font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.8))
-                            Text(format(values.value(t) ?? 0)).font(Lab.number(15, .semibold)).foregroundStyle(.white)
-                        }
-                        .padding(.horizontal, 10).padding(.vertical, 7)
-                        .background(Capsule().fill(.ultraThinMaterial).environment(\.colorScheme, .dark))
-                    }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { chips }
+                    VStack(spacing: 6) { chips }
                 }
             }
         }
@@ -368,5 +409,37 @@ struct AgreementStrip: View {
                 .foregroundStyle(gapPct < 5 ? Lab.good : gapPct < 15 ? Lab.dim : Lab.warn)
         }
         .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Newest value per tracker, up to a week old
+
+enum TrioAge {
+    /// nil for today or yesterday; otherwise "3D AGO".
+    static func label(_ day: Date) -> String? {
+        let n = Calendar.current.dateComponents([.day], from: day.dayStart, to: Date().dayStart).day ?? 0
+        return n <= 1 ? nil : String(localized: "\(n)D AGO")
+    }
+}
+
+extension LabStore {
+    /// Today's / last night's value when there is one; otherwise the newest value from the past 7 days,
+    /// tagged with its age, so a tracker that synced a few days ago still shows instead of leaving a gap.
+    func tagged(_ s: Source, _ kp: KeyPath<DayStat, Double?>, recent key: String? = nil, manual field: ManualField? = nil) -> Tagged? {
+        if let r = reading(s, kp, recent: key, manual: field) { return Tagged(trioValue: r.value, trioAge: nil) }
+        let cut = Date().dayStart.adding(days: -7)
+        guard let d = days(s).last(where: { $0[keyPath: kp] != nil }), d.day >= cut, let v = d[keyPath: kp] else { return nil }
+        return Tagged(trioValue: v, trioAge: TrioAge.label(d.day))
+    }
+}
+
+extension OuraStore {
+    /// Same rule for Oura: newest value from the past 7 days, aged when older than yesterday.
+    func tagged(_ kp: KeyPath<Day, Double?>) -> Tagged? {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian); f.timeZone = .current; f.dateFormat = "yyyy-MM-dd"
+        guard let d = days.last(where: { $0[keyPath: kp] != nil }), let v = d[keyPath: kp],
+              let date = f.date(from: d.day), date >= Date().dayStart.adding(days: -7) else { return nil }
+        return Tagged(trioValue: v, trioAge: TrioAge.label(date))
     }
 }

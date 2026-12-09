@@ -12,24 +12,24 @@ struct SleepScreen: View {
     private func stageColor(_ s: SleepStage) -> Color { NightSkyHypnogram.color(s) }
 
     var body: some View {
-        let asleep = Trio(watch: hoursLastNight(.watch), whoop: hoursLastNight(.whoop), oura: OuraStore.shared.recentValue(\.asleepHours))
+        let asleep = Trio(watch: hoursLastNight(.watch), whoop: hoursLastNight(.whoop), oura: OuraStore.shared.tagged(\.asleepHours))
         LabScroll(kicker: "Night shift", title: "Sleep") {
             StatHero(label: "Asleep last night", values: asleep, format: TrioRow.hours,
                      caption: asleep.mean.map { $0 >= 7 ? "Well rested" : $0 >= 6 ? "A bit short" : "Short night" },
                      hour: 1.5)
             TrioTable(rows: [
                 TrioRow(id: "asleep", title: "Asleep", unit: "last night", symbol: "moon.fill",
-                        values: asleep, format: TrioRow.hours, metric: .sleep),
+                        values: asleep, format: TrioRow.hoursShort, metric: .sleep),
                 TrioRow(id: "score", title: "Sleep score", unit: "out of 100", symbol: "bed.double.fill",
-                        values: Trio(oura: OuraStore.shared.recentValue(\.sleep))),
+                        values: Trio(oura: OuraStore.shared.tagged(\.sleep))),
                 TrioRow(id: "rhr", title: "Lowest heart rate", unit: "bpm overnight", symbol: "heart.fill",
-                        values: Trio(watch: store.reading(.watch, \.rhr, recent: "rhr")?.value,
-                                     whoop: store.reading(.whoop, \.rhr, manual: .rhr)?.value,
-                                     oura: OuraStore.shared.recentValue(\.restingHR)), metric: .rhr),
+                        values: Trio(watch: store.tagged(.watch, \.rhr, recent: "rhr"),
+                                     whoop: store.tagged(.whoop, \.rhr, manual: .rhr),
+                                     oura: OuraStore.shared.tagged(\.restingHR)), metric: .rhr),
                 TrioRow(id: "resp", title: "Breathing rate", unit: "breaths/min", symbol: "lungs.fill",
-                        values: Trio(watch: store.reading(.watch, \.resp, recent: "resp")?.value,
-                                     whoop: store.reading(.whoop, \.resp, manual: .resp)?.value,
-                                     oura: OuraStore.shared.recentValue(\.resp)),
+                        values: Trio(watch: store.tagged(.watch, \.resp, recent: "resp"),
+                                     whoop: store.tagged(.whoop, \.resp, manual: .resp),
+                                     oura: OuraStore.shared.tagged(\.resp)),
                         format: { String(format: "%.1f", $0) }, metric: .resp),
             ], onOpen: { store.detail = $0 })
             hypnogram

@@ -9,9 +9,9 @@ struct ActivityScreen: View {
     @State private var stepsDay: Date?
 
     var body: some View {
-        let stepTrio = Trio(watch: store.reading(.watch, \.steps)?.value,
-                         whoop: store.reading(.whoop, \.steps, manual: .steps)?.value,
-                         oura: OuraStore.shared.recentValue(\.steps))
+        let stepTrio = Trio(watch: store.tagged(.watch, \.steps),
+                         whoop: store.tagged(.whoop, \.steps, manual: .steps),
+                         oura: OuraStore.shared.tagged(\.steps))
         LabScroll(kicker: "Output", title: "Moves") {
             StatHero(label: "Steps today", values: stepTrio,
                      format: { $0.formatted(.number.precision(.fractionLength(0))) })
@@ -19,24 +19,24 @@ struct ActivityScreen: View {
                 TrioRow(id: "steps", title: "Steps", unit: "today", symbol: "figure.walk", values: stepTrio,
                         format: { $0.formatted(.number.precision(.fractionLength(0))) }, metric: .steps),
                 TrioRow(id: "active", title: "Active energy", unit: "kcal", symbol: "flame",
-                        values: Trio(watch: store.reading(.watch, \.activeKcal)?.value,
-                                     oura: OuraStore.shared.recentValue(\.activeKcal)), metric: .activeKcal),
+                        values: Trio(watch: store.tagged(.watch, \.activeKcal),
+                                     oura: OuraStore.shared.tagged(\.activeKcal)), metric: .activeKcal),
                 TrioRow(id: "kcal", title: "Total calories", unit: "kcal", symbol: "flame.fill",
-                        values: Trio(watch: store.reading(.watch, \.totalKcal)?.value,
-                                     whoop: store.reading(.whoop, \.totalKcal, manual: .kcal)?.value,
-                                     oura: OuraStore.shared.recentValue(\.totalKcal)), metric: .calories),
+                        values: Trio(watch: store.tagged(.watch, \.totalKcal),
+                                     whoop: store.tagged(.whoop, \.totalKcal, manual: .kcal),
+                                     oura: OuraStore.shared.tagged(\.totalKcal)), metric: .calories),
                 TrioRow(id: "exercise", title: "Exercise", unit: "min", symbol: "figure.run",
-                        values: Trio(watch: store.reading(.watch, \.exerciseMin)?.value)),
+                        values: Trio(watch: store.tagged(.watch, \.exerciseMin))),
                 TrioRow(id: "strain", title: "Strain", unit: "WHOOP, out of 21", symbol: "bolt.fill",
-                        values: Trio(whoop: store.reading(.whoop, \.strain)?.value),
+                        values: Trio(whoop: store.tagged(.whoop, \.strain)),
                         format: { String(format: "%.1f", $0) }),
                 TrioRow(id: "distance", title: "Distance", unit: Units.distance(1).1, symbol: "map",
                         values: Trio(watch: Units.distance(store.reading(.watch, \.distanceKm)?.value).0),
                         format: { String(format: "%.1f", $0) }),
                 TrioRow(id: "flights", title: "Flights climbed", unit: "floors", symbol: "figure.stairs",
-                        values: Trio(watch: store.reading(.watch, \.flights)?.value)),
+                        values: Trio(watch: store.tagged(.watch, \.flights))),
                 TrioRow(id: "daylight", title: "Time in daylight", unit: "min", symbol: "sun.max.fill",
-                        values: Trio(watch: store.reading(.watch, \.daylightMin)?.value)),
+                        values: Trio(watch: store.tagged(.watch, \.daylightMin))),
             ], onOpen: { store.detail = $0 })
             Text("Trends").font(.system(.title3, design: .serif)).foregroundStyle(Lab.text)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.top, Lab.S.s)
