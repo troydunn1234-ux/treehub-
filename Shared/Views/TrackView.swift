@@ -81,6 +81,8 @@ struct TrackView: View {
                 VStack(alignment: .leading, spacing: Theme.gap + 4) {
                     if tracker.denied { deniedCard }
                     #if TRACK_APP
+                    // Your car, in 3D (your own photo).
+                    CarHeroCard()
                     // One obvious thing to do first: Start drive (with its one-line promise under it). Then one-tap
                     // drives to your pinned places, then your recent drives.
                     VStack(spacing: 10) {
