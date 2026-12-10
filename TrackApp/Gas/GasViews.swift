@@ -20,6 +20,8 @@ struct GasLogView: View {
     @State private var pasting = false
     @State private var editing: FillUp?
     @State private var naming = false
+    @State private var renaming = false
+    @State private var renameText = ""
     @State private var newName = ""
     @State private var didAutoOpen = false
 
@@ -71,6 +73,16 @@ struct GasLogView: View {
             .sheet(isPresented: $pasting) {
                 FillUpImportView(vehicleID: vehicle?.id)
             }
+            .alert(Text("Rename vehicle"), isPresented: $renaming) {
+                TextField(String(localized: "My car"), text: $renameText)
+                Button("Save") {
+                    let n = renameText.trimmingCharacters(in: .whitespaces)
+                    if let v = vehicle, !n.isEmpty { v.name = n; try? context.save() }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Fill-ups and MPG stay with this vehicle. For a different car, use Add a vehicle instead.")
+            }
             .alert(Text("Name your vehicle"), isPresented: $naming) {
                 TextField(String(localized: "My truck"), text: $newName)
                 Button("Save") { addVehicle() }
@@ -109,6 +121,9 @@ struct GasLogView: View {
                 }
                 Divider()
                 Button { naming = true } label: { Label("Add a vehicle", systemImage: "plus") }
+                if let v = vehicle {
+                    Button { renameText = v.name; renaming = true } label: { Label("Rename \(v.name)", systemImage: "pencil") }
+                }
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "car.fill").accessibilityHidden(true)
