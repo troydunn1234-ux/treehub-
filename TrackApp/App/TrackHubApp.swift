@@ -113,6 +113,8 @@ struct TrackRootView: View {
     @State private var autoFinish = AutoFinish.shared
     @State private var showGas = false
     @State private var gasAdding = false
+    /// The BRZ home is the first screen; "Open map" switches to the classic Track screen until you leave the tab.
+    @State private var showClassic = false
     /// Trips brought back after the Nov 15 storage mix-up (TripRescue), shown once.
     @State private var tripRescue: TripRescue.Report?
     /// Theme fonts read Dynamic Type when drawn; rebuilding the screens picks up a text-size change.
@@ -136,12 +138,18 @@ struct TrackRootView: View {
                 case "history": HistoryView()
                 case "stats": StatsView()
                 case "settings": TrackSettingsView()
-                default: TrackView()
+                default:
+                    if tracker.isActive || showClassic || TrackDemo.isOn {
+                        TrackView()
+                    } else {
+                        BRZHomeView(onDrive: { startDriveFromPrompt() }, onOpenMap: { showClassic = true })
+                    }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .transition(.opacity)
             .id(dynamicTypeSize)
+            .onChange(of: tab) { _, t in if t != "track" { showClassic = false } }
 
             FloatingTabBar(items: tabItems, selection: $tab)
         }
