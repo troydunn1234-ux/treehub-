@@ -66,6 +66,8 @@ struct Trio {
 
 struct ReadyHero: View {
     let scores: Trio
+    /// Shown as a "+" WHOOP ring when there's no WHOOP recovery: opens Log WHOOP.
+    var onAddWhoop: (() -> Void)? = nil
     @State private var oura = OuraStore.shared
     /// nil = the average of every tracker that scored you.
     @State private var pick: Tracker?
@@ -93,7 +95,10 @@ struct ReadyHero: View {
 
     private var rings: some View {
         HStack(spacing: 10) {
-            ForEach(scores.present) { t in
+            ForEach(Tracker.allCases) { t in
+                if scores.value(t) == nil {
+                    missingRing(t)
+                } else {
                 Button {
                     taps += 1
                     withAnimation(.snappy) { pick = pick == t ? nil : t }
@@ -118,9 +123,34 @@ struct ReadyHero: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("\(t.name) \(Int((scores.value(t) ?? 0).rounded()))")
+                }
             }
         }
-        .frame(maxWidth: 320)
+        .frame(maxWidth: 340)
+    }
+
+    /// A tracker with no score yet: WHOOP gets a "+" to log it by hand; the others show a quiet dash.
+    @ViewBuilder private func missingRing(_ t: Tracker) -> some View {
+        let canAdd = t == .whoop && onAddWhoop != nil
+        let ring = VStack(spacing: 6) {
+            ZStack {
+                Circle().fill(.ultraThinMaterial).environment(\.colorScheme, .dark).opacity(0.5)
+                Circle().strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [4, 4])).foregroundStyle(t.color.opacity(0.7))
+                Image(systemName: canAdd ? "plus" : "minus")
+                    .font(.system(size: 18, weight: .bold)).foregroundStyle(.white.opacity(canAdd ? 0.9 : 0.4))
+            }
+            .frame(width: 66, height: 66)
+            Text(canAdd ? "\(t.name) · log" : t.name)
+                .font(.caption).foregroundStyle(.white.opacity(0.7)).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
+        if canAdd {
+            Button { onAddWhoop?() } label: { ring }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Log today's WHOOP recovery")
+        } else {
+            ring.accessibilityLabel("\(t.name): no score yet")
+        }
     }
 
     private var gauge: some View {
@@ -252,6 +282,68 @@ struct TrioTable: View {
     }
 
     private func rowView(_ row: TrioRow) -> some View {
+        ViewThatFits(in: .horizontal) {
+            inlineRow(row)
+            stackedRow(row)
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Narrow screens or long numbers: title on top, the trackers' numbers in a full-width line underneath.
+    private func stackedRow(_ row: TrioRow) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                icon(row)
+                titleBlock(row)
+                Spacer(minLength: 0)
+                if row.metric != nil {
+                    Image(systemName: "chevron.right").font(.caption2.weight(.bold)).foregroundStyle(Lab.faint)
+                }
+            }
+            HStack(spacing: 0) {
+                ForEach(row.values.present) { t in
+                    valueCell(row, t).frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(.leading, 46)
+        }
+    }
+
+    private func icon(_ row: TrioRow) -> some View {
+        ZStack {
+            Circle().fill(LinearGradient(colors: [Color.white.opacity(0.12), Color.white.opacity(0.03)],
+                                         startPoint: .top, endPoint: .bottom))
+            Circle().strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
+            Image(systemName: row.symbol).font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(LinearGradient(colors: [Lab.text, Lab.dim], startPoint: .top, endPoint: .bottom))
+        }
+        .frame(width: 34, height: 34)
+    }
+
+    private func titleBlock(_ row: TrioRow) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(L(row.title)).font(.subheadline.weight(.semibold)).foregroundStyle(Lab.text)
+            Text(row.note ?? row.unit).font(.caption2).foregroundStyle(Lab.faint).lineLimit(1)
+            if row.values.present.count > 1 { AgreementStrip(values: row.values).padding(.top, 3) }
+        }
+    }
+
+    private func valueCell(_ row: TrioRow, _ t: Tracker) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(row.format(row.values.value(t) ?? 0))
+                .font(Lab.number(19, .semibold)).foregroundStyle(t.color)
+                .opacity(row.values.age(t) == nil ? 1 : 0.55)
+                .lineLimit(1).fixedSize()
+            Text(row.values.age(t).map { "\(t.name.uppercased()) · \($0)" } ?? t.name.uppercased())
+                .font(.system(size: 9, weight: .bold)).tracking(1)
+                .foregroundStyle(Lab.faint).lineLimit(1).fixedSize()
+        }
+    }
+
+    /// Everything on one line (only used when it fits without squeezing).
+    private func inlineRow(_ row: TrioRow) -> some View {
         HStack(alignment: .center, spacing: 12) {
             ZStack {
                 Circle().fill(LinearGradient(colors: [Color.white.opacity(0.12), Color.white.opacity(0.03)],
@@ -273,11 +365,11 @@ struct TrioTable: View {
                         Text(row.format(row.values.value(t) ?? 0))
                             .font(Lab.number(19, .semibold)).foregroundStyle(t.color)
                             .opacity(row.values.age(t) == nil ? 1 : 0.55)
-                            .lineLimit(1).minimumScaleFactor(0.5)
-                            .fixedSize(horizontal: true, vertical: false)
+                            .lineLimit(1)
+                            .fixedSize()
                         Text(row.values.age(t).map { "\(t.name.uppercased()) · \($0)" } ?? t.name.uppercased())
                             .font(.system(size: 9, weight: .bold)).tracking(1)
-                            .foregroundStyle(Lab.faint).lineLimit(1)
+                            .foregroundStyle(Lab.faint).lineLimit(1).fixedSize()
                     }
                     .frame(minWidth: 44, alignment: .trailing)
                 }
@@ -286,9 +378,6 @@ struct TrioTable: View {
                 Image(systemName: "chevron.right").font(.caption2.weight(.bold)).foregroundStyle(Lab.faint)
             }
         }
-        .padding(.vertical, 12)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -415,31 +504,35 @@ struct AgreementStrip: View {
 // MARK: - Newest value per tracker, up to a week old
 
 enum TrioAge {
-    /// nil for today or yesterday; otherwise "3D AGO".
-    static func label(_ day: Date) -> String? {
+    /// nil when current; otherwise "YESTERDAY" or "3D AGO". Overnight stats (sleep, HRV, resting HR) count
+    /// last night as current; daily totals (steps, calories) only count today.
+    static func label(_ day: Date, daily: Bool = false) -> String? {
         let n = Calendar.current.dateComponents([.day], from: day.dayStart, to: Date().dayStart).day ?? 0
-        return n <= 1 ? nil : String(localized: "\(n)D AGO")
+        if n <= 0 || (n == 1 && !daily) { return nil }
+        return n == 1 ? String(localized: "YESTERDAY") : String(localized: "\(n)D AGO")
     }
 }
 
 extension LabStore {
     /// Today's / last night's value when there is one; otherwise the newest value from the past 7 days,
     /// tagged with its age, so a tracker that synced a few days ago still shows instead of leaving a gap.
-    func tagged(_ s: Source, _ kp: KeyPath<DayStat, Double?>, recent key: String? = nil, manual field: ManualField? = nil) -> Tagged? {
-        if let r = reading(s, kp, recent: key, manual: field) { return Tagged(trioValue: r.value, trioAge: nil) }
+    /// `daily`: a day's running total (steps, calories…), where only today's number is today's.
+    func tagged(_ s: Source, _ kp: KeyPath<DayStat, Double?>, recent key: String? = nil, manual field: ManualField? = nil,
+                daily: Bool = false) -> Tagged? {
+        if !daily, let r = reading(s, kp, recent: key, manual: field) { return Tagged(trioValue: r.value, trioAge: nil) }
         let cut = Date().dayStart.adding(days: -7)
         guard let d = days(s).last(where: { $0[keyPath: kp] != nil }), d.day >= cut, let v = d[keyPath: kp] else { return nil }
-        return Tagged(trioValue: v, trioAge: TrioAge.label(d.day))
+        return Tagged(trioValue: v, trioAge: TrioAge.label(d.day, daily: daily))
     }
 }
 
 extension OuraStore {
     /// Same rule for Oura: newest value from the past 7 days, aged when older than yesterday.
-    func tagged(_ kp: KeyPath<Day, Double?>) -> Tagged? {
+    func tagged(_ kp: KeyPath<Day, Double?>, daily: Bool = false) -> Tagged? {
         let f = DateFormatter()
         f.calendar = Calendar(identifier: .gregorian); f.timeZone = .current; f.dateFormat = "yyyy-MM-dd"
         guard let d = days.last(where: { $0[keyPath: kp] != nil }), let v = d[keyPath: kp],
               let date = f.date(from: d.day), date >= Date().dayStart.adding(days: -7) else { return nil }
-        return Tagged(trioValue: v, trioAge: TrioAge.label(date))
+        return Tagged(trioValue: v, trioAge: TrioAge.label(date, daily: daily))
     }
 }

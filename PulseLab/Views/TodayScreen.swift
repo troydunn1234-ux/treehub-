@@ -5,6 +5,7 @@ struct TodayScreen: View {
     @Environment(LabStore.self) private var store
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showAllData = false
+    @State private var showLogWhoop = false
     /// A stat with no `MetricKey` (WHOOP strain), opened in place.
     @State private var statSheet: StatDef?
 
@@ -13,7 +14,8 @@ struct TodayScreen: View {
         let oura = OuraStore.shared.recent
         LabScroll(kicker: Date().formatted(.dateTime.weekday(.wide).month().day()), title: "Today") {
             // 1 · How ready you are, from every tracker that scored you.
-            ReadyHero(scores: Trio(watch: store.readinessToday, whoop: store.tagged(.whoop, \.recovery), oura: OuraStore.shared.tagged(\.readiness)))
+            ReadyHero(scores: Trio(watch: store.readinessToday, whoop: store.tagged(.whoop, \.recovery), oura: OuraStore.shared.tagged(\.readiness)),
+                      onAddWhoop: { showLogWhoop = true })
             // 2 · Every stat in one table; each shows only the trackers that have it.
             TrioTable(rows: trioRows(oura), onOpen: { openDetail($0) })
             allStatsButton
@@ -23,6 +25,9 @@ struct TodayScreen: View {
             // 4 · Calmer, last: the other apps (hidden without them).
             acrossApps
             if !store.whoopConnected { whoopNudge }
+        }
+        .sheet(isPresented: $showLogWhoop) {
+            LogWhoopSheet().environment(store).presentationBackground(Lab.bg)
         }
         .sheet(isPresented: $showAllData) {
             AllDataScreen().environment(store).presentationBackground(Lab.bg)
@@ -62,16 +67,16 @@ struct TodayScreen: View {
                                  whoop: store.tagged(.whoop, \.spo2),
                                  oura: OuraStore.shared.tagged(\.spo2)), metric: .spo2),
             TrioRow(id: "kcal", title: "Calories", unit: "kcal", symbol: "flame.fill",
-                    values: Trio(watch: store.tagged(.watch, \.totalKcal),
-                                 whoop: store.tagged(.whoop, \.totalKcal, manual: .kcal),
-                                 oura: OuraStore.shared.tagged(\.totalKcal)), metric: .calories),
+                    values: Trio(watch: store.tagged(.watch, \.totalKcal, daily: true),
+                                 whoop: store.tagged(.whoop, \.totalKcal, manual: .kcal, daily: true),
+                                 oura: OuraStore.shared.tagged(\.totalKcal, daily: true)), metric: .calories),
             TrioRow(id: "steps", title: "Steps", unit: "today", symbol: "figure.walk",
-                    values: Trio(watch: store.tagged(.watch, \.steps),
-                                 whoop: store.tagged(.whoop, \.steps, manual: .steps),
-                                 oura: OuraStore.shared.tagged(\.steps)),
+                    values: Trio(watch: store.tagged(.watch, \.steps, daily: true),
+                                 whoop: store.tagged(.whoop, \.steps, manual: .steps, daily: true),
+                                 oura: OuraStore.shared.tagged(\.steps, daily: true)),
                     format: { $0.formatted(.number.precision(.fractionLength(0))) }, metric: .steps),
             TrioRow(id: "strain", title: "Strain", unit: "WHOOP day strain", symbol: "bolt.fill",
-                    values: Trio(whoop: store.tagged(.whoop, \.strain)),
+                    values: Trio(whoop: store.tagged(.whoop, \.strain, daily: true)),
                     format: { String(format: "%.1f", $0) }),
         ]
     }
