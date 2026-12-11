@@ -366,6 +366,7 @@
 		BD59A643CB6024EFFE41B8BC /* DataGuardSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB37EBBA074A08F26FDF957 /* DataGuardSupport.swift */; };
 		BDFEE9365C64C4A18E6FBE88 /* Polish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD2C44AF205D8D728DC7D92 /* Polish.swift */; };
 		BEC385B558D73EC9BF116838 /* EveningReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414839CBB6C31DDAE9DA55F1 /* EveningReminderTests.swift */; };
+		BF09B367EAC3506C9B175E33 /* CarHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB46B556FA75BBA76BD1703D /* CarHero.swift */; };
 		BFE323D7F23A3410F6AB0F11 /* RemoteControlIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B930226155D1AEC7AE35FDE /* RemoteControlIntents.swift */; };
 		C10772832426DF6A070FDC6A /* TopSpeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573142BA958F29589B80C4E7 /* TopSpeed.swift */; };
 		C12FD41254D869B93266AAD1 /* RunView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 109B2A40F21EEFAE69317B5D /* RunView.swift */; };
@@ -1191,6 +1192,7 @@
 		B9AC6637F5427D56F37EE792 /* TodayScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayScreen.swift; sourceTree = "<group>"; };
 		B9F72D4CAAF82107DC3E0588 /* NatalOrbit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NatalOrbit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA55E5084C91213FFABA3D34 /* HealthLive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthLive.swift; sourceTree = "<group>"; };
+		BB46B556FA75BBA76BD1703D /* CarHero.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarHero.swift; sourceTree = "<group>"; };
 		BD44C2BDEBC5085A5349E970 /* SOURCES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SOURCES.md; sourceTree = "<group>"; };
 		BDA8AF44740E26B5750709BD /* RoamrActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoamrActions.swift; sourceTree = "<group>"; };
 		BEA53FB2EDC551DCA64C744C /* WatchJourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchJourneyView.swift; sourceTree = "<group>"; };
@@ -1503,6 +1505,7 @@
 		4CA7E00074C8477354FB13C1 /* Gas */ = {
 			isa = PBXGroup;
 			children = (
+				BB46B556FA75BBA76BD1703D /* CarHero.swift */,
 				576426B3F13B93ADEFB49E9F /* FillUpImportView.swift */,
 				F883D3CDA575BDA41B1C7F74 /* FillUpPaste.swift */,
 				E9AE0EC14A18CFAD84319CE0 /* FuelSummaryCard.swift */,
@@ -3786,6 +3789,7 @@
 				07106BCF664E4C8E0E3DC501 /* ActivityDetailView.swift in Sources */,
 				5F2EC8205682941D80F3EE32 /* ActivityRow.swift in Sources */,
 				F0DE5AE8600021162A52BCD0 /* AppInfo.swift in Sources */,
+				BF09B367EAC3506C9B175E33 /* CarHero.swift in Sources */,
 				A5BD2E575FBC4A288BAD2F0C /* CarPlaySceneDelegate.swift in Sources */,
 				8E118BE485564E22AEBAA0B6 /* CommuteMath.swift in Sources */,
 				F3D540F2D6E08CCE45E121C6 /* CommuteStore.swift in Sources */,
