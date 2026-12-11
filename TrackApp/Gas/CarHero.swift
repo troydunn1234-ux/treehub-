@@ -385,7 +385,7 @@ struct CarHeroCard: View {
                     .padding(.bottom, 54)
             }
             .frame(height: height + popOut, alignment: .bottom)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 30)
             .offset(x: ty * 1.4, y: -tx * 0.8)
             .allowsHitTesting(false)
 

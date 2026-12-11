@@ -3,12 +3,14 @@ import UIKit
 
 enum Theme {
     #if TRACK_APP
-    // Night-road palette for TrackHub
-    static let forestDeep = Color(red: 0.03, green: 0.05, blue: 0.10)
-    static let forest = Color(red: 0.07, green: 0.11, blue: 0.20)
-    static let moss = Color(red: 0.13, green: 0.19, blue: 0.32)
-    static let leaf = Color(red: 1.0, green: 0.42, blue: 0.20)
-    static let glow = Color(red: 1.0, green: 0.74, blue: 0.32)
+    // JDM underground palette for Roamr: violet-black night, neon pink and red, cyan accents.
+    static let forestDeep = Color(red: 0.03, green: 0.02, blue: 0.07)
+    static let forest = Color(red: 0.10, green: 0.05, blue: 0.18)
+    static let moss = Color(red: 0.24, green: 0.08, blue: 0.34)
+    static let leaf = Color(red: 1.0, green: 0.16, blue: 0.40)
+    static let glow = Color(red: 1.0, green: 0.42, blue: 0.78)
+    /// Second neon for highlights and data.
+    static let neonCyan = Color(red: 0.15, green: 0.90, blue: 1.0)
     #else
     static let forestDeep = Color(red: 0.04, green: 0.13, blue: 0.09)
     static let forest = Color(red: 0.08, green: 0.24, blue: 0.16)
@@ -18,7 +20,12 @@ enum Theme {
     #endif
     static let cream = Color(red: 0.98, green: 0.96, blue: 0.90)
     static let bark = Color(red: 0.42, green: 0.29, blue: 0.18)
+    #if TRACK_APP
+    /// Roamr's highlight colour is neon cyan instead of gold.
+    static let gold = Color(red: 0.15, green: 0.90, blue: 1.0)
+    #else
     static let gold = Color(red: 1.0, green: 0.80, blue: 0.32)
+    #endif
     static let sky = Color(red: 0.45, green: 0.78, blue: 1.0)
     static let card = Color.white.opacity(0.08)
     static let cardStroke = Color.white.opacity(0.12)
@@ -26,7 +33,7 @@ enum Theme {
 
     #if TRACK_APP
     static let background = LinearGradient(
-        colors: [Color(red: 0.09, green: 0.13, blue: 0.24), forestDeep, Color(red: 0.01, green: 0.02, blue: 0.05)],
+        colors: [Color(red: 0.13, green: 0.05, blue: 0.22), forestDeep, Color(red: 0.01, green: 0.01, blue: 0.03)],
         startPoint: .top, endPoint: .bottom)
     #else
     static let background = LinearGradient(
@@ -34,8 +41,13 @@ enum Theme {
         startPoint: .top, endPoint: .bottom)
     #endif
 
+    #if TRACK_APP
+    static let goldGradient = LinearGradient(colors: [Color(red: 0.6, green: 1, blue: 1), gold, Color(red: 0.48, green: 0.22, blue: 1)],
+                                             startPoint: .topLeading, endPoint: .bottomTrailing)
+    #else
     static let goldGradient = LinearGradient(colors: [Color(red: 1, green: 0.9, blue: 0.5), gold, Color(red: 0.9, green: 0.55, blue: 0.15)],
                                              startPoint: .topLeading, endPoint: .bottomTrailing)
+    #endif
     static let leafGradient = LinearGradient(colors: [glow, leaf], startPoint: .topLeading, endPoint: .bottomTrailing)
 
     /// Both apps follow Dynamic Type: sizes scale with the text-size setting, capped so big fixed-layout
@@ -49,7 +61,8 @@ enum Theme {
         #endif
     }
     #if TRACK_APP
-    static func title(_ size: CGFloat = 30) -> Font { .system(size: scaled(size), weight: .heavy, design: .rounded) }
+    /// Street-racer headline: black, condensed, italic.
+    static func title(_ size: CGFloat = 30) -> Font { .system(size: scaled(size), weight: .black).width(.condensed).italic() }
     #else
     static func title(_ size: CGFloat = 30) -> Font { .system(size: scaled(size), weight: .bold, design: .serif) }
     #endif
@@ -83,6 +96,10 @@ struct ForestBackground: View {
             NightCruiseWash()
             #else
             ForestSkyWash()
+            #endif
+            #if TRACK_APP
+            // Underground: a neon grid floor, a faint kanji watermark and scanlines.
+            UndergroundLayer(animated: !reduceMotion)
             #endif
             // Soft vignette keeps edges calm and text readable.
             RadialGradient(colors: [.clear, .black.opacity(0.45)], center: .center, startRadius: 220, endRadius: 700)
@@ -578,3 +595,54 @@ struct PillSwitcher: View {
         .overlay(Capsule(style: .continuous).strokeBorder(Color.white.opacity(0.08)))
     }
 }
+
+#if TRACK_APP
+/// Roamr's JDM underground backdrop: a perspective grid floor in neon that slowly scrolls toward you, a big
+/// faint 走 watermark, and scanlines. Kept dim so cards and numbers stay easy to read.
+struct UndergroundLayer: View {
+    var animated: Bool
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: !animated)) { tl in
+            let t = animated ? tl.date.timeIntervalSinceReferenceDate : 0
+            Canvas(rendersAsynchronously: true) { ctx, size in
+                let w = Double(size.width), h = Double(size.height)
+                let horizon = h * 0.62
+                // Grid floor.
+                var floor = ctx
+                floor.opacity = 0.32
+                let vx = w / 2
+                for i in -10...10 {
+                    var p = Path()
+                    p.move(to: CGPoint(x: vx, y: horizon))
+                    p.addLine(to: CGPoint(x: vx + Double(i) * w * 0.22, y: h))
+                    floor.stroke(p, with: .color(Theme.leaf.opacity(0.35)), lineWidth: 0.8)
+                }
+                let phase = (t * 0.25).truncatingRemainder(dividingBy: 1)
+                for k in 0..<10 {
+                    let z = (Double(k) + phase) / 10
+                    let y = horizon + (h - horizon) * z * z
+                    var p = Path()
+                    p.move(to: CGPoint(x: 0, y: y)); p.addLine(to: CGPoint(x: w, y: y))
+                    floor.stroke(p, with: .color(Theme.neonCyan.opacity(0.10 + 0.30 * z)), lineWidth: 0.8)
+                }
+                // Horizon glow.
+                ctx.fill(Path(CGRect(x: 0, y: horizon - 40, width: w, height: 80)),
+                         with: .linearGradient(Gradient(colors: [.clear, Theme.leaf.opacity(0.16), .clear]),
+                                               startPoint: CGPoint(x: 0, y: horizon - 40), endPoint: CGPoint(x: 0, y: horizon + 40)))
+                // Scanlines.
+                var y = 0.0
+                while y < h { ctx.fill(Path(CGRect(x: 0, y: y, width: w, height: 1)), with: .color(.black.opacity(0.10))); y += 3 }
+            }
+            .overlay(alignment: .trailing) {
+                Text("走")
+                    .font(.system(size: 260, weight: .black, design: .serif))
+                    .foregroundStyle(Theme.leaf.opacity(0.05))
+                    .offset(x: 40, y: -60)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+#endif
