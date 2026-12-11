@@ -3,12 +3,12 @@ import UIKit
 
 enum Theme {
     #if TRACK_APP
-    // JDM underground palette for Roamr: violet-black night, neon pink and red, cyan accents.
-    static let forestDeep = Color(red: 0.03, green: 0.02, blue: 0.07)
-    static let forest = Color(red: 0.10, green: 0.05, blue: 0.18)
-    static let moss = Color(red: 0.24, green: 0.08, blue: 0.34)
-    static let leaf = Color(red: 1.0, green: 0.16, blue: 0.40)
-    static let glow = Color(red: 1.0, green: 0.42, blue: 0.78)
+    // JDM underground palette for Roamr: red-black night, neon red, cyan accents.
+    static let forestDeep = Color(red: 0.04, green: 0.02, blue: 0.03)
+    static let forest = Color(red: 0.13, green: 0.04, blue: 0.06)
+    static let moss = Color(red: 0.32, green: 0.06, blue: 0.10)
+    static let leaf = Color(red: 1.0, green: 0.12, blue: 0.16)
+    static let glow = Color(red: 1.0, green: 0.40, blue: 0.28)
     /// Second neon for highlights and data.
     static let neonCyan = Color(red: 0.15, green: 0.90, blue: 1.0)
     #else
@@ -33,7 +33,7 @@ enum Theme {
 
     #if TRACK_APP
     static let background = LinearGradient(
-        colors: [Color(red: 0.13, green: 0.05, blue: 0.22), forestDeep, Color(red: 0.01, green: 0.01, blue: 0.03)],
+        colors: [Color(red: 0.17, green: 0.03, blue: 0.05), forestDeep, Color(red: 0.01, green: 0.01, blue: 0.01)],
         startPoint: .top, endPoint: .bottom)
     #else
     static let background = LinearGradient(
@@ -42,7 +42,7 @@ enum Theme {
     #endif
 
     #if TRACK_APP
-    static let goldGradient = LinearGradient(colors: [Color(red: 0.6, green: 1, blue: 1), gold, Color(red: 0.48, green: 0.22, blue: 1)],
+    static let goldGradient = LinearGradient(colors: [Color(red: 0.6, green: 1, blue: 1), gold, Color(red: 0.10, green: 0.55, blue: 0.85)],
                                              startPoint: .topLeading, endPoint: .bottomTrailing)
     #else
     static let goldGradient = LinearGradient(colors: [Color(red: 1, green: 0.9, blue: 0.5), gold, Color(red: 0.9, green: 0.55, blue: 0.15)],
@@ -597,6 +597,20 @@ struct PillSwitcher: View {
 }
 
 #if TRACK_APP
+/// Thin scanlines for a film-camera finish over the home map.
+struct UndergroundScanlines: View {
+    var body: some View {
+        Canvas { ctx, size in
+            var y = 0.0
+            while y < Double(size.height) {
+                ctx.fill(Path(CGRect(x: 0, y: y, width: Double(size.width), height: 1)), with: .color(.black.opacity(0.16)))
+                y += 3
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
 /// Roamr's JDM underground backdrop: a perspective grid floor in neon that slowly scrolls toward you, a big
 /// faint 走 watermark, and scanlines. Kept dim so cards and numbers stay easy to read.
 struct UndergroundLayer: View {

@@ -162,8 +162,14 @@ struct TrackView: View {
     }
 
     private var screenSubtitle: String {
+        #if TRACK_APP
+        // "This week" = since the start of this calendar week, the same as History, Stats and Commutes.
+        let weekAgo = Calendar.current.dateInterval(of: .weekOfYear, for: Date())?.start ?? Calendar.current.startOfDay(for: Date())
+        let week = activities.filter { $0.start >= weekAgo }
+        #else
         let weekAgo = Date().addingTimeInterval(-7 * 86_400)
         let week = activities.filter { $0.start > weekAgo }
+        #endif
         let dist = week.reduce(0.0) { $0 + $1.distanceM }
         #if TRACK_APP
         let drives = week.filter { $0.kind == .drive }
@@ -207,6 +213,9 @@ struct TrackView: View {
                 }
                 #if TRACK_APP
                 .overlay { nightTint }
+                // JDM grade: the map in red street light, with scanlines.
+                .overlay { Theme.leaf.opacity(0.22).blendMode(.color).allowsHitTesting(false) }
+                .overlay { UndergroundScanlines().allowsHitTesting(false) }
                 #endif
             VStack(alignment: .leading, spacing: 4) {
                 #if TRACK_APP

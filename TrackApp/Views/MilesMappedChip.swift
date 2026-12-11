@@ -3,7 +3,7 @@ import UIKit
 import SwiftData
 
 /// Track tab, top left over the idle map: Roamr's signature at a glance. "Every mile mapped", the miles mapped
-/// in the last 7 days and whether drive auto-detect is on. Tap: History (or Settings when auto-detect is off).
+/// driven this calendar week and whether drive auto-detect is on. Tap: History (or Settings when auto-detect is off).
 @MainActor
 struct MilesMappedChip: View {
     var onOpenHistory: () -> Void
@@ -17,15 +17,18 @@ struct MilesMappedChip: View {
     init(onOpenHistory: @escaping () -> Void, onOpenSettings: @escaping () -> Void) {
         self.onOpenHistory = onOpenHistory
         self.onOpenSettings = onOpenSettings
-        let since = Date().addingTimeInterval(-7 * 86_400)
+        // This calendar week, the same "this week" as History, Stats and Commutes.
+        let since = Calendar.current.dateInterval(of: .weekOfYear, for: Date())?.start ?? Calendar.current.startOfDay(for: Date())
         _week = Query(filter: #Predicate<Activity> { $0.start >= since })
     }
 
     private var autoOn: Bool { detector.enabled && detector.hasAlways }
-    private var meters: Double { week.reduce(0) { $0 + $1.distanceM } }
+    /// Drives only: Roamr is drive-only, and History counts drives.
+    private var drives: [Activity] { week.filter { $0.kind == .drive } }
+    private var meters: Double { drives.reduce(0) { $0 + $1.distanceM } }
 
     private var milesText: String {
-        week.isEmpty ? String(localized: "Nothing mapped this week") : String(localized: "\(Format.distance(meters)) this week")
+        drives.isEmpty ? String(localized: "Nothing mapped this week") : String(localized: "\(Format.distance(meters)) this week")
     }
 
     private var statusText: String { autoOn ? String(localized: "Drive detect on") : String(localized: "Drive detect off") }

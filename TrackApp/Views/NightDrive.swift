@@ -5,8 +5,8 @@ import SwiftUI
 // Reads nothing but the clock; stores nothing.
 
 enum NightCruise {
-    static let violet = Color(red: 0.36, green: 0.20, blue: 0.70)
-    static let neon = Color(red: 1.0, green: 0.30, blue: 0.60)
+    static let violet = Color(red: 0.45, green: 0.04, blue: 0.10)
+    static let neon = Color(red: 1.0, green: 0.14, blue: 0.18)
     static let teal = Color(red: 0.20, green: 0.80, blue: 0.95)
 
     /// After sunset until dawn. Sunset follows the time of year roughly (mid-latitudes, local clock): about 5 pm

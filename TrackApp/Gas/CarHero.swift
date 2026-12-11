@@ -138,9 +138,9 @@ final class TiltMotion {
 // MARK: - Palette
 
 private enum JDM {
-    static let pink = Color(red: 1.00, green: 0.18, blue: 0.55)
+    static let pink = Color(red: 1.00, green: 0.10, blue: 0.20)
     static let cyan = Color(red: 0.15, green: 0.90, blue: 1.00)
-    static let violet = Color(red: 0.48, green: 0.22, blue: 1.00)
+    static let violet = Color(red: 0.55, green: 0.03, blue: 0.10)
     static let red = Color(red: 1.00, green: 0.16, blue: 0.20)
     static let amber = Color(red: 1.00, green: 0.66, blue: 0.20)
 }
@@ -187,10 +187,10 @@ private struct NightStreet: View {
 
         // Sky: deep violet into black, with a magenta city glow at the horizon.
         ctx.fill(full, with: .linearGradient(Gradient(stops: [
-            .init(color: Color(red: 0.03, green: 0.02, blue: 0.08), location: 0),
-            .init(color: Color(red: 0.12, green: 0.04, blue: 0.20), location: 0.35),
-            .init(color: Color(red: 0.38, green: 0.06, blue: 0.30), location: 0.52),
-            .init(color: Color(red: 0.05, green: 0.03, blue: 0.08), location: 0.53),
+            .init(color: Color(red: 0.03, green: 0.01, blue: 0.02), location: 0),
+            .init(color: Color(red: 0.14, green: 0.03, blue: 0.06), location: 0.35),
+            .init(color: Color(red: 0.45, green: 0.05, blue: 0.08), location: 0.52),
+            .init(color: Color(red: 0.06, green: 0.02, blue: 0.03), location: 0.53),
             .init(color: Color(red: 0.02, green: 0.02, blue: 0.04), location: 1),
         ]), startPoint: .zero, endPoint: CGPoint(x: 0, y: h)))
 
