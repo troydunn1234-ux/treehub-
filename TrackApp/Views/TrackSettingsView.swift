@@ -448,13 +448,6 @@ struct TrackSettingsView: View {
                 }
                 .buttonStyle(.plain)
                 divider
-                MoreAppsGate {
-                    MoreAppsRow(tint: Theme.sky)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 11)
-                    divider
-                }
                 if let url = RoamrPro.spec.privacyURL {
                     linkRow(url, symbol: "hand.raised.fill", tint: Theme.sky, title: "Privacy Policy",
                             subtitle: "Your trips stay on your iPhone and private iCloud")

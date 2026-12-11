@@ -130,8 +130,6 @@ struct HistoryView: View {
                         togetherSection
                     }
 
-                    FromYourAppsCard(me: WellnessConnect.roamr, accent: Theme.glow, metric: Units.metric).padding(.horizontal, Theme.pad)
-
                     if groupList.isEmpty {
                         emptyState
                             .padding(.horizontal, Theme.pad)
