@@ -156,7 +156,7 @@ struct PinnedPlacesView: View {
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(Theme.forestDeep)
                         .frame(width: 32, height: 32)
-                        .background(p.role == .custom ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Theme.leafGradient), in: Circle())
+                        .background(AnyShapeStyle(Theme.leafGradient), in: Circle())
                         .overlay(Circle().strokeBorder(Color.white.opacity(0.7), lineWidth: 1.5))
                 }
             }

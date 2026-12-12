@@ -8,7 +8,7 @@ enum Theme {
     static let forest = Color(red: 0.13, green: 0.04, blue: 0.06)
     static let moss = Color(red: 0.32, green: 0.06, blue: 0.10)
     static let leaf = Color(red: 1.0, green: 0.12, blue: 0.16)
-    static let glow = Color(red: 1.0, green: 0.40, blue: 0.28)
+    static let glow = Color(red: 1.0, green: 0.28, blue: 0.26)
     /// Second neon for highlights and data.
     static let neonCyan = Color(red: 0.15, green: 0.90, blue: 1.0)
     #else
@@ -597,6 +597,45 @@ struct PillSwitcher: View {
 }
 
 #if TRACK_APP
+/// A scrolling neon LED strip of Japanese street names, like a sign over an underpass.
+struct NeonTicker: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private let words = "首都高 ・ 湾岸線 ・ 峠 ・ 走り屋 ・ 環状線 ・ ドリフト ・ 夜 ・ ストリート ・ "
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { tl in
+            let t = reduceMotion ? 0 : tl.date.timeIntervalSinceReferenceDate
+            GeometryReader { g in
+                let unit = Double(g.size.width) * 1.6
+                let x = -(t * 38).truncatingRemainder(dividingBy: unit)
+                HStack(spacing: 0) {
+                    ForEach(0..<3, id: \.self) { _ in
+                        Text(words)
+                            .font(.system(size: 15, weight: .black))
+                            .tracking(3)
+                            .lineLimit(1)
+                            .fixedSize()
+                            .frame(width: unit, alignment: .leading)
+                    }
+                }
+                .foregroundStyle(Theme.leaf)
+                .shadow(color: Theme.leaf.opacity(0.9), radius: 4)
+                .shadow(color: Theme.leaf.opacity(0.6), radius: 10)
+                .opacity(0.88 + 0.12 * sin(t * 7))
+                .offset(x: x)
+                .frame(maxHeight: .infinity)
+            }
+        }
+        .frame(height: 30)
+        .clipped()
+        .background(Color.black.opacity(0.55))
+        .overlay(alignment: .top) { Rectangle().fill(Theme.leaf.opacity(0.7)).frame(height: 1) }
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.leaf.opacity(0.7)).frame(height: 1) }
+        .overlay { UndergroundScanlines().opacity(0.8) }
+        .accessibilityHidden(true)
+    }
+}
+
 /// Over the live drive map: red sodium-light glow at the edges, a darker top band, scanlines and a faint
 /// vertical 首都高 (Shuto Expressway) sign on the left. Leaves the middle of the map clear so the route,
 /// speed colours and your car read as before.

@@ -81,7 +81,9 @@ struct TrackView: View {
                 VStack(alignment: .leading, spacing: Theme.gap + 4) {
                     if tracker.denied { deniedCard }
                     #if TRACK_APP
-                    // Your car, in 3D (your own photo).
+                    // Your car, in 3D (your own photo), under a neon street-name sign.
+                    NeonTicker()
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     CarHeroCard()
                     // One obvious thing to do first: Start drive (with its one-line promise under it). Then one-tap
                     // drives to your pinned places, then your recent drives.
@@ -383,7 +385,11 @@ struct TrackView: View {
                     .background(Theme.forestDeep.opacity(0.18), in: Circle())
                     .accessibilityHidden(true)
                 Text("Start drive")
-                    .font(Theme.rounded(20, .heavy))
+                    .font(.system(size: 24, weight: .black).width(.condensed).italic())
+                Text("発進")
+                    .font(.system(size: 13, weight: .black))
+                    .opacity(0.55)
+                    .accessibilityHidden(true)
             }
             .frame(minHeight: 44)
             .padding(.vertical, 6)

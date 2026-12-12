@@ -97,7 +97,7 @@ struct PinnedChipsRow: View {
     /// dash light along the bottom; the drive time sits in a small lit pill.
     private func chip(_ p: CommutePin) -> some View {
         let eta = etas[p.id]
-        let tint = p.role == .custom ? Theme.gold : Theme.glow
+        let tint = Theme.glow
         let shape = RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
         return Button {
             tapped += 1
@@ -109,7 +109,7 @@ struct PinnedChipsRow: View {
                     .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(Theme.forestDeep)
                     .frame(width: 42, height: 42)
-                    .background(p.role == .custom ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Theme.leafGradient), in: Circle())
+                    .background(AnyShapeStyle(Theme.leafGradient), in: Circle())
                     .shadow(color: tint.opacity(0.5), radius: 6)
                     .symbolEffect(.bounce, value: tappedID == p.id ? tapped : 0)
                     .accessibilityHidden(true)
