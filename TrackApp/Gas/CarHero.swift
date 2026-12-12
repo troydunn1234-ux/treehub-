@@ -38,6 +38,9 @@ enum CarPhotoStore {
     static func saveCut(_ img: UIImage, for id: UUID) {
         try? img.pngData()?.write(to: cutURL(id), options: .atomic)
     }
+    /// The cut-out top-down photo used as your car on the map (one per phone).
+    static var mapCarURL: URL { folder.appendingPathComponent("map-car.png") }
+
     static func remove(_ id: UUID) {
         try? FileManager.default.removeItem(at: url(id))
         try? FileManager.default.removeItem(at: cutURL(id))
@@ -52,6 +55,27 @@ private extension UIImage {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         return UIGraphicsImageRenderer(size: target, format: format).image { _ in draw(in: CGRect(origin: .zero, size: target)) }
+    }
+}
+
+/// Your own top-down car for the live map and lane view (nil = the drawn white coupe).
+@MainActor @Observable
+final class MapCar {
+    static let shared = MapCar()
+    var image: UIImage? = UIImage(contentsOfFile: CarPhotoStore.mapCarURL.path)
+
+    /// Cut the car out of a straight-down photo (nose up) and keep it.
+    func set(from data: Data) async -> Bool {
+        guard let raw = UIImage(data: data) else { return false }
+        let img = raw.normalized(maxSide: 1600)
+        guard let cut = await CarCutout.make(from: img), let png = cut.pngData() else { return false }
+        try? png.write(to: CarPhotoStore.mapCarURL, options: .atomic)
+        image = cut
+        return true
+    }
+    func clear() {
+        try? FileManager.default.removeItem(at: CarPhotoStore.mapCarURL)
+        image = nil
     }
 }
 
@@ -299,6 +323,9 @@ struct CarHeroCard: View {
     @State private var cut: UIImage?
     @State private var working = false
     @State private var pick: PhotosPickerItem?
+    @State private var topPick: PhotosPickerItem?
+    @State private var mapCar = MapCar.shared
+    @State private var topNote: String?
     @State private var motion = TiltMotion()
     @State private var drag: CGSize = .zero
 
@@ -318,6 +345,20 @@ struct CarHeroCard: View {
         .onAppear { reload(); if !reduceMotion { motion.start() } }
         .onDisappear { motion.stop() }
         .onChange(of: vehicleRaw) { _, _ in reload() }
+        .onChange(of: topPick) { _, item in
+            guard let item else { return }
+            Task {
+                if let data = try? await item.loadTransferable(type: Data.self) {
+                    let ok = await mapCar.set(from: data)
+                    topNote = ok ? String(localized: "Your car is on the map now.")
+                                 : String(localized: "Couldn't find the car in that photo. Try a daytime shot from straight above, nose pointing up.")
+                }
+                topPick = nil
+            }
+        }
+        .alert(Text(topNote ?? ""), isPresented: Binding(get: { topNote != nil }, set: { if !$0 { topNote = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
         .onChange(of: pick) { _, item in
             guard let item, let id = vehicle?.id else { return }
             Task {
@@ -457,6 +498,12 @@ struct CarHeroCard: View {
 
     @ViewBuilder private func menu(_ v: GasVehicle) -> some View {
         PhotosPicker(selection: $pick, matching: .images) { Label("Change photo", systemImage: "photo") }
+        PhotosPicker(selection: $topPick, matching: .images) {
+            Label(mapCar.image == nil ? "Top-down photo for the map" : "Change map car photo", systemImage: "car.top.radiowaves.rear.left.and.rear.right")
+        }
+        if mapCar.image != nil {
+            Button(role: .destructive) { mapCar.clear() } label: { Label("Use the drawn car on the map", systemImage: "arrow.uturn.backward") }
+        }
         if cut != nil {
             Button { withAnimation { showOriginal.toggle() } } label: {
                 Label(showOriginal ? "Street style" : "Show original photo", systemImage: showOriginal ? "sparkles" : "photo.on.rectangle")

@@ -22,8 +22,7 @@ struct TopDownTruck: View {
                                          center: .center, startRadius: 2, endRadius: 46))
                     .frame(width: 92, height: 92)
                     .scaleEffect(overLimit ? 1 + 0.08 * sin(t * 8) : 1)
-                Canvas { ctx, size in draw(&ctx, size, t: t) }
-                    .frame(width: 34, height: 74)
+                carBody(t)
                     .shadow(color: .black.opacity(0.5), radius: 4, x: 0, y: 3)
             }
             .rotationEffect(.degrees(shown))
@@ -38,6 +37,20 @@ struct TopDownTruck: View {
             withAnimation(.easeOut(duration: 0.6)) { shown += delta }
         }
         .accessibilityLabel("Your car")
+    }
+
+    /// Your own top-down photo when you've set one (Roamr: car card → Top-down photo for the map),
+    /// otherwise the drawn coupe.
+    @ViewBuilder private func carBody(_ t: Double) -> some View {
+        #if TRACK_APP
+        if let img = MapCar.shared.image {
+            Image(uiImage: img).resizable().scaledToFit().frame(width: 40, height: 80)
+        } else {
+            Canvas { ctx, size in draw(&ctx, size, t: t) }.frame(width: 34, height: 74)
+        }
+        #else
+        Canvas { ctx, size in draw(&ctx, size, t: t) }.frame(width: 34, height: 74)
+        #endif
     }
 
     /// Bird's-eye white two-door sports coupe (long hood, cabin set back, wide rear haunches, ducktail),
