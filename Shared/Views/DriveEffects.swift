@@ -29,6 +29,9 @@ struct DriveHUD: View {
                 Circle().trim(from: 0, to: 0.75)
                     .stroke(Color.white.opacity(0.12), style: StrokeStyle(lineWidth: 6, lineCap: .round))
                     .rotationEffect(.degrees(135))
+                #if TRACK_APP
+                TachTicks()
+                #endif
                 Circle().trim(from: 0, to: 0.75 * fill)
                     .stroke(tint, style: StrokeStyle(lineWidth: 6, lineCap: .round))
                     .rotationEffect(.degrees(135))
@@ -36,7 +39,11 @@ struct DriveHUD: View {
                     .animation(.easeOut(duration: 0.5), value: fill)
                 VStack(spacing: -2) {
                     Text("\(shown)")
+                        #if TRACK_APP
+                        .font(.system(size: 34, weight: .black).width(.condensed).italic())
+                        #else
                         .font(.system(size: 30, weight: .black, design: .rounded))
+                        #endif
                         .monospacedDigit()
                         .contentTransition(.numericText(value: Double(shown)))
                         .animation(.snappy, value: shown)
@@ -233,3 +240,30 @@ struct LaneChip: View {
         .accessibilityLabel("\(lanes) lane changes, \(cuts) quick")
     }
 }
+
+#if TRACK_APP
+/// Tachometer ticks around the speed dial's 270° arc, with the last stretch painted red like a redline.
+struct TachTicks: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let c = CGPoint(x: size.width / 2, y: size.height / 2)
+            let r = Double(min(size.width, size.height)) / 2 - 12
+            let count = 27
+            for i in 0...count {
+                let f = Double(i) / Double(count)
+                let ang = (135 + 270 * f) * .pi / 180
+                let major = i % 3 == 0
+                let len = major ? 7.0 : 4.0
+                let p0 = CGPoint(x: c.x + cos(ang) * (r - len), y: c.y + sin(ang) * (r - len))
+                let p1 = CGPoint(x: c.x + cos(ang) * r, y: c.y + sin(ang) * r)
+                var p = Path(); p.move(to: p0); p.addLine(to: p1)
+                let red = f > 0.8
+                ctx.stroke(p, with: .color(red ? Color(red: 1, green: 0.15, blue: 0.2) : .white.opacity(major ? 0.55 : 0.3)),
+                           lineWidth: major ? 1.6 : 1)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+#endif

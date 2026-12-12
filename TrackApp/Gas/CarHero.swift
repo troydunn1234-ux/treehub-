@@ -410,6 +410,9 @@ struct CarHeroCard: View {
                     .frame(height: 46).blur(radius: 14)
                     .offset(y: -40)
                 Ellipse().fill(.black.opacity(0.75)).frame(height: 20).blur(radius: 8).offset(y: -52)
+                // Drift: black skid arcs on the wet road and tire smoke rolling off the wheels.
+                SkidMarks().frame(height: 90).offset(y: -6).opacity(0.85)
+                TireSmoke(animated: !reduceMotion).frame(height: height * 0.75).offset(y: -40)
                 Image(uiImage: car)
                     .resizable().scaledToFit()
                     .scaleEffect(x: 1, y: -1)
@@ -423,6 +426,7 @@ struct CarHeroCard: View {
                     .resizable().scaledToFit()
                     .shadow(color: JDM.cyan.opacity(0.35), radius: 10, x: -6)
                     .shadow(color: JDM.pink.opacity(0.35), radius: 10, x: 6)
+                    .rotationEffect(.degrees(-3.5))          // a touch of drift angle
                     .padding(.bottom, 54)
             }
             .frame(height: height + popOut, alignment: .bottom)
@@ -567,5 +571,61 @@ struct CarHeroCard: View {
         let n = mine.count
         let when = last.date.formatted(.dateTime.month(.abbreviated).day()).uppercased()
         return n == 1 ? String(localized: "1 FILL-UP · LAST \(when)") : String(localized: "\(n) FILL-UPS · LAST \(when)")
+    }
+}
+
+// MARK: - Drift effects
+
+/// Two long black skid arcs sweeping across the road, as if the car slid in sideways.
+private struct SkidMarks: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let w = Double(size.width), h = Double(size.height)
+            for (i, dy) in [0.0, 14.0].enumerated() {
+                var p = Path()
+                p.move(to: CGPoint(x: -10, y: h * 0.25 + dy))
+                p.addCurve(to: CGPoint(x: w * 0.55, y: h * 0.80 + dy),
+                           control1: CGPoint(x: w * 0.20, y: h * 0.05 + dy), control2: CGPoint(x: w * 0.35, y: h * 0.95 + dy))
+                ctx.stroke(p, with: .linearGradient(Gradient(colors: [.clear, .black.opacity(0.7 - Double(i) * 0.1)]),
+                                                    startPoint: CGPoint(x: 0, y: 0), endPoint: CGPoint(x: w * 0.55, y: 0)),
+                           style: StrokeStyle(lineWidth: 7, lineCap: .round))
+            }
+        }
+        .blur(radius: 1.2)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Tire smoke: soft puffs that billow out from the rear wheels, grow, drift up and fade, tinted by the neon.
+private struct TireSmoke: View {
+    var animated: Bool
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !animated)) { tl in
+            let t = animated ? tl.date.timeIntervalSinceReferenceDate : 12
+            Canvas(rendersAsynchronously: true) { ctx, size in
+                let w = Double(size.width), h = Double(size.height)
+                // Two emitters: left rear wheel (big plume) and right rear (smaller).
+                let sources: [(x: Double, y: Double, scale: Double, dir: Double)] = [(0.12, 0.92, 1.0, -1), (0.86, 0.95, 0.6, 1)]
+                for s in sources {
+                    for k in 0..<14 {
+                        let life = 2.6
+                        let age = (t * 0.9 + Double(k) * life / 14).truncatingRemainder(dividingBy: life) / life   // 0…1
+                        let drift = Double((k * 37) % 11) / 11 - 0.5
+                        let x = s.x * w + s.dir * age * w * 0.22 * s.scale + drift * 30 * age
+                        let y = s.y * h - age * h * 0.55 * s.scale - drift * 10
+                        let r = (14 + age * 70) * s.scale
+                        let a = (1 - age) * (1 - age) * 0.32
+                        let tint = k.isMultiple(of: 3) ? Color(red: 1, green: 0.55, blue: 0.6) : Color.white
+                        ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r * 0.7, width: r * 2, height: r * 1.4)),
+                                 with: .radialGradient(Gradient(colors: [tint.opacity(a), .clear]),
+                                                       center: CGPoint(x: x, y: y), startRadius: 0, endRadius: r))
+                    }
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
