@@ -516,6 +516,32 @@ button.kpi3 { width: 100%; padding: 0; border: 0; background: none; color: inher
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+/* ---------- Tokyo drift: neon street ticker, graded photo with tire smoke and kanji, italic race type, grid floor ---------- */
+.jdm-tick { position: relative; overflow: hidden; height: 30px; margin: 0 -16px 8px; display: flex; align-items: center;
+  background: rgba(0,0,0,.6); border-top: 1px solid rgba(255,42,42,.7); border-bottom: 1px solid rgba(255,42,42,.7); }
+.jdm-tick span { white-space: nowrap; font-weight: 900; letter-spacing: .2em; font-size: .9rem; color: #ff2a2a;
+  text-shadow: 0 0 6px rgba(255,42,42,.9), 0 0 14px rgba(255,42,42,.55); padding-left: 100%; display: inline-block; }
+.jdm-tick::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .jdm-tick span { animation: tick 28s linear infinite; } @keyframes tick { to { transform: translateX(-100%); } }
+  .hph .smoke { animation: smoke 5s ease-in-out infinite alternate; } @keyframes smoke { from { transform: translateX(-4%) scale(1); opacity: .75; } to { transform: translateX(5%) scale(1.12); opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .jdm-tick span { padding-left: 0; } }
+.hph img { filter: contrast(1.12) saturate(1.06) brightness(.94); }
+.hph.empty::before, .hph.load::before { display: none; }
+.hph::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(60% 50% at 0% 60%, rgba(255,30,40,.32), transparent 70%), radial-gradient(50% 45% at 100% 35%, rgba(40,220,255,.18), transparent 70%),
+    repeating-linear-gradient(180deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px); }
+.hph .smoke { position: absolute; left: -10%; right: -10%; bottom: 0; height: 45%; z-index: 1; pointer-events: none;
+  background: radial-gradient(40% 70% at 18% 100%, rgba(255,255,255,.28), transparent 70%), radial-gradient(35% 60% at 82% 100%, rgba(255,200,210,.2), transparent 70%); }
+.hph .kj { position: absolute; right: 12px; top: 18%; z-index: 1; writing-mode: vertical-rl; font-weight: 900; font-size: 1.9rem; letter-spacing: -.05em;
+  color: rgba(255,255,255,.16); text-shadow: 0 0 10px rgba(255,42,42,.5); pointer-events: none; }
+.hero-name h2, .hsv .rv { font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
+.hero-name h2 { text-shadow: 0 0 14px rgba(255,42,42,.55); }
+body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 45vh; z-index: -1; pointer-events: none; opacity: .35;
+  background: repeating-linear-gradient(90deg, rgba(255,42,42,.25) 0 1px, transparent 1px 44px), repeating-linear-gradient(180deg, rgba(40,220,255,.16) 0 1px, transparent 1px 36px);
+  transform: perspective(300px) rotateX(55deg); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 70%); mask-image: linear-gradient(180deg, transparent, #000 70%); }
 </style>
 </head>
 <body>
@@ -535,6 +561,7 @@ button.kpi3 { width: 100%; padding: 0; border: 0; background: none; color: inher
 <main class="main">
   <!-- GARAGE: the car, one line of pace, then four tiles that open the details -->
   <section class="scr" id="s-garage" aria-label="Garage">
+    <div class="jdm-tick" aria-hidden="true"><span>首都高 ・ 湾岸線 ・ 峠 ・ 走り屋 ・ 環状線 ・ ドリフト ・ 夜 ・ ストリート ・ 首都高 ・ 湾岸線 ・ 峠 ・ 走り屋 ・ 環状線 ・ ドリフト ・ 夜 ・ ストリート ・ </span></div>
     <div class="hero" id="hero">
       <div id="gPhotoSlot"></div>
       <div class="hb">
@@ -2936,9 +2963,9 @@ button.kpi3 { width: 100%; padding: 0; border: 0; background: none; color: inher
   })();
   function heroPhotoHtml() {
     var m = phMeta();
-    if (m && PH.url && PH.key === m.at) return { k: "p" + PH.url + (PH.busy ? "b" : ""), h: '<button class="hph" type="button" data-act="photosheet" aria-label="Your car photo: frame, change or remove it"><img id="gPhoto" src="' + esc(PH.url) + '" alt="" style="object-position:50% ' + phY(m) + '%"><span class="tl" aria-hidden="true"></span></button>' };
+    if (m && PH.url && PH.key === m.at) return { k: "p" + PH.url + (PH.busy ? "b" : ""), h: '<button class="hph" type="button" data-act="photosheet" aria-label="Your car photo: frame, change or remove it"><img id="gPhoto" src="' + esc(PH.url) + '" alt="" style="object-position:50% ' + phY(m) + '%"><span class="smoke" aria-hidden="true"></span><span class="kj" aria-hidden="true">走り屋</span><span class="tl" aria-hidden="true"></span></button>' };
     if (m && (PH.loading || PH.key !== m.at) && !PH.busy) return { k: "load", h: '<div class="hph load" aria-hidden="true"><span class="tl"></span></div>' };
-    return { k: PH.busy ? "busy" : "empty", h: '<div class="hph empty"><span class="eic" aria-hidden="true">' + kico("photo") + "</span><p>Your goal car, front and center. The photo stays on this iPhone.</p>" +
+    return { k: PH.busy ? "busy" : "empty", h: '<div class="hph empty"><span class="eic" aria-hidden="true">' + kico("photo") + "</span><p>Your car, front and center. The photo stays on this iPhone.</p>" +
       '<button class="btn" type="button" data-act="photopick"' + (PH.busy ? " disabled" : "") + ">" + (PH.busy ? "Adding the photo…" : "Add a photo of your car") + '</button><span class="tl" aria-hidden="true"></span></div>' };
   }
 
@@ -2958,6 +2985,30 @@ button.kpi3 { width: 100%; padding: 0; border: 0; background: none; color: inher
 
   /* ---------- Garage ---------- */
   var heroIntro = true;
+  /* Owned car: with a car loan set, the hero is the car you drive and what's left on it (the savings goal moves to a tile). */
+  function ownedLoan() { var L = carState().loan; return L && toC(loanEff(L).bal) > 0 ? L : null; }
+  function renderOwnedHero(L) {
+    var e = loanEff(L), li = loanInfo(e), orig = toC(L.orig) > 0 ? toC(L.orig) : li.balAtC;
+    var paid = Math.max(0, orig - li.balC), p = orig > 0 ? Math.min(1, paid / orig) : 0;
+    $("goalName").textContent = carState().name || "My car";
+    $("streak").hidden = true;
+    var hsv = $("hero").querySelector(".hsv");
+    hsv.querySelector(".rl").textContent = "Loan left";
+    hsv.removeAttribute("data-act"); hsv.setAttribute("data-tab", "car");
+    $("gGoal").textContent = fmtC(orig);
+    $("gPct").textContent = pctTxt(paid, orig) + " paid";
+    var bar = $("gBar"), fill = bar.firstChild;
+    bar.setAttribute("aria-label", "Loan paid off: " + pctTxt(paid, orig));
+    fill.style.width = (p * 100).toFixed(2) + "%";
+    rollTo($("gSaved"), "loan", li.balC);
+    var h = "";
+    if (li.left === 0) h += '<div class="hm"><b>Paid off</b><span>nothing left to pay</span></div>';
+    else h += '<div class="hm"><b class="n">' + fmtC(li.payC) + "</b><span>next payment, " + esc(dayShort(li.next)) + "</span></div>";
+    if (li.end) h += '<div class="hm r"><b>' + esc(monYear(li.end)) + "</b><span>" + (li.monthsToEnd > 0 ? li.monthsToEnd + " months to go" : "payoff") + "</span></div>";
+    $("heroStats").innerHTML = h;
+    $("heroTarget").innerHTML = ""; $("heroTarget").hidden = true;
+  }
+
   function renderHero() {
     var g = goalInfo(), pc = paceInfo(), p = g.gC > 0 ? Math.min(1, Math.max(0, g.have / g.gC)) : 0;
     var m = phMeta();
@@ -2967,6 +3018,10 @@ button.kpi3 { width: 100%; padding: 0; border: 0; background: none; color: inher
       slot.innerHTML = ph.h; slot.dataset.k = ph.k;
       var img = $("gPhoto"); if (img) img.addEventListener("error", function () { if (PH.url && PH.url.indexOf("/_blob/") === 0) { PH.url = ""; slot.dataset.k = ""; renderHero(); } });
     } else if ($("gPhoto")) $("gPhoto").style.objectPosition = "50% " + phY(m) + "%";
+    var OL = ownedLoan();
+    if (OL) { renderOwnedHero(OL); return; }
+    var hsv0 = $("hero").querySelector(".hsv");
+    hsv0.querySelector(".rl").textContent = "Saved"; hsv0.removeAttribute("data-tab"); hsv0.setAttribute("data-act", "goalsheet");
     $("goalName").textContent = S.goal.name || "Dream car";
     var st = saveStreak(), se = $("streak");
     se.hidden = st < 2;
@@ -3224,11 +3279,17 @@ button.kpi3 { width: 100%; padding: 0; border: 0; background: none; color: inher
       var dd = daysBetween(today(), up.d), soon = !up.late && dd >= 0 && dd <= 1;
       t += tileHtml('data-act="upsheet"', "cal", "Next up", up.varies ? "Varies" : fmtC(up.c), esc(up.n) + ", " + esc(whenWord(up.d, up.late)), "", soon || up.late ? "warn" : "");
     } else t += tileHtml('data-act="upsheet"', "cal", "Next up", "Nothing coming up", "Add subscriptions and bills");
+    if (ownedLoan()) {
+      var gg = goalInfo();
+      if (gg.gC > 0) t += tileHtml('data-act="goalsheet"', "coin", S.goal.name || "Savings goal", fmtC(gg.have), "of " + fmtC(gg.gC) + " · " + pctTxt(gg.have, gg.gC));
+      var co2 = costToOwn();
+      t += tileHtml('data-tab="car"', "car", "Car costs", co2.n ? fmtC(co2.totC) : "Not yet", co2.n ? "a month to own and run" : "Gas, insurance, repairs");
+    }
     var L = carState().loan;
-    if (L) {
+    if (L && !ownedLoan()) {
       var e = loanEff(L), li = loanInfo(e);
       t += tileHtml('data-tab="car"', "loan", "Car loan", li.left === 0 ? "Paid off" : fmtC(li.balC), li.left === 0 ? "Nothing left to pay" : "Next " + fmtC(li.payC) + " " + esc(dayShort(li.next)));
-    } else {
+    } else if (!L) {
       var co = costToOwn();
       t += tileHtml('data-tab="car"', "car", "Car costs", co.n ? fmtC(co.totC) : "Not yet", co.n ? "a month to own and run" : "Gas, insurance, repairs");
     }
