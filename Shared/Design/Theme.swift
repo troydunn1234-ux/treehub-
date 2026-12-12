@@ -597,6 +597,32 @@ struct PillSwitcher: View {
 }
 
 #if TRACK_APP
+/// Over the live drive map: red sodium-light glow at the edges, a darker top band, scanlines and a faint
+/// vertical 首都高 (Shuto Expressway) sign on the left. Leaves the middle of the map clear so the route,
+/// speed colours and your car read as before.
+struct JDMStreetOverlay: View {
+    var body: some View {
+        ZStack {
+            RadialGradient(colors: [.clear, .clear, Theme.leaf.opacity(0.22), Color.black.opacity(0.5)],
+                           center: .center, startRadius: 120, endRadius: 620)
+            LinearGradient(colors: [Color.black.opacity(0.35), .clear], startPoint: .top, endPoint: .center)
+            UndergroundScanlines().opacity(0.7)
+            VStack(spacing: 0) {
+                ForEach(Array("首都高"), id: \.self) { ch in
+                    Text(String(ch)).font(.system(size: 22, weight: .black))
+                }
+            }
+            .foregroundStyle(Theme.leaf.opacity(0.35))
+            .shadow(color: Theme.leaf.opacity(0.6), radius: 6)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .padding(.leading, 10)
+            .offset(y: 40)
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+    }
+}
+
 /// Thin scanlines for a film-camera finish over the home map.
 struct UndergroundScanlines: View {
     var body: some View {

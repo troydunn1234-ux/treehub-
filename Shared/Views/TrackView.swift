@@ -617,6 +617,10 @@ struct TrackView: View {
                       ? .standard(elevation: .realistic, emphasis: .muted, pointsOfInterest: .excludingAll, showsTraffic: true)
                       : .standard(elevation: .realistic))
             .environment(\.colorScheme, .dark)
+            #if TRACK_APP
+            // JDM night streets: red sodium-light edges, scanlines and a faint 首都高 sign. Never blocks the map.
+            .overlay { JDMStreetOverlay().allowsHitTesting(false) }
+            #endif
             .mapControls {
                 MapCompass()
             }
