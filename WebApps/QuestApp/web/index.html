@@ -2389,7 +2389,8 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       if (typeof o.banks !== "object" || Array.isArray(o.banks)) out.bad.push("Banks: not a list of bank roles");
       else { var bp = cleanBankPlan(o.banks); if (Object.keys(bp).length) out.banks = bp; }
     }
-    if (!out.subs.length && !out.goal && !out.car && !out.banks && !out.bad.length) out.err = "That import is empty.";
+    if (o.cash != null && o.cash !== "") { var cc0 = priceC(o.cash); if (!isFinite(cc0)) out.bad.push("Cash: must be an amount like 250.00"); else out.cash = cc0; }
+    if (!out.subs.length && !out.goal && !out.car && !out.banks && out.cash == null && !out.bad.length) out.err = "That import is empty.";
     return out;
   }
   /* a next date that has already passed, moved on by its billing cycle (an older import link still lands on the real next charge) */
@@ -2446,6 +2447,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       }
       if (cc.length) { plan.car = cc; plan.carIn = p.car; }
     }
+    if (p.cash != null && p.cash !== balC("cash")) plan.cash = [["Cash on hand", fmtC(balC("cash")), fmtC(p.cash)]], plan.cashIn = p.cash;
     if (p.banks) {
       var bc = [], old = S.bankPlan || {};
       BANK_ROLES.forEach(function (k) { if (p.banks[k[0]] && p.banks[k[0]] !== old[k[0]]) bc.push([k[1], old[k[0]] || "Not set", p.banks[k[0]]]); });
@@ -2497,8 +2499,9 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       /* accounts you already have follow the new roles (ones you set by hand stay yours) */
       (S.bankAcc || []).forEach(function (x) { if (!x.file && !(S.bankWallet || {})[x.id]) x.w = walletFor({ id: x.id, name: x.n, org: x.org }); });
     }
+    if (plan.cash) setBalanceC("cash", plan.cashIn);
     if ((plan.banks || plan.car) && autoLinkLoan()) plan.linked = 1;
-    return { add: plan.add.length, upd: plan.upd.length, goal: !!plan.goal, car: !!plan.car, banks: !!plan.banks, trials: nTrials };
+    return { add: plan.add.length, upd: plan.upd.length, goal: !!plan.goal, car: !!plan.car, banks: !!plan.banks, cash: !!plan.cash, trials: nTrials };
   }
   /* "Add 15 subscriptions · Update goal" */
   function importSummary(plan) {
@@ -2508,6 +2511,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     if (plan.goal) a.push("Update goal");
     if (plan.car) a.push("Set up your car");
     if (plan.banks) a.push("Set bank roles");
+    if (plan.cash) a.push("Count your cash");
     return a.length ? a.join(" · ") : "Already up to date";
   }
   /* a link from the shell (ridequest://import?d=...) waits here until the saved data has loaded */
@@ -4245,7 +4249,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     return bits.join(", ");
   }
   function openImport(p, source) {
-    var plan = planImport(p), n = plan.add.length + plan.upd.length + (plan.goal ? 1 : 0) + (plan.car ? 1 : 0) + (plan.banks ? 1 : 0), trials = plan.add.concat(plan.upd.map(function (u) { return u.y; })).filter(function (y) { return y.has.trialEnds && y.trialEnds >= today(); }).length;
+    var plan = planImport(p), n = plan.add.length + plan.upd.length + (plan.goal ? 1 : 0) + (plan.car ? 1 : 0) + (plan.banks ? 1 : 0) + (plan.cash ? 1 : 0), trials = plan.add.concat(plan.upd.map(function (u) { return u.y; })).filter(function (y) { return y.has.trialEnds && y.trialEnds >= today(); }).length;
     IMP = { plan: plan, source: source };
     var impT = plan.add.length || plan.upd.length || plan.same.length ? "Import subscriptions" : plan.car ? "Set up your car" : "Import";
     var h = sheetHead(impT, "Cancel") + '<p style="font-weight:800;font-size:1.06rem">' + esc(importSummary(plan)) + "</p>" +
@@ -4262,6 +4266,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       return '<div class="row"><span class="mono" aria-hidden="true">' + esc(monogram(u.x.n)) + '</span><span class="mid"><span class="t">' + esc(u.x.n) + "</span>" + u.ch.map(function (c) { return '<span class="s wrap n">' + esc(c[0] + ": " + c[1] + " → " + c[2]) + "</span>"; }).join("") + "</span></div>";
     }).join("") + "</div></div>";
     if (plan.goal) h += '<div><p class="sec">Goal</p><div class="kv">' + plan.goal.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[1] + " → " + c[2]) + "</span></div>"; }).join("") + "</div></div>";
+    if (plan.cash) h += '<div><p class="sec">Cash</p><div class="kv"><div><span>Cash on hand</span><span class="n">' + esc(plan.cash[0][1] + " → " + plan.cash[0][2]) + "</span></div></div></div>";
     if (plan.banks) h += '<div><p class="sec">Banks</p><div class="kv">' + plan.banks.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[2]) + "</span></div>"; }).join("") + "</div></div>";
     if (plan.car) h += '<div><p class="sec">Car</p><div class="kv">' + plan.car.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[1] + " → " + c[2]) + "</span></div>"; }).join("") + "</div></div>";
     if (plan.same.length) h += '<details class="det"><summary>Already up to date (' + plan.same.length + ')</summary><p class="note">' + esc(plan.same.map(function (u) { return u.x.n; }).join(", ")) + "</p></details>";
@@ -4276,9 +4281,9 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     var r = applyImport(IMP.plan), src = IMP.source; IMP_LINKED = !!IMP.plan.linked;
     IMP = null;
     if (remind !== null) S.subAlerts = remind ? 1 : 0;
-    var carOnly = (r.car || r.banks) && !r.add && !r.upd;
+    var carOnly = (r.car || r.banks || r.cash) && !r.add && !r.upd;
     closeSheet(); touch(); renderAll(); setTab(carOnly ? "garage" : "subs"); beep("up");
-    if (carOnly) { toast([r.car ? "Car set up" : "", r.banks ? "bank roles set" : ""].filter(Boolean).join(", ").replace(/^b/, "B") + (IMP_LINKED ? ", loan linked to your bank" : "")); return; }
+    if (carOnly) { toast([r.car ? "Car set up" : "", r.banks ? "bank roles set" : "", r.cash ? "cash counted" : ""].filter(Boolean).join(", ").replace(/^b/, "B") + (IMP_LINKED ? ", loan linked to your bank" : "")); return; }
     if (src === "paste" && $("sbPaste")) { $("sbPaste").value = ""; $("sbPasteMsg").textContent = "Imported."; }
     toast("Imported: " + r.add + " added, " + r.upd + " updated" + (r.goal ? ", goal updated" : ""));
     if (r.trials && S.subAlerts) askNotify();
@@ -4838,6 +4843,9 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     applyImport(bkPlan);
     ok("Savings at the savings bank is car savings; a savings share at another bank is cash", walletFor({ id: "zz1", name: "Savings", org: "Zephyr Bank" }) === "savings" && walletFor({ id: "zz2", name: "Share Savings", org: "Test CU" }) === "checking" && orgIs("Test CU, N.A.", "Test CU"), S.bankPlan);
     ok("The car loan links itself to the one loan account at the loan bank", S.car.loan.link === "ln:1" && bankRoleOf("Test CU") === "Car loan" && bankRoleOf("Zephyr Bank") === "Paycheck · Savings", S.car.loan.link);
+    var cashBefore = balC("cash"), cshP = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, cash: "250" })))); applyImport(cshP);
+    ok("An import can count your cash: $250.00 on hand", cshP.cash && balC("cash") === 25000, balC("cash"));
+    setBalanceC("cash", cashBefore);
     S.bankPlan = oldBP; S.bankLoans = oldBL;
     S.car = JSON.parse(carSnap); renderAll();
     var dup = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, subs: [{ name: "New One", price: 1, cycle: "monthly", next: addDays(t0, 3) }, { name: "new  one", price: 2, cycle: "monthly", next: addDays(t0, 3) }, { name: "No Date", price: 3 }] }))));
