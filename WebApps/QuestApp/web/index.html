@@ -2257,7 +2257,12 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
                      "status": "active",          active | trial | canceling | failing | ended
                      "trialEnds": "2026-12-06",   the day a free trial turns into charges (status "trial" without it uses "next")
                      "notes": "Family plan" } ],
-         "goal": { "name": "Dream car", "price": 59495 } }      optional: the car you're saving for and its price
+         "goal": { "name": "Dream car", "price": 59495 },      optional: the car you're saving for and its price
+         "car": { "name": "My car",                            optional: the car you own, shown up front in the Garage
+                  "loan": { "lender": "Credit union", "pay": 400, "day": 4, "apr": 6.5,
+                            "bal": 20000, "at": "2026-12-04",  balance in dollars as of "at" (YYYY-MM-DD)
+                            "orig": 20000,                     amount financed, for "% paid"
+                            "payoff": "2031-12" } } }          last payment month, YYYY-MM
      Limits: 60,000 characters of payload, 150 subscriptions, names up to 60 characters, notes up to 200, prices up to $100,000.
      Nothing is imported silently: a review sheet lists what will be added and updated first. Nothing is ever deleted,
      fields left out (or empty) keep what you have, and importing the same payload twice changes nothing the second time.
@@ -2338,7 +2343,16 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       else if (gc !== null && (!isFinite(gc) || gc <= 0)) out.bad.push("Goal: price must be more than $0.00");
       else if (gn || gc !== null) out.goal = { n: gn, amt: gc === null ? null : fromC(gc) };
     }
-    if (!out.subs.length && !out.goal && !out.bad.length) out.err = "That import is empty.";
+    if (o.car && typeof o.car === "object" && !Array.isArray(o.car)) {
+      var cn = typeof o.car.name === "string" ? o.car.name.trim().slice(0, 60) : "", cl = null, lo = o.car.loan;
+      if (lo && typeof lo === "object" && !Array.isArray(lo)) {
+        cl = cleanLoan(lo);
+        if (!(toC(cl.bal) > 0) || !(toC(cl.pay) > 0)) { out.bad.push("Car loan: needs a balance and a monthly payment"); cl = null; }
+        else { cl.orig = numOr(lo.orig, 0, 1e7, 0); if (lo.at && !realDate(lo.at)) cl.at = ""; }
+      }
+      if (cn || cl) out.car = { n: cn, loan: cl };
+    }
+    if (!out.subs.length && !out.goal && !out.car && !out.bad.length) out.err = "That import is empty.";
     return out;
   }
   /* a next date that has already passed, moved on by its billing cycle (an older import link still lands on the real next charge) */
@@ -2380,6 +2394,21 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       if (p.goal.amt !== null && p.goal.amt !== undefined && toC(p.goal.amt) !== toC(S.goal.amount)) gc.push(["Price", fmtC(toC(S.goal.amount)), fmtC(toC(p.goal.amt))]);
       if (gc.length) plan.goal = gc;
     }
+    if (p.car) {
+      var cc = [], car = carState(), oldL = car.loan || {};
+      if (p.car.n && p.car.n !== (car.name || "")) cc.push(["Car", car.name || "Not set", p.car.n]);
+      if (p.car.loan) {
+        var nl = p.car.loan;
+        if (nl.lender && nl.lender !== (oldL.lender || "")) cc.push(["Lender", oldL.lender || "Not set", nl.lender]);
+        if (toC(nl.pay) !== toC(oldL.pay || 0)) cc.push(["Payment", oldL.pay ? fmtC(toC(oldL.pay)) : "Not set", fmtC(toC(nl.pay))]);
+        if (nl.day !== oldL.day) cc.push(["Due day", oldL.day ? "Day " + oldL.day : "Not set", "Day " + nl.day]);
+        if (nl.apr !== (oldL.apr || 0)) cc.push(["APR", oldL.apr ? oldL.apr + "%" : "Not set", nl.apr + "%"]);
+        if (toC(nl.bal) !== toC(oldL.bal || 0)) cc.push(["Balance", oldL.bal ? fmtC(toC(oldL.bal)) : "Not set", fmtC(toC(nl.bal))]);
+        if (nl.orig && toC(nl.orig) !== toC(oldL.orig || 0)) cc.push(["Amount financed", oldL.orig ? fmtC(toC(oldL.orig)) : "Not set", fmtC(toC(nl.orig))]);
+        if (nl.payoff && nl.payoff !== (oldL.payoff || "")) cc.push(["Last payment", oldL.payoff ? monYear(oldL.payoff) : "Not set", monYear(nl.payoff)]);
+      }
+      if (cc.length) { plan.car = cc; plan.carIn = p.car; }
+    }
     return plan;
   }
   /* do it: adds and updates (never deletes); returns {add, upd, goal} */
@@ -2409,7 +2438,18 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       if (plan.goalIn.n) S.goal.name = plan.goalIn.n.slice(0, 60);
       if (plan.goalIn.amt !== null && plan.goalIn.amt !== undefined) S.goal.amount = fromC(toC(plan.goalIn.amt));
     }
-    return { add: plan.add.length, upd: plan.upd.length, goal: !!plan.goal, trials: nTrials };
+    if (plan.car && plan.carIn) {
+      var car = carState();
+      if (plan.carIn.n) car.name = plan.carIn.n;
+      if (plan.carIn.loan) {
+        var keep = car.loan || {}, nl = cleanLoan(plan.carIn.loan);
+        if (keep.link) nl.link = keep.link;            /* a bank link you made stays */
+        if (keep.mt && !nl.mt) nl.mt = keep.mt;
+        if (!nl.at) nl.at = today();
+        car.loan = nl;
+      }
+    }
+    return { add: plan.add.length, upd: plan.upd.length, goal: !!plan.goal, car: !!plan.car, trials: nTrials };
   }
   /* "Add 15 subscriptions · Update goal" */
   function importSummary(plan) {
@@ -2417,6 +2457,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     if (plan.add.length) a.push("Add " + plan.add.length + " subscription" + (plan.add.length === 1 ? "" : "s"));
     if (plan.upd.length) a.push("Update " + plan.upd.length);
     if (plan.goal) a.push("Update goal");
+    if (plan.car) a.push("Set up your car");
     return a.length ? a.join(" · ") : "Already up to date";
   }
   /* a link from the shell (ridequest://import?d=...) waits here until the saved data has loaded */
@@ -4137,7 +4178,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     return bits.join(", ");
   }
   function openImport(p, source) {
-    var plan = planImport(p), n = plan.add.length + plan.upd.length + (plan.goal ? 1 : 0), trials = plan.add.concat(plan.upd.map(function (u) { return u.y; })).filter(function (y) { return y.has.trialEnds && y.trialEnds >= today(); }).length;
+    var plan = planImport(p), n = plan.add.length + plan.upd.length + (plan.goal ? 1 : 0) + (plan.car ? 1 : 0), trials = plan.add.concat(plan.upd.map(function (u) { return u.y; })).filter(function (y) { return y.has.trialEnds && y.trialEnds >= today(); }).length;
     IMP = { plan: plan, source: source };
     var h = sheetHead("Import subscriptions", "Cancel") + '<p style="font-weight:800;font-size:1.06rem">' + esc(importSummary(plan)) + "</p>" +
       '<p class="note">' + (n ? "Check the list, then tap Import. Nothing is deleted, and you can change anything later." : "Everything in this import is already in Ride Quest.") + "</p>";
@@ -4153,6 +4194,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       return '<div class="row"><span class="mono" aria-hidden="true">' + esc(monogram(u.x.n)) + '</span><span class="mid"><span class="t">' + esc(u.x.n) + "</span>" + u.ch.map(function (c) { return '<span class="s wrap n">' + esc(c[0] + ": " + c[1] + " → " + c[2]) + "</span>"; }).join("") + "</span></div>";
     }).join("") + "</div></div>";
     if (plan.goal) h += '<div><p class="sec">Goal</p><div class="kv">' + plan.goal.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[1] + " → " + c[2]) + "</span></div>"; }).join("") + "</div></div>";
+    if (plan.car) h += '<div><p class="sec">Car</p><div class="kv">' + plan.car.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[1] + " → " + c[2]) + "</span></div>"; }).join("") + "</div></div>";
     if (plan.same.length) h += '<details class="det"><summary>Already up to date (' + plan.same.length + ')</summary><p class="note">' + esc(plan.same.map(function (u) { return u.x.n; }).join(", ")) + "</p></details>";
     if (plan.bad.length) h += '<div class="callout red">' + kico("alert") + "<div><b>Skipped " + plan.bad.length + ":</b> " + esc(plan.bad.slice(0, 6).join("; ")) + (plan.bad.length > 6 ? "; and " + (plan.bad.length - 6) + " more" : "") + "</div></div>";
     if (trials && BANK.on) h += swRow("impremind", !!S.subAlerts, "Remind me before trials end", "A notification at 10 AM the day before each free trial turns into charges.");
@@ -4712,6 +4754,13 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     var snap = JSON.stringify(S), plan2 = planImport(parseImport("RQ1:" + code));
     applyImport(plan2);
     ok("Importing the same code again changes nothing", plan2.add.length === 0 && plan2.upd.length === 0 && !plan2.goal && plan2.same.length === 4 && JSON.stringify(S) === snap && importSummary(plan2) === "Already up to date", plan2);
+    var carP = parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, car: { name: "Test Coupe", loan: { lender: "Test CU", pay: 400, day: 4, apr: 6, bal: 20000, orig: 20000, at: t0, payoff: "2031-12" } } }))), carPlan = planImport(carP);
+    ok("An import can set up the car and its loan (review first, then apply)", carPlan.car && carPlan.car.length >= 5 && /Set up your car/.test(importSummary(carPlan)), carPlan.car);
+    var carSnap = JSON.stringify(S.car || null);
+    applyImport(carPlan); renderAll(); setTab("garage");
+    ok("With the loan set, the Garage hero shows the car and the loan left", $("goalName").textContent === "Test Coupe" && $("gSaved").textContent === "$20,000.00" && /0% paid|0\.0% paid/.test($("gPct").textContent), [$("goalName").textContent, $("gSaved").textContent, $("gPct").textContent]);
+    ok("Importing the same car again changes nothing", !planImport(carP).car);
+    S.car = JSON.parse(carSnap); renderAll();
     var dup = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, subs: [{ name: "New One", price: 1, cycle: "monthly", next: addDays(t0, 3) }, { name: "new  one", price: 2, cycle: "monthly", next: addDays(t0, 3) }, { name: "No Date", price: 3 }] }))));
     ok("Listed twice keeps the first; a new one without a next date is skipped with a reason", dup.add.length === 1 && dup.bad.length === 2 && toC(dup.add[0].amt) === 100, dup);
 
