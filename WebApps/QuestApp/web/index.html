@@ -2544,6 +2544,8 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       seen[k] = 1;
       var kind = "sub", x = (S.subs || []).filter(function (s) { return normName(s.n) === k; })[0];
       if (!x) { x = (S.bills || []).filter(function (b) { return normName(b.n) === k; })[0]; if (x) kind = "bill"; }
+      /* a canceled one you never added stays out (nothing to end) */
+      if (!x && y.has && y.has.st && y.st === "ended") return;
       if (!x) { if (!y.has || !y.has.next) { plan.bad.push(y.n + ": needs a next charge date to be added"); return; } plan.add.push(y); return; }
       var its = items || (items = REC || recurItems()), it = its.filter(function (i) { return i.kind === kind && i.x === x; })[0];
       var ch = importChanges(x, y, kind, it ? it.next : "");
@@ -4977,6 +4979,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     applyImport(bkPlan);
     ok("Savings at the savings bank is car savings; a savings share at another bank is cash", walletFor({ id: "zz1", name: "Savings", org: "Zephyr Bank" }) === "savings" && walletFor({ id: "zz2", name: "Share Savings", org: "Test CU" }) === "checking" && orgIs("Test CU, N.A.", "Test CU"), S.bankPlan);
     ok("The car loan links itself to the one loan account at the loan bank", S.car.loan.link === "ln:1" && bankRoleOf("Test CU") === "Car loan" && bankRoleOf("Zephyr Bank") === "Paycheck · Savings", S.car.loan.link);
+    ok("A canceled subscription you never added isn't added", planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, subs: [{ name: "Gone Plus", price: 5, status: "ended" }] })))).add.length === 0);
     var cashBefore = balC("cash"), cshP = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, cash: "250" })))); applyImport(cshP);
     ok("An import can count your cash: $250.00 on hand", cshP.cash && balC("cash") === 25000, balC("cash"));
     setBalanceC("cash", cashBefore);
