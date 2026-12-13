@@ -546,12 +546,134 @@ button.kpi3 { width: 100%; padding: 0; border: 0; background: none; color: inher
 body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 45vh; z-index: -1; pointer-events: none; opacity: .35;
   background: repeating-linear-gradient(90deg, rgba(255,42,42,.25) 0 1px, transparent 1px 44px), repeating-linear-gradient(180deg, rgba(40,220,255,.16) 0 1px, transparent 1px 36px);
   transform: perspective(300px) rotateX(55deg); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 70%); mask-image: linear-gradient(180deg, transparent, #000 70%); }
+
+/* ===================== Ride Quest 5: UNDERGROUND =====================
+   Night street in Tokyo: carbon cards with a neon top edge, tail-light red on near-black, heavy italic race numbers,
+   tach-strip meters with a redline, plate-style chips, kanji accents. Same layout, same numbers; only the look. */
+:root { --bg: #050506; --card: #0f1013; --card2: #16171b; --card3: #22242a; --line: rgba(255,255,255,.07); --line2: rgba(255,255,255,.13);
+  --neon: #ff2a2a; --cyan: #28dcff; --carbon: repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.35) 0 2px, transparent 2px 4px); }
+html, body { background: #050506; }
+body { background: radial-gradient(120% 60% at 50% -10%, rgba(255,42,42,.10), transparent 60%), radial-gradient(90% 50% at 100% 100%, rgba(40,220,255,.05), transparent 60%), #050506; background-attachment: fixed; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px); }
+/* header: italic race title with the tab's name in kanji */
+.hd { background: rgba(5,5,6,.82); border-bottom: 1px solid rgba(255,42,42,.0); }
+.hd.lined { border-bottom-color: rgba(255,42,42,.28); box-shadow: 0 1px 14px rgba(255,42,42,.12); }
+.hd-t h1 { font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: -.005em; font-size: min(1.5rem, 7.6vw); display: flex; align-items: baseline; gap: 9px; }
+.hd-t h1::after { font-style: normal; font-size: .58em; font-weight: 900; letter-spacing: .08em; color: var(--neon); text-shadow: 0 0 8px rgba(255,42,42,.8), 0 0 18px rgba(255,42,42,.4); white-space: nowrap; }
+body[data-tab="garage"] .hd-t h1::after { content: "ガレージ"; } body[data-tab="money"] .hd-t h1::after { content: "金"; }
+body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"] .hd-t h1::after { content: "愛車"; } body[data-tab="more"] .hd-t h1::after { content: "設定"; }
+.hd-t span { text-transform: uppercase; letter-spacing: .12em; font-size: .64rem; font-weight: 700; }
+.hd-mark svg circle:first-child { filter: drop-shadow(0 0 6px rgba(255,42,42,.55)); }
+.ib.acc { box-shadow: 0 0 0 2px rgba(255,42,42,.25), 0 0 22px rgba(255,42,42,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+/* cards: carbon weave, a neon edge on top, a race number on tiles */
+.card, .tile { border-radius: 14px; border-color: rgba(255,255,255,.07);
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 38%), var(--carbon), var(--card);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 12px 30px rgba(0,0,0,.45); }
+.card::before, .tile::before { content: ""; position: absolute; top: -1px; left: 16px; width: 38%; height: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--neon), rgba(255,42,42,0)); box-shadow: 0 0 10px rgba(255,42,42,.65); }
+.card::after { content: ""; position: absolute; top: 9px; right: 12px; width: 26px; height: 5px; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(-55deg, rgba(255,42,42,.9) 0 2px, transparent 2px 5px); }
+.card.list::after, #sbGroups .card::after { display: none; }
+.tiles { counter-reset: tile; }
+.tile { counter-increment: tile; overflow: hidden; }
+.tile::after { content: "0" counter(tile); position: absolute; right: 10px; bottom: -6px; font-style: italic; font-weight: 900; font-size: 2.6rem; letter-spacing: -.06em; line-height: 1;
+  color: rgba(255,255,255,.045); pointer-events: none; }
+.tile.bad::before, .card.bad::before { background: linear-gradient(90deg, var(--neon), var(--neon) 60%, rgba(255,42,42,0)); width: 70%; }
+/* titles: small caps race labels with a red slash */
+.ch h2, .cath h2 { text-transform: uppercase; letter-spacing: .07em; font-size: .86rem; font-weight: 900; font-style: italic; display: flex; align-items: center; gap: 8px; }
+.ch h2::before { content: ""; flex: 0 0 auto; width: 12px; height: 4px; background: var(--neon); transform: skewX(-30deg); box-shadow: 0 0 8px rgba(255,42,42,.7); }
+.gh { color: var(--neon); letter-spacing: .14em; font-style: italic; font-weight: 900; text-shadow: 0 0 10px rgba(255,42,42,.35); }
+.gh::before { content: "// "; color: rgba(255,255,255,.35); }
+.sec { text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; font-weight: 900; font-style: italic; }
+/* numbers: heavy italic, like a gauge cluster */
+.hsv .rv, .goalbig b, .subtot .big, .shero b, .tile b, .count b, .kpi b, .kpi3 b, .lr > b, .db b, .ring > div b, .hm b, .w3 .ctr b, .ctot b, .subkv b, .nr .v, .amt, .in.big {
+  font-style: italic; font-weight: 900; letter-spacing: -.02em; }
+.hsv .rv { font-size: min(3rem, 12.4vw); text-shadow: 0 0 24px rgba(255,42,42,.28), 0 2px 0 rgba(0,0,0,.6); }
+.hsv .rl, .kpi > div > span:first-child, .kpi3 > * > span:first-child, .subkv > div > span:first-child, .tile .tl2, .lab { text-transform: uppercase; letter-spacing: .09em; font-size: .68rem; font-weight: 800; }
+.hsv .rl { color: var(--neon); text-shadow: 0 0 8px rgba(255,42,42,.5); }
+.tile b { font-size: 1.5rem; }
+.kpi3 b { font-size: .98rem; letter-spacing: -.01em; }
+.kpi3 > * > span:not(:first-child) { font-size: .8rem; color: var(--silver); }
+.goalbig b, .subtot .big, .count b { text-shadow: 0 0 18px rgba(255,42,42,.22); }
+/* tach strip: the hero meter as 20 lit segments with a redline and a white needle */
+.bar.hbar { height: 14px; border-radius: 3px; margin-top: 16px; background: linear-gradient(90deg, rgba(255,255,255,.07) 0 85%, rgba(255,42,42,.28) 85% 100%); }
+.bar.hbar > i { border-radius: 2px; background: linear-gradient(90deg, #5a0b0e, #c8141a 55%, #ff3b3b); box-shadow: 0 0 14px rgba(255,42,42,.6); }
+.bar.hbar > i::after { content: ""; position: absolute; right: -1px; top: 0; bottom: 0; width: 3px; background: #fff; box-shadow: 0 0 8px #fff, 0 0 14px var(--neon); }
+.bar::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), rgba(5,5,6,.95) calc(10% - 2px) 10%); }
+.bar.hbar::after { background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 2px), #050506 calc(5% - 2px) 5%); }
+.tscale { display: flex; justify-content: space-between; margin-top: 5px; font-size: .58rem; font-weight: 900; font-style: italic; letter-spacing: .12em; color: rgba(255,255,255,.3); }
+.tscale i:last-child { color: var(--neon); text-shadow: 0 0 6px rgba(255,42,42,.7); }
+.bar { border-radius: 3px; background: rgba(255,255,255,.07); }
+.bar > i { border-radius: 2px; background: linear-gradient(90deg, #8e949c, #ffffff); box-shadow: 0 0 8px rgba(255,255,255,.25); }
+/* rings: a tach dial with tick marks */
+.ring::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(rgba(255,255,255,.4) 0 1.2deg, transparent 1.2deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%, #000 71%, transparent 72%); mask: radial-gradient(circle, transparent 66%, #000 67%, #000 71%, transparent 72%); }
+.ring .fl { filter: drop-shadow(0 0 5px rgba(255,42,42,.6)); }
+/* chips: number-plate style */
+.chip { border-radius: 4px; text-transform: uppercase; letter-spacing: .08em; font-size: .62rem; font-weight: 900; border-width: 1.5px; min-height: 20px; padding: 1px 7px; }
+.brole { padding: 2px 6px; border: 1.5px solid var(--red-line); border-radius: 4px; text-shadow: 0 0 6px rgba(255,42,42,.6); }
+/* date badges: a plate with a red month strip */
+.db { border-radius: 7px; padding: 0 0 5px; overflow: hidden; border-color: rgba(255,255,255,.12); }
+.db small { display: block; width: 100%; text-align: center; padding: 2px 0 1px; margin-bottom: 3px; background: linear-gradient(180deg, #e31c22, #a80d12); color: #fff; letter-spacing: .14em; }
+.nx.soon .db small { color: #fff; }
+/* buttons: slanted like a stripe on a fender */
+.btn, .pillbtn { clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); border-radius: 3px; text-transform: uppercase; letter-spacing: .06em; font-style: italic; font-weight: 900; }
+.btn { background: linear-gradient(180deg, #ff2e33, #c20d13); }
+.btn.ghost { background: linear-gradient(180deg, #1d1e23, #141519); }
+.btn.sm { font-size: .8rem; }
+.lk, .more { font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: .82rem; }
+/* rows */
+.ic, .mono { border-radius: 9px; }
+.ic { background: linear-gradient(160deg, #1b1c21, #111216); border-color: rgba(255,255,255,.09); }
+.row .t, .nr .t, .mh .t { font-weight: 750; }
+.mnav { border-radius: 10px; background: var(--carbon), var(--card); }
+.mnav b { font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; }
+.seg { border-radius: 10px; } .seg button { border-radius: 7px; font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; }
+.seg button[aria-pressed="true"], .seg button.on { background: linear-gradient(180deg, rgba(255,42,42,.25), rgba(255,42,42,.1)); color: #fff; box-shadow: inset 0 -2px 0 var(--neon); }
+.fc { border-radius: 6px; font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: .78rem; }
+/* empty states: a lit garage bay, not a blank card */
+.empty { position: relative; overflow: hidden; }
+.empty::before { content: "走"; position: absolute; right: -6px; top: -16px; font-size: 7rem; font-weight: 900; line-height: 1; color: rgba(255,42,42,.06); pointer-events: none; }
+.empty .eic { border-radius: 10px; transform: skewX(-8deg); box-shadow: 0 0 20px rgba(255,42,42,.3), inset 0 0 12px rgba(255,42,42,.15); }
+.empty .eic svg { transform: skewX(8deg); }
+.empty h3 { font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; }
+/* no photo yet: a shutter door with light leaking out under it */
+.hph.empty { border-radius: 14px; border-color: rgba(255,42,42,.22);
+  background: radial-gradient(80% 40% at 50% 100%, rgba(255,42,42,.32), transparent 70%), repeating-linear-gradient(180deg, #15161a 0 11px, #0a0a0c 11px 13px); box-shadow: inset 0 -2px 0 rgba(255,42,42,.6), 0 14px 40px rgba(255,42,42,.12); }
+.hph.empty::before { display: block !important; content: "愛車"; position: absolute; inset: 6px auto auto 12px; z-index: 0; background: none; font-size: 3rem; font-weight: 900; letter-spacing: -.06em; color: rgba(255,255,255,.06); }
+.hph.empty > * { position: relative; z-index: 1; }
+.hph.empty .eic { background: rgba(255,42,42,.12); border-color: var(--red-line); color: var(--red-text); box-shadow: 0 0 18px rgba(255,42,42,.35); }
+.hph.empty p { color: #d7dbe0; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 800; }
+/* tab bar: smoked glass, red brake light on the active tab */
+.tabs { background: rgba(5,5,6,.86); border-top: 1px solid rgba(255,42,42,.22); box-shadow: 0 -10px 30px rgba(0,0,0,.6); }
+.tab { text-transform: uppercase; letter-spacing: .1em; font-size: 9.5px; font-weight: 800; }
+.tab[aria-selected="true"] { color: #fff; text-shadow: 0 0 8px rgba(255,42,42,.6); }
+.tab[aria-selected="true"] svg { filter: drop-shadow(0 0 5px rgba(255,42,42,.8)); }
+.tab[aria-selected="true"]::before { left: 26%; right: 26%; height: 3px; border-radius: 0; transform: skewX(-30deg); }
+/* sheets and toast */
+.spanel { background: linear-gradient(180deg, rgba(255,42,42,.06), rgba(0,0,0,0) 120px), rgba(14,15,18,.96); border-top: 1px solid rgba(255,42,42,.45); box-shadow: 0 -2px 24px rgba(255,42,42,.18), 0 -20px 60px rgba(0,0,0,.6); }
+.grab { background: var(--neon); box-shadow: 0 0 10px rgba(255,42,42,.8); width: 34px; height: 4px; }
+.sh h2 { font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; }
+.kv { border-radius: 9px; background: var(--carbon), var(--card2); }
+.toast { border-radius: 6px; border-left: 3px solid var(--neon); text-transform: uppercase; letter-spacing: .05em; font-size: .78rem; font-style: italic; font-weight: 800; }
+/* garage ticker: brighter, with neon edges */
+.jdm-tick { margin: 0 -16px 10px; height: 28px; background: linear-gradient(90deg, rgba(255,42,42,.12), rgba(0,0,0,.7) 30%, rgba(0,0,0,.7) 70%, rgba(255,42,42,.12)); box-shadow: 0 0 18px rgba(255,42,42,.25); }
+.jdm-tick span { font-size: .8rem; letter-spacing: .26em; }
+.hero-name h2 { font-size: min(1.9rem, 9vw); }
+.hm b { font-size: 1.3rem; }
+.hm.r b { color: #fff; text-shadow: 0 0 12px rgba(255,42,42,.4); }
+.leg .swc { border-radius: 2px; transform: skewX(-15deg); box-shadow: 0 0 6px currentColor; }
+.cols .pl i { border-radius: 2px 2px 0 0; background: repeating-linear-gradient(180deg, #4a4e56 0 6px, #2a2c31 6px 8px); }
+.cols .col.cur .pl i { background: repeating-linear-gradient(180deg, #ff2a2a 0 6px, #a80d12 6px 8px); }
+@media (prefers-reduced-motion: reduce) { body::after { display: none; } }
 </style>
 </head>
-<body>
+<body data-tab="garage">
 <div class="scrim" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="ringLit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e949c"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <linearGradient id="ringLit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2a2a"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
 </defs></svg>
 
 <header class="hd" id="hd">
@@ -575,6 +697,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
         </div>
         <button class="hsv" type="button" data-act="goalsheet" aria-describedby="gPct"><span class="rl">Saved</span><b class="rv n" id="gSaved"></b><span class="rs">of <span class="n" id="gGoal"></span> &middot; <span class="n" id="gPct"></span></span></button>
         <span class="bar hbar" id="gBar" role="img" aria-label="Savings progress"><i style="width:0%"></i></span>
+        <span class="tscale" aria-hidden="true"><i>0</i><i>1/4</i><i>1/2</i><i>3/4</i><i>赤</i></span>
         <div class="hmeta" id="heroStats"></div>
         <div id="heroTarget" hidden></div>
       </div>
@@ -3197,7 +3320,8 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
      Each spending category is a slice of an extruded ring: its angle is its share of the month's money out and its
      height grows with it too. Drag sideways to turn it; tap a slice (or its legend row) to open that category.
      With Reduce Motion (or no canvas) it draws the same ring flat, from straight above, and never animates. */
-  var PAL = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"], PAL_OTHER = "#8e949c";
+  /* street-light palette: tail-light red, neon cyan, sodium amber, xenon white, then orange, violet, lime; money paid out in deep red */
+  var PAL = ["#ff2a2a", "#28dcff", "#ffb547", "#e9ecef", "#ff7a1a", "#8b7bff", "#b6ff3a", "#a3121a"], PAL_OTHER = "#8e949c";
   var R3 = { yaw: -0.5, sig: "", grow: 1 };
   function hexRgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
   function shade(rgb, k, lift) { return "rgb(" + rgb.map(function (v) { return Math.max(0, Math.min(255, Math.round(v * k + (lift || 0) * (255 - v)))); }).join(",") + ")"; }
@@ -3391,6 +3515,12 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     $("gTiles").innerHTML = t;
   }
   function renderGarage() { renderHero(); renderGarageNudges(); renderTiles(); }
+  function typedLoanOwed() {
+    var L = carState().loan; if (!L) return null;
+    var e = loanEff(L); if (e.acc) return null;
+    var li = loanInfo(e); if (!(li.balC > 0)) return null;
+    return { c: li.balC, n: (e.lender ? e.lender + " " : "") + "car loan" };
+  }
   function openAccounts() {
     var ag = accountGroups(), h = "";
     ag.groups.forEach(function (gr) {
@@ -3404,6 +3534,9 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     }).join("") + "</div>";
     var cash = 0, owed = 0; walletView().forEach(function (x) { cash += x.c; });
     ag.groups.forEach(function (gr) { gr.rows.forEach(function (r) { if (r.loan || r.card) owed -= r.c; }); });
+    /* a car loan you typed in (not linked to a bank yet) still counts as owed */
+    var tl = typedLoanOwed();
+    if (tl) { owed += tl.c; h += '<p class="sec">Car loan</p><div class="list">' + navRow('data-act="loansheet"', "loan", esc(tl.n), "As you entered it, until you link the bank", '<span class="red">' + fmtC(-tl.c) + "</span>") + "</div>"; }
     openSheet(sheetHead("Accounts") + '<div class="shero"><b class="n">' + fmtC(cash) + "</b><span>Cash and savings" + (owed > 0 ? ', <span class="n">' + fmtC(owed) + "</span> owed on loans and cards" : "") + "</span></div>" + h +
       '<div class="btns" style="margin-top:6px"><button class="btn ghost" type="button" data-act="banksheet">' + (BANK.st && BANK.st.connected ? "Banks and sync" : "Connect your banks") + "</button></div>", "Accounts", openAccounts);
   }
@@ -3731,7 +3864,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     $("moreData").innerHTML = navRow('data-act="exportsheet"', "out", "Export and backup", "CSV for Numbers or Excel, full backup", "") +
       navRow('data-act="mathsheet"', "check", "Check the math", "Runs the money checks on made-up numbers", "") +
       navRow('data-act="wipesheet"', "alert", "Wipe all entries", "", "", "", "danger");
-    $("about").innerHTML = '<p class="note" style="text-align:center;padding:14px 8px 4px">Ride Quest 4, a private build for saving toward your car.<br>Your money data and car photo stay on this iPhone. Bank sync goes from this phone to SimpleFIN Bridge and back.</p>';
+    $("about").innerHTML = '<p class="note" style="text-align:center;padding:14px 8px 4px">Ride Quest 5 · 地下 Underground. A private build for your car and your money.<br>Your money data and car photo stay on this iPhone. Bank sync goes from this phone to SimpleFIN Bridge and back.</p>';
     renderBank();
   }
   function openMoreSheet(k) {
@@ -4836,6 +4969,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
     applyImport(carPlan); renderAll(); setTab("garage");
     ok("With the loan set, the Garage hero shows the car and the loan left", $("goalName").textContent === "Test Coupe" && $("gSaved").textContent === "$20,000.00" && /0% paid|0\.0% paid/.test($("gPct").textContent), [$("goalName").textContent, $("gSaved").textContent, $("gPct").textContent]);
     ok("Importing the same car again changes nothing", !planImport(carP).car);
+    ok("A car loan typed in (not linked) counts as owed in Accounts: $20,000.00", typedLoanOwed() && typedLoanOwed().c === 2000000, typedLoanOwed());
     var bkP = parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, banks: { pay: "Zephyr Bank", save: "Zephyr Bank", loan: "Test CU" } }))), bkPlan = planImport(bkP);
     ok("An import can set which bank does what", bkPlan.banks && bkPlan.banks.length === 3 && /Set bank roles/.test(importSummary(bkPlan)), bkPlan.banks);
     var oldBP = S.bankPlan, oldBL = S.bankLoans;
@@ -5082,7 +5216,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
       $("s-" + k).hidden = k !== a;
       var t = $("t-" + k); if (t) t.setAttribute("aria-selected", k === a ? "true" : "false");
     });
-    $("scrTitle").textContent = TITLES[a];
+    $("scrTitle").textContent = TITLES[a]; document.body.setAttribute("data-tab", a);
     renderTab();
     window.scrollTo(0, 0);
   }
