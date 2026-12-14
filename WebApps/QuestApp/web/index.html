@@ -131,6 +131,20 @@ a { color: var(--red-text); }
 .hm { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .hm b { font-family: var(--font-d); font-size: 1.14rem; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; line-height: 1.15; }
 .hm span { font-size: .78rem; color: var(--silver); }
+.hacc { display: flex; flex-direction: column; margin-top: 14px; border-top: 1px solid rgba(255,42,42,.28); }
+.ha { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; text-align: left; font: inherit; min-height: 52px; }
+.ha:last-child { border-bottom: 0; }
+.ha .hi { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; border: 1px solid rgba(255,42,42,.35); background: rgba(255,42,42,.08); transform: skewX(-8deg); }
+.ha .hi svg { width: 18px; height: 18px; stroke: var(--neon, #ff2a2a); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ha .mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ha .t { font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ha .s { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--silver); }
+.ha b { flex: 0 0 auto; font-style: italic; font-weight: 900; font-size: 1.12rem; letter-spacing: -.01em; }
+.ha:active { background: rgba(255,42,42,.06); }
+.bsum { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px; }
+.bsum b { font-style: italic; font-weight: 900; font-size: 1.7rem; letter-spacing: -.02em; }
+.bsum span { color: var(--silver); font-size: .86rem; }
+#gBudget { margin-top: 12px; }
 .hm.r { text-align: right; align-items: flex-end; }
 .hm .lk { margin: 0 -6px; min-height: 30px; font-size: 1rem; }
 .tline { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-top: 14px; padding: 9px 12px; border-radius: var(--r2); border: 1px solid var(--line); background: rgba(255,255,255,.03);
@@ -554,7 +568,7 @@ body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; heigh
   --neon: #ff2a2a; --cyan: #28dcff; --carbon: repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.35) 0 2px, transparent 2px 4px); }
 html, body { background: #050506; }
 body { background: radial-gradient(120% 60% at 50% -10%, rgba(255,42,42,.10), transparent 60%), radial-gradient(90% 50% at 100% 100%, rgba(40,220,255,.05), transparent 60%), #050506; background-attachment: fixed; }
-body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .5;
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
   background: repeating-linear-gradient(180deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px); }
 /* header: italic race title with the tab's name in kanji */
 .hd { background: rgba(5,5,6,.82); border-bottom: 1px solid rgba(255,42,42,.0); }
@@ -693,7 +707,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       <div class="hb">
         <div class="hero-top">
           <div class="hero-name"><h2 id="goalName">Dream car</h2><span id="streak" hidden></span></div>
-          <button class="pillbtn" type="button" data-act="qa" data-m="save" aria-label="Move money to car savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg>Save</button>
+          <button class="pillbtn" type="button" data-act="qa" data-m="save" aria-label="Move money to savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg>Save</button>
         </div>
         <button class="hsv" type="button" data-act="goalsheet" aria-describedby="gPct"><span class="rl">Saved</span><b class="rv n" id="gSaved"></b><span class="rs">of <span class="n" id="gGoal"></span> &middot; <span class="n" id="gPct"></span></span></button>
         <span class="bar hbar" id="gBar" role="img" aria-label="Savings progress"><i style="width:0%"></i></span>
@@ -704,6 +718,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     </div>
     <div id="gNudge" class="stack"></div>
     <div class="tiles" id="gTiles"></div>
+    <div class="card" id="gBudget"></div>
   </section>
 
   <!-- MONEY: where it went (3D), the month in three numbers, then rows that open activity and budgets -->
@@ -1904,7 +1919,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       '<form class="form" data-form="fileimp">' +
       '<div class="two"><label class="f"><span>Bank</span><input class="in" name="org" autocomplete="off" maxlength="40" value="' + esc(meta.org || p.org || "") + '" placeholder="Credit union or bank"></label>' +
       '<label class="f"><span>Account</span><input class="in" name="name" autocomplete="off" maxlength="40" value="' + esc(meta.name || (p.name + (p.last4 ? " ··" + p.last4 : ""))) + '"></label></div>' +
-      '<label class="f"><span>Counts as</span><select class="sel" name="kind">' + opts([["checking", "Checking (spending money)"], ["savings", "Car savings"], ["card", "Credit card"], ["loan", "Loan (car loan)"]], sel) + "</select></label>" +
+      '<label class="f"><span>Counts as</span><select class="sel" name="kind">' + opts([["checking", "Checking (spending money)"], ["savings", "Savings"], ["card", "Credit card"], ["loan", "Loan (car loan)"]], sel) + "</select></label>" +
       swRow("fileflip", flip, "Charges are positive in this file", "Turn on if purchases show as money in below (some card files print charges as +).") +
       '<span class="lab">First lines, as Ride Quest reads them</span><div class="kv">' + prev + "</div>" +
       '<div class="kpi"><div><span>Money in</span><b class="n">' + fmtC(ins) + '</b></div><div><span>Money out</span><b class="n">' + fmtC(outs) + "</b></div></div>" +
@@ -2512,8 +2527,18 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       if (typeof o.banks !== "object" || Array.isArray(o.banks)) out.bad.push("Banks: not a list of bank roles");
       else { var bp = cleanBankPlan(o.banks); if (Object.keys(bp).length) out.banks = bp; }
     }
+    /* purchases to log: [{d, what, amt, cat (or a list of names, first one you have wins), acct}] */
+    if (o.tx != null) {
+      if (!Array.isArray(o.tx)) out.bad.push("Purchases: not a list");
+      else out.tx = o.tx.slice(0, 50).map(function (t) {
+        var c = t && priceC(t.amt), d = t && /^\d{4}-\d{2}-\d{2}$/.test(t.d || "") ? t.d : "";
+        if (!t || !isFinite(c) || !d) { out.bad.push("Purchase: needs a date and an amount"); return null; }
+        var cats = [].concat(t.cat || []).filter(function (x) { return typeof x === "string" && x.trim(); }).map(function (x) { return x.trim().slice(0, 40); });
+        return { d: d, what: String(t.what || "").slice(0, 60), c: c, cats: cats, acct: ["checking", "savings", "cash", "paypal"].indexOf(t.acct) >= 0 ? t.acct : "cash" };
+      }).filter(Boolean);
+    }
     if (o.cash != null && o.cash !== "") { var cc0 = priceC(o.cash); if (!isFinite(cc0)) out.bad.push("Cash: must be an amount like 250.00"); else out.cash = cc0; }
-    if (!out.subs.length && !out.goal && !out.car && !out.banks && out.cash == null && !out.bad.length) out.err = "That import is empty.";
+    if (!out.subs.length && !out.goal && !out.car && !out.banks && out.cash == null && !(out.tx && out.tx.length) && !out.bad.length) out.err = "That import is empty.";
     return out;
   }
   /* a next date that has already passed, moved on by its billing cycle (an older import link still lands on the real next charge) */
@@ -2572,7 +2597,12 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       }
       if (cc.length) { plan.car = cc; plan.carIn = p.car; }
     }
-    if (p.cash != null && p.cash !== balC("cash")) plan.cash = [["Cash on hand", fmtC(balC("cash")), fmtC(p.cash)]], plan.cashIn = p.cash;
+    if (p.tx && p.tx.length) {
+      var have = {}; S.tx.forEach(function (t) { have[t.d + "|" + normName(t.what || "") + "|" + toC(t.amt) + "|" + t.acct] = 1; });
+      var nt = p.tx.filter(function (t) { return !have[t.d + "|" + normName(t.what) + "|" + t.c + "|" + t.acct]; });
+      if (nt.length) plan.tx = nt;
+    }
+    if (p.cash != null && (p.cash !== balC("cash") || plan.tx)) plan.cash = [["Cash on hand", fmtC(balC("cash")), fmtC(p.cash)]], plan.cashIn = p.cash;
     if (p.banks) {
       var bc = [], old = S.bankPlan || {};
       BANK_ROLES.forEach(function (k) { if (p.banks[k[0]] && p.banks[k[0]] !== old[k[0]]) bc.push([k[1], old[k[0]] || "Not set", p.banks[k[0]]]); });
@@ -2624,9 +2654,14 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       /* accounts you already have follow the new roles (ones you set by hand stay yours) */
       (S.bankAcc || []).forEach(function (x) { if (!x.file && !(S.bankWallet || {})[x.id]) x.w = walletFor({ id: x.id, name: x.n, org: x.org }); });
     }
+    if (plan.tx) plan.tx.forEach(function (t) {
+      var names = catNames(), cat = "";
+      t.cats.some(function (c) { var hit = names.filter(function (n) { return n.toLowerCase() === c.toLowerCase(); })[0]; if (hit) { cat = hit; return true; } return false; });
+      S.tx.push({ id: uid(), d: t.d, cat: cat || t.cats[0] || UNCAT, what: t.what, amt: fromC(t.c), acct: t.acct, note: "" });
+    });
     if (plan.cash) setBalanceC("cash", plan.cashIn);
     if ((plan.banks || plan.car) && autoLinkLoan()) plan.linked = 1;
-    return { add: plan.add.length, upd: plan.upd.length, goal: !!plan.goal, car: !!plan.car, banks: !!plan.banks, cash: !!plan.cash, trials: nTrials };
+    return { add: plan.add.length, upd: plan.upd.length, goal: !!plan.goal, car: !!plan.car, banks: !!plan.banks, cash: !!plan.cash, tx: plan.tx ? plan.tx.length : 0, trials: nTrials };
   }
   /* "Add 15 subscriptions · Update goal" */
   function importSummary(plan) {
@@ -2636,6 +2671,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     if (plan.goal) a.push("Update goal");
     if (plan.car) a.push("Set up your car");
     if (plan.banks) a.push("Set bank roles");
+    if (plan.tx) a.push("Log " + plan.tx.length + " purchase" + (plan.tx.length === 1 ? "" : "s"));
     if (plan.cash) a.push("Count your cash");
     return a.length ? a.join(" · ") : "Already up to date";
   }
@@ -2908,6 +2944,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     out: '<path d="M12 15V5M8 8.5l4-4 4 4"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/>',
     xfer: '<path d="M7 7.5h13M16.5 4l3.5 3.5-3.5 3.5"/><path d="M17 16.5H4M7.5 13 4 16.5 7.5 20"/>',
     refund: '<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5"/>',
+    list: '<path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11"/><path d="M4.5 6.5v.01M4.5 12v.01M4.5 17.5v.01" stroke-width="2.6"/>',
     bank: '<path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3.5 20h17"/>',
     cash: '<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01" stroke-width="2.4"/>',
     wallet: '<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v2.5"/><rect x="4" y="7.5" width="16" height="12" rx="2.5"/><path d="M16 13.5h.01" stroke-width="2.6"/>',
@@ -2964,7 +3001,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
   }
 
   /* ---------- balances: the bank's own numbers for synced accounts, your log for the rest ---------- */
-  var WALLETS = [["savings", "Car savings"], ["checking", "Checking"], ["cash", "Cash"], ["paypal", "PayPal"]];
+  var WALLETS = [["savings", "Savings"], ["checking", "Checking"], ["cash", "Cash"], ["paypal", "PayPal"]];
   function bankSnap() {
     if (BANK.on && BANK.st && !BANK.st.connected) return [];
     var ign = S.bankIgnore || {};
@@ -2992,7 +3029,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
         });
         out.push({ w: w, role: wl[1], name: accs.length === 1 ? acctName(accs[0]) : accs.every(function (a) { return a.org === accs[0].org; }) ? (accs[0].org ? cleanOrg(accs[0].org) + " " : "") + wl[1] : wl[1] + " at " + accs.length + " accounts", c: c, bank: true, at: at, p: p, np: np, av: (np || hasAv) ? av : null, avReal: hasAv, n: accs.length });
       } else {
-        out.push({ w: w, role: wl[1], name: w === "savings" ? "Car savings" : wl[1], c: balC(w), bank: false });
+        out.push({ w: w, role: wl[1], name: w === "savings" ? "Savings" : wl[1], c: balC(w), bank: false });
       }
     });
     return out;
@@ -3229,6 +3266,32 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     $("heroTarget").innerHTML = ""; $("heroTarget").hidden = true;
   }
 
+  /* the Garage hero: your car, then every account on its own line and the total (the loan lives on the Car tab) */
+  function heroAccts() {
+    var ag = accountGroups(), rows = [];
+    ag.groups.forEach(function (gr) { gr.rows.forEach(function (r) { if (r.loan || r.card) return; rows.push({ act: 'data-act="acct" data-id="' + esc(r.id) + '"', org: gr.org, n: r.n, role: r.role, c: r.c, at: r.at }); }); });
+    ag.mine.forEach(function (x) { if (x.w === "cash" || x.c !== 0) rows.push({ act: 'data-act="setbal" data-w="' + x.w + '"', org: x.w === "cash" ? "" : "Counted by you", n: x.w === "cash" ? "Cash" : x.role, role: x.w === "cash" ? "Cash on hand" : x.role, c: x.c, cash: x.w === "cash" }); });
+    return rows;
+  }
+  function renderAcctHero() {
+    var rows = heroAccts(), tot = 0; rows.forEach(function (r) { tot += r.c; });
+    $("goalName").textContent = carState().name || S.goal.name || "My car";
+    $("streak").hidden = true;
+    var pill = $("hero").querySelector(".pillbtn"); if (pill) pill.hidden = true;
+    var hsv = $("hero").querySelector(".hsv");
+    hsv.querySelector(".rl").textContent = "Total in accounts";
+    hsv.removeAttribute("data-tab"); hsv.setAttribute("data-act", "accsheet");
+    var rs = hsv.querySelector(".rs"), an = $("gAccN");
+    if (!an) { rs.insertAdjacentHTML("afterbegin", '<span id="gAccN"></span><span id="gGoalWrap" hidden></span>'); an = $("gAccN"); Array.prototype.slice.call(rs.childNodes, 2).forEach(function (nd) { $("gGoalWrap").appendChild(nd); }); }
+    an.textContent = rows.length + " account" + (rows.length === 1 ? "" : "s") + (BANK.st && BANK.st.lastSync ? " · synced " + whenLbl(BANK.st.lastSync) : "");
+    $("gBar").hidden = true; var ts = $("hero").querySelector(".tscale"); if (ts) ts.hidden = true;
+    rollTo($("gSaved"), "acct", tot);
+    $("heroStats").className = "hacc";
+    $("heroStats").innerHTML = rows.map(function (r, i) {
+      return '<button class="ha" type="button" ' + r.act + '><span class="hi">' + kico(r.cash ? "cash" : r.role === "Savings" ? "coin" : "bank") + '</span><span class="mid"><span class="t">' + esc(r.org && r.org !== r.n ? r.org + " · " + r.n : r.n) + '</span><span class="s">' + esc(r.role) + '</span></span><b class="n' + (r.c < 0 ? " red" : "") + '">' + fmtC(r.c) + "</b></button>";
+    }).join("") || '<p class="note">Connect your banks in More, Banks.</p>';
+    $("heroTarget").innerHTML = ""; $("heroTarget").hidden = true;
+  }
   function renderHero() {
     var g = goalInfo(), pc = paceInfo(), p = g.gC > 0 ? Math.min(1, Math.max(0, g.have / g.gC)) : 0;
     var m = phMeta();
@@ -3238,8 +3301,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       slot.innerHTML = ph.h; slot.dataset.k = ph.k;
       var img = $("gPhoto"); if (img) img.addEventListener("error", function () { if (PH.url && PH.url.indexOf("/_blob/") === 0) { PH.url = ""; slot.dataset.k = ""; renderHero(); } });
     } else if ($("gPhoto")) $("gPhoto").style.objectPosition = "50% " + phY(m) + "%";
-    var OL = ownedLoan();
-    if (OL) { renderOwnedHero(OL); return; }
+    renderAcctHero(); return;
     var hsv0 = $("hero").querySelector(".hsv");
     hsv0.querySelector(".rl").textContent = "Saved"; hsv0.removeAttribute("data-tab"); hsv0.setAttribute("data-act", "goalsheet");
     $("goalName").textContent = S.goal.name || "Dream car";
@@ -3469,7 +3531,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
   function tileHtml(attrs, ico, label, big, small, extra, cls) {
     return '<button class="tile' + (cls ? " " + cls : "") + '" type="button" ' + attrs + '><span class="tl2">' + kico(ico) + "<span>" + esc(label) + "</span>" + CHEV + "</span><b class=\"n\">" + big + "</b>" + (extra || "") + "<small>" + small + "</small></button>";
   }
-  function acctRole(w) { return w === "savings" ? "Car savings" : w === "cash" ? "Cash" : w === "paypal" ? "PayPal" : "Checking"; }
+  function acctRole(w) { return w === "savings" ? "Savings" : w === "cash" ? "Cash" : w === "paypal" ? "PayPal" : "Checking"; }
   /* every account, grouped by bank: synced balances, loans and cards, files you imported, and the wallets you count yourself */
   function accountGroups() {
     var groups = {}, order = [], st = (BANK.st && BANK.st.accounts) || [], snap = bankSnap(), seen = {};
@@ -3492,31 +3554,50 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     var cm = monthOf(today()), f = monthFlow(cm), tb = totalBudgetC(), over = tb > 0 && f.spentC > tb, warn = tb > 0 && !over && f.spentC * 100 >= tb * 85;
     var pc = tb > 0 ? Math.min(100, Math.max(0, f.spentC / tb * 100)) : 0;
     var up = upcomingList(1)[0], t = "";
-    var synced = BANK.st && BANK.st.connected && BANK.st.lastSync;
-    t += tileHtml('data-act="accsheet"', "bank", "Accounts", fmtC(tot), banks ? banks + " bank" + (banks === 1 ? "" : "s") + (synced ? ", synced " + esc(whenLbl(BANK.st.lastSync)) : "") : "From your entries");
-    t += tileHtml('data-act="gomoney"', "coin", "Spent in " + monShort(cm), fmtC(f.spentC), tb > 0 ? (over ? fmtC(f.spentC - tb) + " over budget" : fmtC(tb - f.spentC) + " left of " + fmtC(tb)) : "No budget set",
+    t += tileHtml('data-act="budgetsheet"', "coin", "Spent in " + monShort(cm), fmtC(f.spentC), tb > 0 ? (over ? fmtC(f.spentC - tb) + " over budget" : fmtC(tb - f.spentC) + " left of " + fmtC(tb)) : "No budget set",
       tb > 0 ? '<span class="bar' + (over ? " over" : warn ? " warn" : "") + '" aria-hidden="true"><i style="width:' + pc.toFixed(2) + '%"></i></span>' : "", over ? "bad" : warn ? "warn" : "");
     if (up) {
       var dd = daysBetween(today(), up.d), soon = !up.late && dd >= 0 && dd <= 1;
       t += tileHtml('data-act="upsheet"', "cal", "Next up", up.varies ? "Varies" : fmtC(up.c), esc(up.n) + ", " + esc(whenWord(up.d, up.late)), "", soon || up.late ? "warn" : "");
     } else t += tileHtml('data-act="upsheet"', "cal", "Next up", "Nothing coming up", "Add subscriptions and bills");
-    if (ownedLoan()) {
-      var gg = goalInfo();
-      if (gg.gC > 0) t += tileHtml('data-act="goalsheet"', "coin", S.goal.name || "Savings goal", fmtC(gg.have), "of " + fmtC(gg.gC) + " · " + pctTxt(gg.have, gg.gC));
-      var co2 = costToOwn();
-      t += tileHtml('data-tab="car"', "car", "Car costs", co2.n ? fmtC(co2.totC) : "Not yet", co2.n ? "a month to own and run" : "Gas, insurance, repairs");
-    }
+    var gs = gasMonth(cm);
+    t += tileHtml('data-act="gassheet"', "gas", "Gas in " + monShort(cm), fmtC(gs.c), gs.n ? gs.n + " fill" + (gs.n === 1 ? "" : "s") + (gs.lc > 0 ? " · " + fmtC(Math.max(0, gs.lc - gs.c)) + " left" : "") : "Tap to log a fill-up", gs.lc > 0 ? '<span class="bar' + (gs.c > gs.lc ? " over" : "") + '" aria-hidden="true"><i style="width:' + Math.min(100, gs.c / gs.lc * 100).toFixed(2) + '%"></i></span>' : "", gs.lc > 0 && gs.c > gs.lc ? "bad" : "");
+    var nTx = monthTx(cm).length + S.moves.filter(function (m) { return monthOf(m.d) === cm; }).length;
+    t += tileHtml('data-act="txsheet"', "list", "Transactions", String(nTx), "in " + esc(monName(cm)) + ", newest first");
     var L = carState().loan;
-    if (L && !ownedLoan()) {
+    if (L) {
       var e = loanEff(L), li = loanInfo(e);
-      t += tileHtml('data-tab="car"', "loan", "Car loan", li.left === 0 ? "Paid off" : fmtC(li.balC), li.left === 0 ? "Nothing left to pay" : "Next " + fmtC(li.payC) + " " + esc(dayShort(li.next)));
-    } else if (!L) {
+      t += tileHtml('data-tab="car"', "loan", "Car loan", li.left === 0 ? "Paid off" : fmtC(li.balC), li.left === 0 ? "Nothing left to pay" : "Next " + fmtC(li.payC) + " · " + esc(dayShort(li.next)));
+    } else {
       var co = costToOwn();
       t += tileHtml('data-tab="car"', "car", "Car costs", co.n ? fmtC(co.totC) : "Not yet", co.n ? "a month to own and run" : "Gas, insurance, repairs");
     }
     $("gTiles").innerHTML = t;
+    /* the budget: each limit and what's used this month */
+    var bx = $("gBudget"), rows = catRows(cm).filter(function (r) { return r.lc > 0 || r.sc > 0; });
+    if (bx) bx.innerHTML = '<div class="ch"><h2>Budget · ' + esc(monOnly(cm)) + "</h2>" + chevLink("Limits", 'data-act="editbudgets"') + "</div>" +
+      (tb > 0 ? '<div class="bsum"><b class="n">' + fmtC(Math.max(0, tb - f.spentC)) + '</b><span>' + (f.spentC > tb ? '<span class="red">' + fmtC(f.spentC - tb) + " over</span>" : "left of " + fmtC(tb)) + " · " + allowance(cm).days + " days to go</span></div>" : "") +
+      (rows.length ? rows.slice().sort(function (x, y) { return (y.lc ? y.sc / y.lc : 9) - (x.lc ? x.sc / x.lc : 9) || y.sc - x.sc; }).slice(0, 5).map(function (r) { return catMeter(r, cm); }).join("") +
+        (rows.length > 5 ? moreBtn("All " + rows.length + " limits", 'data-act="budgetsheet"') : "") : emptyState("tag", "No limits yet", "Set a monthly limit for each kind of spending.", '<button class="btn" type="button" data-act="editbudgets">Set limits</button>'));
   }
   function renderGarage() { renderHero(); renderGarageNudges(); renderTiles(); }
+  /* gas: what you spent on gas this month, how many fill-ups, and the limit */
+  function gasCat() { var n = catNames().filter(function (c) { return /\bgas\b|fuel/i.test(c); }); return n[0] || "Gas"; }
+  function gasMonth(m) {
+    var cat = gasCat(), list = monthTx(m).filter(function (t) { return (t.cat || "") === cat; }), b = S.budgets.filter(function (x) { return x.n === cat; })[0];
+    return { cat: cat, list: list, c: sumTxC(list), n: list.filter(function (t) { return toC(t.amt) > 0; }).length, lc: b ? toC(b.l) : 0 };
+  }
+  function openGas() {
+    var cm = monthOf(today()), g = gasMonth(cm), pm = gasMonth(shift(cm, -1)), all = S.tx.filter(function (t) { return (t.cat || "") === g.cat && toC(t.amt) > 0; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+    var avg = g.n ? Math.round(g.c / g.n) : 0;
+    openSheet(sheetHead("Gas") + '<div class="shero"><b class="n">' + fmtC(g.c) + "</b><span>" + esc(monName(cm)) + (g.lc > 0 ? ', <span class="n">' + fmtC(g.lc) + "</span> limit" : "") + "</span></div>" +
+      (g.lc > 0 ? '<span class="bar' + (g.c > g.lc ? " over" : "") + '" style="margin:4px 0 12px"><i style="width:' + Math.min(100, g.c / g.lc * 100).toFixed(2) + '%"></i></span>' : "") +
+      '<div class="kpi3"><span><span>Fill-ups</span><b>' + g.n + '</b><span>this month</span></span><span><span>Per fill</span><b class="n">' + (g.n ? fmtC(avg) : "—") + '</b><span>average</span></span><span><span>Last month</span><b class="n">' + fmtC(pm.c) + "</b><span>" + pm.n + " fill" + (pm.n === 1 ? "" : "s") + "</span></span></div>" +
+      '<div class="btns"><button class="btn" type="button" data-act="gasadd">Log gas</button></div>' +
+      '<p class="sec">Recent fill-ups</p>' + (all.length ? '<div class="list">' + all.slice(0, 12).map(function (t) {
+        return '<button class="nr" type="button" data-act="edit" data-id="' + esc(t.id) + '"><span class="ic">' + kico("gas") + '</span><span class="mid"><span class="t">' + esc(shopName(t.what) || "Gas") + '</span><span class="s">' + esc(dayShort(t.d) + ", " + acctLbl(t)) + '</span></span><span class="amt n">' + fmtC(toC(t.amt)) + "</span>" + CHEV + "</button>";
+      }).join("") + "</div>" : '<p class="note">No gas yet. Bank purchases at gas stations land here once they\'re sorted into ' + esc(g.cat) + ".</p>"), "Gas", openGas);
+  }
   function typedLoanOwed() {
     var L = carState().loan; if (!L) return null;
     var e = loanEff(L); if (e.acc) return null;
@@ -3528,11 +3609,11 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     ag.groups.forEach(function (gr) {
       h += '<p class="sec">' + esc(gr.org) + '</p><div class="list">' + gr.rows.map(function (r) {
         var sub = r.role + (r.file ? ", from a file" : "") + (r.at ? ", as of " + (r.file ? dayShort(isoDay(r.at)) : whenLbl(r.at)) : "") + (r.av !== null && r.av !== undefined && r.av !== r.c ? ", " + fmtC(r.av) + " after pending" : "");
-        return navRow('data-act="acct" data-id="' + esc(r.id) + '"', r.loan ? "loan" : r.card ? "wallet" : r.role === "Car savings" ? "car" : "bank", esc(r.n), esc(sub), '<span class="' + (r.c < 0 ? "red" : "") + '">' + fmtC(r.c) + "</span>");
+        return navRow('data-act="acct" data-id="' + esc(r.id) + '"', r.loan ? "loan" : r.card ? "wallet" : r.role === "Savings" ? "car" : "bank", esc(r.n), esc(sub), '<span class="' + (r.c < 0 ? "red" : "") + '">' + fmtC(r.c) + "</span>");
       }).join("") + "</div>";
     });
     if (ag.mine.length) h += '<p class="sec">Counted by you</p><div class="list">' + ag.mine.map(function (x) {
-      return navRow('data-act="setbal" data-w="' + x.w + '"', x.w === "cash" ? "cash" : "wallet", esc(x.w === "savings" ? "Car savings" : x.role), x.w === "cash" ? "Tap to count your cash" : "From your entries, tap to set", fmtC(x.c));
+      return navRow('data-act="setbal" data-w="' + x.w + '"', x.w === "cash" ? "cash" : "wallet", esc(x.w === "savings" ? "Savings" : x.role), x.w === "cash" ? "Tap to count your cash" : "From your entries, tap to set", fmtC(x.c));
     }).join("") + "</div>";
     var cash = 0, owed = 0; walletView().forEach(function (x) { cash += x.c; });
     ag.groups.forEach(function (gr) { gr.rows.forEach(function (r) { if (r.loan || r.card) owed -= r.c; }); });
@@ -3553,7 +3634,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     var h = sheetHead(esc(cleanAcct(a.name, a.org))) + '<div class="shero"><b class="n">' + (sn ? fmtC(sn.c) : ln ? fmtC(ln.c) : isFinite(amtC(a.balance)) ? fmtC(Math.abs(amtC(a.balance))) : "") + "</b><span>" +
       esc(cleanOrg(a.org) + (loan ? ", owed" : credit ? ", card balance" : "")) + (a.balanceDate ? ", as of " + esc(whenLbl(+a.balanceDate)) : "") + "</span></div>" +
       '<div class="kv"><div><span>Counts as</span><span>' + (loan ? "Loan: payments into it are your car payment" : credit ? "Card: its purchases are spending" : acctRole(w)) + "</span></div><div><span>Entries from it</span><span>" + n + "</span></div>" + (fa ? "<div><span>Source</span><span>Imported " + esc(fa.fmt || "file") + "</span></div>" : "") + "</div>";
-    if (!credit && !loan) h += '<label class="f"><span>Show its balance as</span><select class="sel" data-acctw="' + esc(id) + '">' + opts([["checking", "Checking (spending money)"], ["savings", "Car savings"], ["cash", "Cash"]], w === "paypal" ? "checking" : w) + "</select><small>Car savings is what the Garage goal counts. New entries from this account follow it.</small></label>";
+    if (!credit && !loan) h += '<label class="f"><span>Show its balance as</span><select class="sel" data-acctw="' + esc(id) + '">' + opts([["checking", "Checking (spending money)"], ["savings", "Savings"], ["cash", "Cash"]], w === "paypal" ? "checking" : w) + "</select><small>New entries from this account follow it.</small></label>";
     if (loan || credit) h += '<div class="btns"><button class="btn ghost" type="button" data-act="' + (linked ? "loansheet" : "loanlink") + '" data-id="' + esc(id) + '">' + (linked ? "Linked to your car loan" : "Use as my car loan") + "</button></div>";
     if (st) h += '<div class="btns"><button class="btn ' + (off ? "" : "danger") + '" type="button" data-act="banktoggle" data-id="' + esc(id) + '">' + (off ? "Sync this account again" : "Stop syncing this account") + "</button></div>";
     openSheet(h, "Account " + id, function () { openAcct(id); });
@@ -3570,7 +3651,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     else {
       if (pc.planDate) lines.push("At your plan of <b class=\"n\">" + fmtC(pc.plan) + "</b> a month: <b>" + esc(monYear(pc.planDate)) + "</b> (" + pc.planMonths + " month" + (pc.planMonths === 1 ? "" : "s") + ").");
       if (pc.avgDate) lines.push("At your recent pace, <b class=\"n\">" + fmtC(pc.avg.c) + "</b> a month (" + esc(monthsLbl(pc.avg.months)) + "): <b>" + esc(monYear(pc.avgDate)) + "</b>.");
-      else if (pc.avg && pc.avg.c <= 0) lines.push("Your car savings went down or stayed flat lately (" + esc(monthsLbl(pc.avg.months)) + ").");
+      else if (pc.avg && pc.avg.c <= 0) lines.push("Your savings went down or stayed flat lately (" + esc(monthsLbl(pc.avg.months)) + ").");
       if (g.perMonth) lines.push("To reach it by <b>" + esc(monName(g.by)) + "</b>: <b class=\"n\">" + fmtC(g.perMonth) + "</b> a month or <b class=\"n\">" + fmtC(g.perWeek) + "</b> a week.");
       else if (g.past) lines.push('<span class="amber">The target month (' + esc(monName(g.by)) + ") has passed. Pick a new one.</span>");
       if (!lines.length) lines.push("Add a monthly plan or a target month to see when you'll get there.");
@@ -3578,7 +3659,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     openSheet(sheetHead(esc(S.goal.name || "Dream car")) + '<div class="shero"><b class="n">' + fmtC(g.have) + '</b><span>saved of <span class="n">' + fmtC(g.gC) + "</span>, " + pctTxt(g.have, g.gC) + "</span></div>" +
       '<div class="note" style="display:flex;flex-direction:column;gap:8px">' + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("") + "</div>" +
       '<div class="kv"><div><span>Saved comes from</span><span>' + esc(g.sv.bank ? g.sv.name + ", bank balance as of " + whenLbl(g.sv.at) : "Your entries in Car savings") + "</span></div><div><span>To go</span><span class=\"n\">" + fmtC(g.left) + "</span></div></div>" +
-      '<div class="btns"><button class="btn" type="button" data-act="qa" data-m="save">Move to car savings</button><button class="btn ghost" type="button" data-act="goaledit">Edit goal</button></div>', "Goal", openGoal);
+      '<div class="btns"><button class="btn" type="button" data-act="qa" data-m="save">Move to savings</button><button class="btn ghost" type="button" data-act="goaledit">Edit goal</button></div>', "Goal", openGoal);
   }
   function openGoalEdit() {
     var g = goalInfo(), sv = g.sv;
@@ -3629,7 +3710,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
   function openMonth() {
     var f = monthFlow(mon);
     openSheet(sheetHead(esc(monName(mon))) + flowLedger(f, true) +
-      '<p class="note">' + (f.saveC ? "Moved to car savings: <b class=\"n\">" + fmtC(f.saveC, "+") + "</b>. " : "") + "Transfers between your own accounts, at any of your banks, are neither money in nor out. Refunds lower money out.</p>", "Month");
+      '<p class="note">' + (f.saveC ? "Moved to savings: <b class=\"n\">" + fmtC(f.saveC, "+") + "</b>. " : "") + "Transfers between your own accounts, at any of your banks, are neither money in nor out. Refunds lower money out.</p>", "Month");
   }
   /* a category's month: total, share, its budget, and every purchase in it */
   function openCat(c, m) {
@@ -3748,6 +3829,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     /* with your car bought, the Car tab leads with it and its loan; the next-car goal moves to the bottom */
     if (owned) { if (sec.lastElementChild !== cg) sec.appendChild(cg); }
     else if (sec.firstElementChild !== cg) sec.insertBefore(cg, sec.firstElementChild);
+    cg.hidden = owned;
     if (owned) {
       cg.innerHTML = '<div class="ch"><h2>Next car</h2>' + chevLink("Edit", 'data-act="goalsheet"') + "</div>" +
         '<div class="mid" style="margin-top:2px"><span class="t wrap jdmt" style="font-size:1.2rem">' + esc(S.goal.name || "Dream car") + "</span></div>" +
@@ -3860,7 +3942,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       navRow('data-act="accsheet"', "wallet", "Accounts", orgs.length + " bank" + (orgs.length === 1 ? "" : "s") + (manual.length ? ", " + manual.length + " counted by you" : ""), "");
     $("morePlan").innerHTML = navRow('data-act="limsheet"', "bill", "Monthly budgets", S.budgets.length + " categories", fmtC(totalBudgetC()), "a month") +
       navRow('data-act="notifysheet"', "cal", "Notifications", BANK.on ? nOn + " of 3 on" : "In the app", "") +
-      navRow('data-act="balsheet"', "cash", "Balances you count", manual.length ? manual.map(function (x) { return x.w === "savings" ? "Car savings" : x.role; }).join(", ") : "Every wallet is synced", "") +
+      navRow('data-act="balsheet"', "cash", "Balances you count", manual.length ? manual.map(function (x) { return x.w === "savings" ? "Savings" : x.role; }).join(", ") : "Every wallet is synced", "") +
       navRow('data-act="selfsheet"', "xfer", "Transfers to yourself", S.selfName ? "Zelle as " + esc(S.selfName) : "Your name for Zelle lines", "") +
       navRow('data-act="rulesheet"', "tag", "Auto-categorize", nr ? nr + " store" + (nr === 1 ? "" : "s") + " learned" : "Learns as you sort", "");
     $("moreData").innerHTML = navRow('data-act="exportsheet"', "out", "Export and backup", "CSV for Numbers or Excel, full backup", "") +
@@ -3949,6 +4031,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     p.innerHTML = '<div class="grab" aria-hidden="true"></div>' + html;
     if (SHEETS.length) { var cb = p.querySelector('.sh [data-act="sheetclose"]'); if (cb && /^(Close|Done)$/.test(cb.textContent)) { cb.classList.add("back"); cb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Back'; } }
     p.setAttribute("aria-label", label || "Details");
+    if (sh.hidden) sheetAt = Date.now();
     sh.hidden = false;
     document.documentElement.style.overflow = "hidden";
     if (!popping) p.scrollTop = 0;
@@ -4161,30 +4244,31 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
   /* ---------- sheets ---------- */
   function sheetHead(title, close) { return '<div class="sh"><h2>' + title + '</h2><button class="lk" type="button" data-act="sheetclose">' + (close || "Close") + "</button></div>"; }
   function opts(list, val) { return list.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === val ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join(""); }
-  var ACCTS = [["checking", "Checking"], ["savings", "Car savings"], ["cash", "Cash"], ["paypal", "PayPal"], ["none", "Carried over"]];
-  var WHERE = [["outside", "Outside (income or paid out)"], ["checking", "Checking"], ["savings", "Car savings"], ["cash", "Cash"], ["paypal", "PayPal"]];
+  var ACCTS = [["checking", "Checking"], ["savings", "Savings"], ["cash", "Cash"], ["paypal", "PayPal"], ["none", "Carried over"]];
+  var WHERE = [["outside", "Outside (income or paid out)"], ["checking", "Checking"], ["savings", "Savings"], ["cash", "Cash"], ["paypal", "PayPal"]];
   function catOptsFor(val) { var names = S.budgets.map(function (b) { return b.n; }); if (val && names.indexOf(val) < 0) names.push(val); return names.map(function (n) { return [n, n]; }); }
   function sheetMsg(form, msg) { var m = form.querySelector("[data-msg]"); if (m) m.textContent = msg; }
 
   /* quick add: a purchase, a refund, income, or a transfer (To savings is a transfer from Checking to Car savings) */
   var qaMode = "tx", qaPre = null;
+  var qaCat = "";
   function qaOpen(mode) {
     if (mode === "in") { qaMode = "in"; qaPre = { from: "outside", to: "checking" }; }
     else if (mode === "save") { qaMode = "mv"; qaPre = { from: "checking", to: "savings" }; }
     else { qaMode = mode || qaMode || "tx"; if (qaMode !== "mv") qaPre = null; }
     var isTx = qaMode === "tx" || qaMode === "rf", t0 = today(), pre = qaPre || (qaMode === "in" ? { from: "outside", to: "checking" } : { from: "checking", to: "savings" });
-    var title = qaMode === "rf" ? "Add a refund" : qaMode === "in" ? "Add income" : qaMode === "mv" ? (pre.to === "savings" ? "Move to car savings" : "Add a transfer") : "Add a purchase";
+    var title = qaMode === "rf" ? "Add a refund" : qaMode === "in" ? "Add income" : qaMode === "mv" ? (pre.to === "savings" ? "Move to savings" : "Add a transfer") : "Add a purchase";
     var seg = [["tx", "Purchase"], ["rf", "Refund"], ["in", "Income"], ["mv", "Transfer"]].map(function (x) { return '<button type="button" data-act="qamode" data-m="' + x[0] + '" aria-pressed="' + (qaMode === x[0] ? "true" : "false") + '">' + x[1] + "</button>"; }).join("");
     var html = sheetHead(title, "Cancel") + '<div class="seg" role="group" aria-label="Kind">' + seg + "</div>" +
       '<form class="form" data-form="qa">' +
       '<label class="f"><span>Amount</span><input class="in big n" name="amt" inputmode="decimal" autocomplete="off" placeholder="0.00" autofocus></label>' +
       (isTx ? '<label class="f"><span>' + (qaMode === "rf" ? "From (store)" : "What or where") + '</span><input class="in" name="what" autocomplete="off" placeholder="' + (qaMode === "rf" ? "Store name" : "Optional") + '"></label>' +
-        '<div class="two"><label class="f"><span>Category</span><select class="sel" name="cat">' + opts(catOptsFor(""), S.budgets.length ? S.budgets[0].n : "") + '</select></label>' +
+        '<div class="two"><label class="f"><span>Category</span><select class="sel" name="cat">' + opts(catOptsFor(""), qaCat && catNames().indexOf(qaCat) >= 0 ? qaCat : S.budgets.length ? S.budgets[0].n : "") + '</select></label>' +
         '<label class="f"><span>' + (qaMode === "rf" ? "Back to" : "Paid from") + '</span><select class="sel" name="acct">' + opts(ACCTS.slice(0, 4), "checking") + "</select></label></div>"
         : '<div class="two"><label class="f"><span>From</span><select class="sel" name="from">' + opts(WHERE, pre.from) + '</select></label><label class="f"><span>To</span><select class="sel" name="to">' + opts(WHERE, pre.to) + "</select></label></div>" +
           '<p class="note">' + (qaMode === "in" ? "A paycheck or money someone sends you: from Outside into one of your accounts." : "Between your own accounts it's a transfer, never spending. Paying someone back is To Outside.") + "</p>") +
       '<div class="two"><label class="f"><span>Date</span><input class="in" type="date" name="d" value="' + t0 + '"></label><label class="f"><span>Note</span><input class="in" name="note" autocomplete="off" placeholder="Optional"></label></div>' +
-      '<p class="msg bad" data-msg role="alert"></p><div class="btns"><button class="btn" type="submit">' + (qaMode === "rf" ? "Add refund" : qaMode === "in" ? "Add income" : qaMode === "mv" ? (pre.to === "savings" ? "Move to car savings" : "Add transfer") : "Add purchase") + "</button></div></form>";
+      '<p class="msg bad" data-msg role="alert"></p><div class="btns"><button class="btn" type="submit">' + (qaMode === "rf" ? "Add refund" : qaMode === "in" ? "Add income" : qaMode === "mv" ? (pre.to === "savings" ? "Move to savings" : "Add transfer") : "Add purchase") + "</button></div></form>";
     openSheet(html, title);
   }
   function qaSubmit(form) {
@@ -4384,7 +4468,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     return bits.join(", ");
   }
   function openImport(p, source) {
-    var plan = planImport(p), n = plan.add.length + plan.upd.length + (plan.goal ? 1 : 0) + (plan.car ? 1 : 0) + (plan.banks ? 1 : 0) + (plan.cash ? 1 : 0), trials = plan.add.concat(plan.upd.map(function (u) { return u.y; })).filter(function (y) { return y.has.trialEnds && y.trialEnds >= today(); }).length;
+    var plan = planImport(p), n = plan.add.length + plan.upd.length + (plan.goal ? 1 : 0) + (plan.car ? 1 : 0) + (plan.banks ? 1 : 0) + (plan.cash ? 1 : 0) + (plan.tx ? plan.tx.length : 0), trials = plan.add.concat(plan.upd.map(function (u) { return u.y; })).filter(function (y) { return y.has.trialEnds && y.trialEnds >= today(); }).length;
     IMP = { plan: plan, source: source };
     var impT = plan.add.length || plan.upd.length || plan.same.length ? "Import subscriptions" : plan.car ? "Set up your car" : "Import";
     var h = sheetHead(impT, "Cancel") + '<p style="font-weight:800;font-size:1.06rem">' + esc(importSummary(plan)) + "</p>" +
@@ -4401,6 +4485,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       return '<div class="row"><span class="mono" aria-hidden="true">' + esc(monogram(u.x.n)) + '</span><span class="mid"><span class="t">' + esc(u.x.n) + "</span>" + u.ch.map(function (c) { return '<span class="s wrap n">' + esc(c[0] + ": " + c[1] + " → " + c[2]) + "</span>"; }).join("") + "</span></div>";
     }).join("") + "</div></div>";
     if (plan.goal) h += '<div><p class="sec">Goal</p><div class="kv">' + plan.goal.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[1] + " → " + c[2]) + "</span></div>"; }).join("") + "</div></div>";
+    if (plan.tx) h += '<div><p class="sec">Purchases</p><div class="kv">' + plan.tx.map(function (t) { return "<div><span>" + esc((t.what || "Purchase") + ", " + dayShort(t.d) + " · " + (t.acct === "cash" ? "cash" : t.acct)) + '</span><span class="n">' + fmtC(t.c) + "</span></div>"; }).join("") + "</div></div>";
     if (plan.cash) h += '<div><p class="sec">Cash</p><div class="kv"><div><span>Cash on hand</span><span class="n">' + esc(plan.cash[0][1] + " → " + plan.cash[0][2]) + "</span></div></div></div>";
     if (plan.banks) h += '<div><p class="sec">Banks</p><div class="kv">' + plan.banks.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[2]) + "</span></div>"; }).join("") + "</div></div>";
     if (plan.car) h += '<div><p class="sec">Car</p><div class="kv">' + plan.car.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[1] + " → " + c[2]) + "</span></div>"; }).join("") + "</div></div>";
@@ -4416,9 +4501,9 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     var r = applyImport(IMP.plan), src = IMP.source; IMP_LINKED = !!IMP.plan.linked;
     IMP = null;
     if (remind !== null) S.subAlerts = remind ? 1 : 0;
-    var carOnly = (r.car || r.banks || r.cash) && !r.add && !r.upd;
+    var carOnly = (r.car || r.banks || r.cash || r.tx) && !r.add && !r.upd;
     closeSheet(); touch(); renderAll(); setTab(carOnly ? "garage" : "subs"); beep("up");
-    if (carOnly) { toast([r.car ? "Car set up" : "", r.banks ? "bank roles set" : "", r.cash ? "cash counted" : ""].filter(Boolean).join(", ").replace(/^b/, "B") + (IMP_LINKED ? ", loan linked to your bank" : "")); return; }
+    if (carOnly) { toast([r.car ? "Car set up" : "", r.banks ? "bank roles set" : "", r.tx ? r.tx + " logged" : "", r.cash ? "cash counted" : ""].filter(Boolean).join(", ").replace(/^b/, "B") + (IMP_LINKED ? ", loan linked to your bank" : "")); return; }
     if (src === "paste" && $("sbPaste")) { $("sbPaste").value = ""; $("sbPasteMsg").textContent = "Imported."; }
     toast("Imported: " + r.add + " added, " + r.upd + " updated" + (r.goal ? ", goal updated" : ""));
     if (r.trials && S.subAlerts) askNotify();
@@ -4899,7 +4984,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     renderAll();
     var txts = ["garage", "money", "subs", "car", "more"].map(tabText);
     ok("Every tab renders the old save with no NaN, undefined or Infinity", txts.every(clean), txts.map(function (x, i) { return clean(x) ? "" : i + ":" + (x.match(/.{40}(NaN|undefined|Infinity).{40}/) || [""])[0]; }));
-    ok("Garage shows the old savings exactly: $8,120.55 of $20,000.00 (40.6%)", $("gSaved").textContent === "$8,120.55" && $("gGoal").textContent === "$20,000.00" && $("gPct").textContent === "40.6%", [$("gSaved").textContent, $("gGoal").textContent]);
+    ok("Garage shows every account on its own line and their total: savings $8,120.55 is one of them", /\$8,120\.55/.test($("heroStats").textContent) && $("gSaved").textContent === fmtC(heroAccts().reduce(function (a, r) { return a + r.c; }, 0)), [$("gSaved").textContent, $("heroStats").textContent]);
     var slot0 = $("gPhotoSlot");
     ok("An old save without a photo shows the clean placeholder (one Add a photo button, no car art, no image)", !("photo" in nn.goal) && slot0.querySelector(".hph.empty") !== null && slot0.querySelectorAll("button").length === 1 &&
       /Add a photo of your car/.test(slot0.textContent) && slot0.querySelector("img") === null && !document.querySelector("#s-garage svg.car, #s-garage .gauge"), slot0.innerHTML.slice(0, 120));
@@ -4909,7 +4994,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     closeSheet(true);
     setTab("garage");
     ok("Subscriptions lists the old ones by category, with the bill (Rent) too", (setTab("subs"), /Streamflix/.test($("sbGroups").textContent) && /Rent/.test($("sbGroups").textContent) && /Streaming/.test($("sbGroups").textContent) && /Canceling/.test($("sbGroups").textContent)));
-    ok("The saving streak counts weeks in a row with money into savings (2 here)", saveStreak() === 2 && /2-week saving streak/.test($("streak").textContent));
+    ok("The saving streak counts weeks in a row with money into savings (2 here)", saveStreak() === 2);
 
     /* ===== the car photo: saved framing loads unchanged; sizes; the hero shows it ===== */
     var pn = norm({ goal: { name: "X", amount: 100, photo: { y: 30, id: "pabc123", at: 5, w: 1600, h: 1200, future: "keep" } } });
@@ -4969,7 +5054,8 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     ok("An import can set up the car and its loan (review first, then apply)", carPlan.car && carPlan.car.length >= 5 && /Set up your car/.test(importSummary(carPlan)), carPlan.car);
     var carSnap = JSON.stringify(S.car || null);
     applyImport(carPlan); renderAll(); setTab("garage");
-    ok("With the loan set, the Garage hero shows the car and the loan left", $("goalName").textContent === "Test Coupe" && $("gSaved").textContent === "$20,000.00" && /0% paid|0\.0% paid/.test($("gPct").textContent), [$("goalName").textContent, $("gSaved").textContent, $("gPct").textContent]);
+    ok("With the loan set, the Garage shows the car, and the loan left lives in its tile", $("goalName").textContent === "Test Coupe" && /Car loan\s*\$20,000\.00/.test($("gTiles").textContent) && /Total in accounts/.test($("hero").textContent), [$("goalName").textContent, $("gTiles").textContent]);
+    ok("Garage has the budget limits, gas and transactions", /Budget/.test($("gBudget").textContent) && /Gas in/.test($("gTiles").textContent) && /Transactions/.test($("gTiles").textContent));
     ok("Importing the same car again changes nothing", !planImport(carP).car);
     ok("A car loan typed in (not linked) counts as owed in Accounts: $20,000.00", typedLoanOwed() && typedLoanOwed().c === 2000000, typedLoanOwed());
     var bkP = parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, banks: { pay: "Zephyr Bank", save: "Zephyr Bank", loan: "Test CU" } }))), bkPlan = planImport(bkP);
@@ -4983,6 +5069,10 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     var cashBefore = balC("cash"), cshP = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, cash: "250" })))); applyImport(cshP);
     ok("An import can count your cash: $250.00 on hand", cshP.cash && balC("cash") === 25000, balC("cash"));
     setBalanceC("cash", cashBefore);
+    var txN = S.tx.length, cash0 = balC("cash"), txP = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, tx: [{ d: t0, what: "Test fuel", amt: 40, cat: ["Gas"], acct: "cash" }, { d: t0, what: "Test pool", amt: 8, cat: ["Nope", "Fun"], acct: "cash" }], cash: fromC(cash0 - 4800) }))));
+    applyImport(txP);
+    ok("An import logs cash purchases, picks a category you have, and the cash lands where you counted it", S.tx.length === txN + 2 && S.tx[S.tx.length - 1].cat === "Fun" && balC("cash") === cash0 - 4800 && !planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, tx: [{ d: t0, what: "Test fuel", amt: 40, acct: "cash" }] })))).tx, [S.tx.slice(-2), balC("cash")]);
+    S.tx = S.tx.slice(0, txN); setBalanceC("cash", cash0);
     S.bankPlan = oldBP; S.bankLoans = oldBL;
     S.car = JSON.parse(carSnap); renderAll();
     var dup = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, subs: [{ name: "New One", price: 1, cycle: "monthly", next: addDays(t0, 3) }, { name: "new  one", price: 2, cycle: "monthly", next: addDays(t0, 3) }, { name: "No Date", price: 3 }] }))));
@@ -5243,9 +5333,14 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     var old = btn.innerHTML; btn.dataset.old = old; btn.textContent = btn.classList.contains("x") ? "Sure?" : "Tap again to confirm";
     setTimeout(function () { if (btn.isConnected && btn.dataset.armed) { delete btn.dataset.armed; btn.classList.remove("armed"); btn.innerHTML = btn.dataset.old; } }, 3000);
   }
+  /* the dim area behind a sheet closes it only for a tap that started there, after the sheet has settled
+     (a tap that opened the sheet must never also close it) */
+  var downOn = null, sheetAt = 0;
+  document.addEventListener("pointerdown", function (e) { downOn = e.target; }, true);
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-tab],[data-act]");
     if (!t || t.disabled) return;
+    if (t.classList.contains("sbd") && (downOn !== t || Date.now() - sheetAt < 350)) return;
     diag("click", t.dataset.act || t.dataset.tab); safeAct(t);
   });
   function safeAct(t) {
@@ -5263,6 +5358,10 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     else if (a === "qa") qaOpen(t.dataset.m || "tx");
     else if (a === "qamode") { var keep = $("spanel").querySelector('[name="amt"]') ? $("spanel").querySelector('[name="amt"]').value : ""; qaPre = null; qaOpen(t.dataset.m); var a2 = $("spanel").querySelector('[name="amt"]'); if (a2) a2.value = keep; }
     else if (a === "sheetclose") closeSheet();
+    else if (a === "gassheet") openGas();
+    else if (a === "gasadd") { qaCat = gasCat(); qaMode = "tx"; qaOpen("tx"); qaCat = ""; }
+    else if (a === "txsheet") { mon = monthOf(today()); openActivity(""); }
+    else if (a === "budgetsheet") { mon = monthOf(today()); openBudgets(); }
     else if (a === "edit") openEdit(id);
     else if (a === "edkind") { var fm = t.closest("form"); fm.elements.kind.value = t.dataset.k; Array.prototype.forEach.call(t.parentNode.children, function (b) { b.setAttribute("aria-pressed", b === t ? "true" : "false"); }); }
     else if (a === "delrec") arm(t, function () { deleteRec(id); closeSheet(); touch(); renderAll(); toast("Deleted"); });
