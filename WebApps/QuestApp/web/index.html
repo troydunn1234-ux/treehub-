@@ -1289,7 +1289,6 @@ b.red, .kpi3 b.red, .lr > b.red, .ha b.red, .amt.red { color: var(--red-text); }
     if (isPayPalAcc(acc)) return "paypal";
     var sav = /saving|money market|\bshares?\b(?!\s*draft)|certificate/i.test(acc.name || ""), bp = S.bankPlan || {};
     /* with a savings bank set ("Chime"), only savings there is car savings; a savings share at another bank counts as cash on hand */
-    if (sav && bp.save && !orgIs(acc.org || acc.name, bp.save)) return "checking";
     return sav ? "savings" : "checking";
   }
   /* which bank does what: {pay, save, check, loan}, each a bank name like "Chime" (from an import link) */
@@ -3436,7 +3435,9 @@ b.red, .kpi3 b.red, .lr > b.red, .ha b.red, .amt.red { color: var(--red-text); }
     ag.groups.forEach(function (gr) { gr.rows.forEach(function (r) { if (r.loan || r.card) return;
       /* what you can spend right now, the number your bank's app shows: available, else the balance with pending purchases taken off */
       var hasAv = r.av !== null && r.av !== undefined, now = hasAv ? r.av : r.c + (r.p || 0);
-      rows.push({ act: 'data-act="acct" data-id="' + esc(r.id) + '"', org: gr.org, n: r.n, role: r.role + (now !== r.c ? " · " + fmtC(r.c) + " posted" : ""), c: now, at: r.at }); }); });
+      /* the bank's own timestamp: when the feed is behind, say so instead of passing old numbers off as live */
+      var old = r.at && Date.now() / 1000 - r.at > 6 * 3600;
+      rows.push({ act: 'data-act="acct" data-id="' + esc(r.id) + '"', org: gr.org, n: r.n, role: (old ? "Bank data from " + whenLbl(r.at) : r.role + (now !== r.c ? " · " + fmtC(r.c) + " posted" : "")), c: now, at: r.at, old: old }); }); });
     ag.mine.forEach(function (x) { if (x.w === "cash" || x.c !== 0) rows.push({ act: x.w === "cash" ? 'data-act="cashsheet"' : 'data-act="setbal" data-w="' + x.w + '"', org: x.w === "cash" ? "" : "Counted by you", n: x.w === "cash" ? "Cash" : x.role, role: x.w === "cash" ? "Cash on hand" : x.role, c: x.c, cash: x.w === "cash" }); });
     return rows;
   }
@@ -3450,7 +3451,8 @@ b.red, .kpi3 b.red, .lr > b.red, .ha b.red, .amt.red { color: var(--red-text); }
     hsv.removeAttribute("data-tab"); hsv.setAttribute("data-act", "accsheet");
     var rs = hsv.querySelector(".rs"), an = $("gAccN");
     if (!an) { rs.insertAdjacentHTML("afterbegin", '<span id="gAccN"></span><span id="gGoalWrap" hidden></span>'); an = $("gAccN"); Array.prototype.slice.call(rs.childNodes, 2).forEach(function (nd) { $("gGoalWrap").appendChild(nd); }); }
-    an.textContent = rows.length + " account" + (rows.length === 1 ? "" : "s") + (BANK.st && BANK.st.lastSync ? " · synced " + whenLbl(BANK.st.lastSync) : "");
+    var olds = rows.filter(function (r) { return r.old; });
+    an.textContent = olds.length ? olds.length + " of " + rows.length + " accounts behind · oldest from " + whenLbl(Math.min.apply(null, olds.map(function (r) { return r.at; }))) : rows.length + " account" + (rows.length === 1 ? "" : "s") + (BANK.st && BANK.st.lastSync ? " · synced " + whenLbl(BANK.st.lastSync) : "");
     $("gBar").hidden = true; var ts = $("hero").querySelector(".tscale"); if (ts) ts.hidden = true;
     rollTo($("gSaved"), "acct", tot);
     $("heroStats").className = "hacc";
@@ -5244,7 +5246,7 @@ b.red, .kpi3 b.red, .lr > b.red, .ha b.red, .amt.red { color: var(--red-text); }
     var oldBP = S.bankPlan, oldBL = S.bankLoans;
     S.car.loan.link = ""; S.bankLoans = [{ id: "ln:1", n: "Auto Loan", org: "Test CU", c: 1990000, at: 1, pays: [] }];
     applyImport(bkPlan);
-    ok("Savings at the savings bank is car savings; a savings share at another bank is cash", walletFor({ id: "zz1", name: "Savings", org: "Zephyr Bank" }) === "savings" && walletFor({ id: "zz2", name: "Share Savings", org: "Test CU" }) === "checking" && orgIs("Test CU, N.A.", "Test CU"), S.bankPlan);
+    ok("A savings or money market account is savings at any bank", walletFor({ id: "zz1", name: "Savings", org: "Zephyr Bank" }) === "savings" && walletFor({ id: "zz2", name: "Money Market Savings", org: "Test CU" }) === "savings" && orgIs("Test CU, N.A.", "Test CU"), S.bankPlan);
     ok("The car loan links itself to the one loan account at the loan bank", S.car.loan.link === "ln:1" && bankRoleOf("Test CU") === "Car loan" && bankRoleOf("Zephyr Bank") === "Paycheck · Savings", S.car.loan.link);
     ok("A canceled subscription you never added isn't added", planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, subs: [{ name: "Gone Plus", price: 5, status: "ended" }] })))).add.length === 0);
     var cashBefore = balC("cash"), cshP = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, cash: "250" })))); applyImport(cshP);
