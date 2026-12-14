@@ -84,7 +84,7 @@ struct GasLogView: View {
                 Text("Fill-ups and MPG stay with this vehicle. For a different car, use Add a vehicle instead.")
             }
             .alert(Text("Name your vehicle"), isPresented: $naming) {
-                TextField(String(localized: "My truck"), text: $newName)
+                TextField(String(localized: "My car"), text: $newName)
                 Button("Save") { addVehicle() }
                 Button("Cancel", role: .cancel) { newName = "" }
             }
@@ -181,7 +181,7 @@ struct GasLogView: View {
 
     private var mpgChart: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("MPG").font(Theme.rounded(13, .bold)).foregroundStyle(Theme.textDim)
+            SectionHeader(title: String(localized: "MPG per tank"), symbol: "gauge.with.dots.needle.33percent")
             GlassCard {
                 Chart(mpgPoints) { p in
                     LineMark(x: .value("Date", p.date), y: .value("MPG", p.mpg))
@@ -191,16 +191,29 @@ struct GasLogView: View {
                         .accessibilityLabel(Text(p.date, format: .dateTime.month().day()))
                         .accessibilityValue(Text(String(format: "%.1f MPG", p.mpg)))
                 }
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
+                        AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [3, 4])).foregroundStyle(Color.white.opacity(0.07))
+                        AxisValueLabel().font(Theme.rounded(10, .semibold)).foregroundStyle(Theme.textDim)
+                    }
+                }
+                .chartXAxis {
+                    AxisMarks(values: .automatic(desiredCount: 4)) { _ in
+                        AxisValueLabel(format: .dateTime.month(.abbreviated).day()).font(Theme.rounded(10, .semibold)).foregroundStyle(Theme.textDim)
+                    }
+                }
+                .environment(\.colorScheme, .dark)
                 .frame(height: 170)
             }
-            Text("Gold dots use your odometer or the miles you noted for the tank. Blue dots use the drives Roamr recorded between fill-ups.")
+            Text("Red dots use your odometer or the miles you noted for the tank. Blue dots use the drives Roamr recorded between fill-ups.")
                 .font(Theme.rounded(11, .medium)).foregroundStyle(Theme.textDim)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private var spendChart: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Fuel spend by month").font(Theme.rounded(13, .bold)).foregroundStyle(Theme.textDim)
+            SectionHeader(title: String(localized: "Gas spend by month"), symbol: "chart.bar.fill")
             GlassCard {
                 Chart(months) { m in
                     BarMark(x: .value("Month", m.month, unit: .month), y: .value("Spend", m.dollars))
@@ -208,6 +221,13 @@ struct GasLogView: View {
                         .accessibilityLabel(Text(m.month, format: .dateTime.month(.wide).year()))
                         .accessibilityValue(Text(m.dollars.formatted(.currency(code: GasFormat.currency))))
                 }
+                .chartYAxis {
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
+                        AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [3, 4])).foregroundStyle(Color.white.opacity(0.07))
+                        AxisValueLabel().font(Theme.rounded(10, .semibold)).foregroundStyle(Theme.textDim)
+                    }
+                }
+                .environment(\.colorScheme, .dark)
                 .frame(height: 170)
             }
         }
@@ -215,7 +235,7 @@ struct GasLogView: View {
 
     private var fillList: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Fill-ups").font(Theme.rounded(13, .bold)).foregroundStyle(Theme.textDim)
+            SectionHeader(title: String(localized: "Fill-ups"), symbol: "fuelpump.fill")
             if fills.isEmpty {
                 GlassCard {
                     VStack(alignment: .leading, spacing: 8) {
@@ -277,8 +297,9 @@ struct GasLogView: View {
                 Text(f.date, format: .dateTime.month(.abbreviated).day().year())
                     .font(Theme.rounded(15, .bold)).foregroundStyle(.white)
                 Text(detail(f)).font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
+            Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 3) {
                 Text(f.cost.formatted(.currency(code: GasFormat.currency)))
                     .font(Theme.rounded(15, .heavy)).foregroundStyle(Theme.glow).monospacedDigit()

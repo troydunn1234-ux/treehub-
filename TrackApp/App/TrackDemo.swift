@@ -12,7 +12,7 @@ enum TrackDemo {
         return args[i + 1]
     }
 
-    /// `-demo -open <screen>` (simulator QA): lifetime, monthly, activity, recap, moreapps.
+    /// `-demo -open <screen>` (simulator QA): lifetime, monthly (both under Stats), activity, recap, moreapps.
     static var open: String? { isOn ? argument(after: "-open") : nil }
 
     @MainActor private static var seeded = false
@@ -30,9 +30,6 @@ enum TrackDemo {
             (5, .drive, 9_800, 21, 0, 37.7772, -122.4500, 0.02, "", "Golden Gate Park", "Inner Sunset, San Francisco"),
             (12, .drive, 31_000, 70, 0, 37.7600, -122.4400, 0.04, "", "San Francisco", "San Francisco"),
             (16, .drive, 22_400, 36, 0, 37.7772, -122.4500, 0.03, "", "San Francisco", "Daly City"),
-            // From before Roamr went drive-only: shows History's "Older walks & rides" row.
-            (8, .walk, 3100, 41, 10, 37.7750, -122.4480, 0.006, "", "Hayes Valley", "Hayes Valley"),
-            (24, .hike, 7200, 120, 120, 37.7989, -122.4662, 0.01, "", "Presidio, San Francisco", "Presidio, San Francisco"),
         ]
         let cal = Calendar.current
         for t in trips {

@@ -22,9 +22,6 @@ struct TrackView: View {
     @State private var justFinished: Activity?
     @State private var confirmFinish = false
     @State private var confirmDiscard = false
-    @State private var healthWorkouts: [HealthService.WorkoutInfo] = []
-    @State private var healthLoading = false
-    @State private var healthLoaded = false
     @State private var chaseCam = true
     @State private var mapHeading: Double = 0
     @State private var mapPitch: Double = 0
@@ -430,90 +427,6 @@ struct TrackView: View {
             #endif
         }
         .padding(.top, 6)
-    }
-
-    private var healthSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(title: "From Garmin, Strava & more", symbol: "heart.text.square.fill").padding(.top, 6)
-            Text("Workouts your other apps save to Apple Health. Tap + to add one to your hub.")
-                .font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
-            if !healthLoaded {
-                Button {
-                    Task { await loadHealth() }
-                } label: {
-                    Label(healthLoading ? "Loading…" : "Show last 30 days", systemImage: "arrow.down.circle.fill")
-                        .font(Theme.rounded(15, .bold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
-                }
-                .buttonStyle(.plain)
-                .disabled(healthLoading)
-            } else if healthWorkouts.isEmpty {
-                Text("No workouts in Apple Health yet. In Garmin Connect, turn on Apple Health under Connected Apps.")
-                    .font(Theme.rounded(13, .medium)).foregroundStyle(Theme.textDim)
-            } else {
-                ForEach(healthWorkouts) { w in
-                    HStack(spacing: 12) {
-                        Image(systemName: w.kind?.symbol ?? "figure.mixed.cardio")
-                            .font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.glow)
-                            .frame(width: 40, height: 40)
-                            .background(Color.white.opacity(0.08), in: Circle())
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("\(w.name) · \(w.source)").font(Theme.rounded(15, .bold)).lineLimit(1)
-                            Text("\(Format.dayTime(w.start)) · \(Format.duration(w.end.timeIntervalSince(w.start)))"
-                                 + (w.distanceM.map { " · " + Format.distance($0) } ?? ""))
-                                .font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
-                        }
-                        Spacer()
-                        if isImported(w) {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.glow)
-                                .accessibilityLabel("Imported")
-                        } else {
-                            Button { importWorkout(w) } label: {
-                                Image(systemName: "plus.circle.fill").font(.system(size: 26)).foregroundStyle(Theme.glow)
-                                    .frame(width: 44, height: 44)
-                                    .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("Import \(w.name)")
-                        }
-                    }
-                    .padding(10)
-                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 16))
-                }
-            }
-        }
-    }
-
-    private func loadHealth() async {
-        healthLoading = true
-        defer { healthLoading = false }
-        let hs = HealthService.shared
-        guard await hs.requestAccess() else { healthLoaded = true; return }
-        healthWorkouts = await hs.recentWorkouts(days: 30)
-        healthLoaded = true
-    }
-
-    private func importTag(_ w: HealthService.WorkoutInfo) -> String { "health:\(w.id.uuidString)" }
-
-    private func isImported(_ w: HealthService.WorkoutInfo) -> Bool {
-        let tag = importTag(w)
-        return activities.contains { $0.notes.contains(tag) }
-    }
-
-    private func importWorkout(_ w: HealthService.WorkoutInfo) {
-        let a = Activity()
-        a.kind = w.kind ?? .walk
-        a.title = "\(w.name) (\(w.source))"
-        a.start = w.start
-        a.end = w.end
-        a.distanceM = w.distanceM ?? 0
-        a.movingSec = w.end.timeIntervalSince(w.start)
-        a.notes = "Imported from Apple Health\n\(importTag(w))"
-        context.insert(a)
-        try? context.save()
-        UINotificationFeedbackGenerator().notificationOccurred(.success)
     }
 
     // MARK: Live

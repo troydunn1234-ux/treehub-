@@ -8,7 +8,6 @@ struct TrackSettingsView: View {
     @State private var findingTrips = false
     @AppStorage("useMetric") private var useMetric = false
     @AppStorage(TrackPrefs.announceSplitsKey) private var announceSplits = TrackPrefs.defaultOn
-    @AppStorage(TrackPrefs.autoPauseKey) private var autoPause = TrackPrefs.defaultOn
     @AppStorage(TrackPrefs.autoFinishKey) private var autoFinishMinutes = 5
     @AppStorage(TrackPrefs.trimIdleKey) private var trimIdle = true
     @AppStorage(DriveDetector.enabledKey) private var autoDrive = true
@@ -16,17 +15,21 @@ struct TrackSettingsView: View {
     @AppStorage(DriveFinishedNotifier.enabledKey) private var notifyFinished = true
     @State private var detector = DriveDetector.shared
     @Query(sort: \Activity.start) private var activities: [Activity]
-    @State private var healthStatus = ""
-    @State private var healthConnecting = false
-    @State private var healthConnected = false
     @State private var exportURL: URL?
     @State private var showPlans = false
     @ObservedObject private var unlock = Unlock.shared
 
     private static let spring = Animation.spring(response: 0.4, dampingFraction: 0.82)
 
+    /// Drives only, the same count as History and Stats (the export still includes every saved trip).
+    private var driveCount: Int { activities.filter { $0.kind == .drive }.count }
     private var tripCountText: String {
-        "\(activities.count) \(activities.count == 1 ? "trip" : "trips")"
+        "\(driveCount) \(driveCount == 1 ? "drive" : "drives")"
+    }
+
+    /// The auto-detect trigger speed (stored in mph) in the units you picked.
+    private var triggerText: String {
+        useMetric ? "\(Int((autoDriveMph * 1.609344).rounded())) km/h" : "\(Int(autoDriveMph)) mph"
     }
 
     var body: some View {
@@ -40,11 +43,10 @@ struct TrackSettingsView: View {
 
                     sectionLabel("Recording")
                     recordingCard.cardAppear()
-                    footnote("Auto-pause never kicks in while driving. A pause you tap yourself always waits for you.")
 
                     sectionLabel("Auto-detect drives")
                     autoDriveCard.cardAppear()
-                    footnote("When you're moving faster than \(Int(autoDriveMph)) mph and not recording, \(AppInfo.name) asks \"Start drive?\". It listens with low-power motion and cell-tower signals and only takes a few seconds of GPS to check your speed, so it's easy on battery. Continuous GPS runs only while you record.")
+                    footnote("When you're moving faster than \(triggerText) and not recording, \(AppInfo.name) asks \"Start drive?\". It listens with low-power motion and cell-tower signals and only takes a few seconds of GPS to check your speed, so it's easy on battery. Continuous GPS runs only while you record.")
 
                     sectionLabel(String(localized: "Gas & MPG"))
                     gasCard.cardAppear()
@@ -53,15 +55,13 @@ struct TrackSettingsView: View {
                     HardStopSettingsCard().cardAppear()
                     footnote(String(localized: "While you record a drive, Roamr watches for a sudden jolt with a stop from over 25 mph. It then asks \"Are you OK?\" for 30 seconds and, if you don't answer, opens a text to your emergency contact with your location. iOS doesn't let apps send texts on their own, so someone has to tap Send. This is not a replacement for your iPhone's built-in Crash Detection or for calling 911."))
 
-                    // (The Garmin · Whoop workout import was for walks and runs; Roamr is drive-only now.)
-
                     sectionLabel("Your data")
                     dataCard.cardAppear()
-                    footnote("Stored on your iPhone and your private iCloud only. \(tripCountText).")
+                    footnote("Stored on your iPhone and your private iCloud only.")
 
                     sectionLabel("About")
                     aboutCard.cardAppear()
-                    footnote("No accounts, no ads, no tracking. Your trips stay yours.")
+                    footnote("No accounts, no ads, no tracking. Your drives stay yours.")
                 }
                 .padding(.horizontal, Theme.pad)
                 .padding(.top, 8)
@@ -74,7 +74,6 @@ struct TrackSettingsView: View {
             .onChange(of: activities.count) { _, _ in exportURL = Self.export(activities) }
             .sensoryFeedback(.selection, trigger: useMetric)
             .sensoryFeedback(.selection, trigger: announceSplits)
-            .sensoryFeedback(.selection, trigger: autoPause)
             .sensoryFeedback(.selection, trigger: autoDrive)
             .sensoryFeedback(.selection, trigger: notifyFinished)
             .onChange(of: autoDrive) { _, on in
@@ -91,7 +90,7 @@ struct TrackSettingsView: View {
             Text("Settings")
                 .font(Theme.title(34))
                 .foregroundStyle(.white)
-            Text("\(AppInfo.name) · \(tripCountText) saved")
+            Text("\(tripCountText) saved")
                 .font(Theme.rounded(14, .semibold))
                 .foregroundStyle(Theme.textDim)
                 .contentTransition(.numericText())
@@ -106,20 +105,10 @@ struct TrackSettingsView: View {
             VStack(spacing: 0) {
                 row(symbol: "ruler.fill", tint: Theme.glow,
                     title: "Metric units",
-                    subtitle: useMetric ? "Kilometers and meters" : "Miles and feet") {
+                    subtitle: useMetric ? "Kilometers and km/h" : "Miles and mph") {
                     Toggle("Metric units", isOn: $useMetric.animation(Self.spring))
                         .labelsHidden()
                         .tint(Theme.glow)
-                }
-                divider
-                row(symbol: "speedometer", tint: Theme.sky,
-                    title: "Example",
-                    subtitle: "How distances and speeds look") {
-                    Text("\(Format.distance(5000)) · \(Format.speed(4))")
-                        .font(Theme.rounded(13, .bold))
-                        .monospacedDigit()
-                        .foregroundStyle(Theme.glow)
-                        .contentTransition(.numericText())
                 }
             }
         }
@@ -137,14 +126,7 @@ struct TrackSettingsView: View {
                         .labelsHidden()
                         .tint(Theme.glow)
                 }
-                divider
-                row(symbol: "pause.circle.fill", tint: Theme.gold,
-                    title: "Auto-pause",
-                    subtitle: autoPause ? "Pauses when you stop, resumes when you move" : "Off") {
-                    Toggle("Auto-pause", isOn: $autoPause.animation(Self.spring))
-                        .labelsHidden()
-                        .tint(Theme.glow)
-                }
+
                 divider
                 row(symbol: "flag.checkered.circle.fill", tint: Theme.leaf,
                     title: "Auto-finish after stopping",
@@ -199,7 +181,7 @@ struct TrackSettingsView: View {
                                 .font(Theme.rounded(15, .bold))
                                 .foregroundStyle(.white)
                             Spacer()
-                            Text("\(Int(autoDriveMph)) mph")
+                            Text(triggerText)
                                 .font(Theme.rounded(15, .heavy))
                                 .monospacedDigit()
                                 .foregroundStyle(Theme.glow)
@@ -208,7 +190,8 @@ struct TrackSettingsView: View {
                         Slider(value: $autoDriveMph, in: 10...40, step: 5)
                             .tint(Theme.glow)
                             .accessibilityLabel("Trigger speed")
-                            .accessibilityValue("\(Int(autoDriveMph)) miles per hour")
+                            .accessibilityValue(useMetric ? "\(Int((autoDriveMph * 1.609344).rounded())) kilometers per hour"
+                                                          : "\(Int(autoDriveMph)) miles per hour")
                     }
                     .padding(16)
                     .transition(.opacity)
@@ -232,99 +215,6 @@ struct TrackSettingsView: View {
             }
         }
         .onAppear { detector.refresh() }
-    }
-
-    // MARK: Apple Health
-
-    private var healthCard: some View {
-        GlassCard(padding: 0) {
-            VStack(spacing: 0) {
-                Button {
-                    connectHealth()
-                } label: {
-                    healthRowLabel
-                }
-                .pressable()
-                .disabled(healthConnecting)
-                .accessibilityLabel("Connect Apple Health")
-
-                if !healthStatus.isEmpty {
-                    divider
-                    HStack(alignment: .top, spacing: 10) {
-                        Image(systemName: healthConnected ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                            .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(healthConnected ? Theme.glow : Theme.gold)
-                        Text(healthStatus)
-                            .font(Theme.rounded(13, .medium))
-                            .foregroundStyle(Theme.textDim)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
-                }
-            }
-        }
-    }
-
-    private var healthRowLabel: some View {
-        HStack(spacing: 14) {
-            Image(systemName: "heart.fill")
-                .font(.system(size: 18, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(
-                    LinearGradient(colors: [Color(red: 1.0, green: 0.42, blue: 0.48), Color(red: 0.93, green: 0.18, blue: 0.33)],
-                                   startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: RoundedRectangle(cornerRadius: 13, style: .continuous))
-                .shadow(color: Color(red: 0.93, green: 0.18, blue: 0.33).opacity(0.45), radius: 8, y: 3)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Connect Apple Health")
-                    .font(Theme.rounded(16, .bold))
-                    .foregroundStyle(.white)
-                Text("Bring in Garmin and Whoop workouts")
-                    .font(Theme.rounded(12, .medium))
-                    .foregroundStyle(Theme.textDim)
-            }
-            Spacer(minLength: 8)
-            healthTrailing
-        }
-        .padding(16)
-        .contentShape(Rectangle())
-    }
-
-    @ViewBuilder
-    private var healthTrailing: some View {
-        if healthConnecting {
-            ProgressView()
-                .tint(Theme.glow)
-        } else if healthConnected {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(Theme.glow)
-                .transition(.scale.combined(with: .opacity))
-        } else {
-            Text("Connect")
-                .font(Theme.rounded(13, .bold))
-                .foregroundStyle(Theme.forestDeep)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 7)
-                .background(Theme.leafGradient, in: Capsule())
-                .shadow(color: Theme.glow.opacity(0.35), radius: 6, y: 2)
-        }
-    }
-
-    private func connectHealth() {
-        healthConnecting = true
-        Task {
-            let ok = await HealthService.shared.requestAccess()
-            withAnimation(Self.spring) {
-                healthConnecting = false
-                healthConnected = ok
-                healthStatus = ok ? "Done. Your Garmin and Whoop workouts show up on the Track tab." : "Apple Health isn't available on this device."
-            }
-        }
     }
 
     // MARK: Gas
@@ -353,15 +243,6 @@ struct TrackSettingsView: View {
                 exportRow
                 divider
                 recoverRow
-                divider
-                row(symbol: "icloud.fill", tint: Theme.sky,
-                    title: "Storage",
-                    subtitle: "iPhone + private iCloud") {
-                    Text(tripCountText)
-                        .font(Theme.rounded(13, .bold))
-                        .foregroundStyle(Theme.textDim)
-                        .contentTransition(.numericText())
-                }
             }
         }
     }

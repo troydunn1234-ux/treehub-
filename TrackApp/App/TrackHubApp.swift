@@ -94,8 +94,8 @@ struct TrackRootView: View {
         if TrackDemo.isOn {
             var t = "track"
             switch TrackDemo.open {
-            case "lifetime": t = "stats"
-            case "monthly", "activity", "recap": t = "history"
+            case "lifetime", "monthly": t = "stats"
+            case "activity", "recap": t = "history"
             default: break
             }
             switch TrackDemo.argument(after: "-tab") {
@@ -147,16 +147,6 @@ struct TrackRootView: View {
         }
         // "Go together": live group activities with friends (TrackApp/Group).
         .groupTogether(tab: $tab)
-        // Roamr's signature on the home screen: miles mapped this week and whether drives are caught on their own.
-        .overlay(alignment: .topLeading) {
-            if tab == "track" && !tracker.isActive && !detector.showBanner && !detector.showAlwaysCard {
-                MilesMappedChip(onOpenHistory: { tab = "history" }, onOpenSettings: { tab = "settings" })
-                    .padding(.leading, 16)
-                    .padding(.trailing, 76)
-                    .padding(.top, 2)
-                    .transition(.opacity)
-            }
-        }
         .overlay(alignment: .top) {
             if detector.showBanner && !tracker.isActive {
                 DriveBanner(onStart: startDriveFromPrompt, onDismiss: { detector.dismissBanner() })
@@ -243,7 +233,7 @@ struct TrackRootView: View {
                 if UserDefaults.standard.string(forKey: DriveFinishedNotifier.pendingOpenKey) != nil { tab = "history" }
             }
         }
-        // Share recent trips with Rootbound (walks under tree hugs).
+        // Keep the shared summary feed (RoamrWellness) fresh after every save.
         .onReceive(NotificationCenter.default.publisher(for: .activitySaved)) { _ in
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { RoamrWellness.publish(context, force: true) }
         }
@@ -264,8 +254,8 @@ struct TrackRootView: View {
             if TrackDemo.isOn {
                 TrackDemo.seed(context)
                 switch TrackDemo.open {
-                case "lifetime": tab = "stats"
-                case "monthly", "activity", "recap": tab = "history"
+                case "lifetime", "monthly": tab = "stats"
+                case "activity", "recap": tab = "history"
                 case "moreapps": DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { MoreAppsSheet.present() }
                 default: break
                 }
@@ -360,8 +350,8 @@ struct AutoFinishBanner: View {
             .buttonStyle(.plain)
         }
         .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Theme.gold.opacity(0.5), lineWidth: 1.2))
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Theme.gold.opacity(0.5), lineWidth: 1.2))
         .shadow(color: .black.opacity(0.4), radius: 18, y: 8)
         .animation(.snappy, value: secondsLeft)
     }
@@ -407,8 +397,8 @@ struct DriveBanner: View {
             .accessibilityLabel("Not now")
         }
         .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Theme.glow.opacity(0.5), lineWidth: 1.2))
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Theme.glow.opacity(0.5), lineWidth: 1.2))
         .shadow(color: .black.opacity(0.4), radius: 18, y: 8)
         .onAppear {
             guard !reduceMotion else { return }
@@ -460,8 +450,8 @@ struct AlwaysLocationCard: View {
             .buttonStyle(.plain)
         }
         .padding(14)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Theme.gold.opacity(0.5), lineWidth: 1.2))
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Theme.gold.opacity(0.5), lineWidth: 1.2))
         .shadow(color: .black.opacity(0.4), radius: 18, y: 8)
     }
 }

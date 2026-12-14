@@ -146,14 +146,8 @@ final class GroupSession: ObservableObject {
     func shareMessage() -> String {
         guard let code else { return "" }
         let link = Self.shareURL(code: code, kind: kind).absoluteString
-        let lead: String
-        switch kind {
-        case .drive: lead = "Roll home with me on Roamr 🚗"
-        case .walk: lead = "Walk with me on Roamr 🚶"
-        case .run: lead = "Run with me on Roamr 🏃"
-        case .hike: lead = "Hike with me on Roamr 🥾"
-        case .bike: lead = "Ride with me on Roamr 🚲"
-        }
+        // Roamr is drive-only: every group is a drive.
+        let lead = "Roll with me on Roamr 🚗"
         return "\(lead) Tap to join: \(link)  (or in Roamr: Go together › Join › \(code))"
     }
 

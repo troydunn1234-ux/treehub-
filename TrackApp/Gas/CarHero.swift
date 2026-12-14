@@ -162,9 +162,10 @@ final class TiltMotion {
 // MARK: - Palette
 
 private enum JDM {
-    static let pink = Color(red: 1.00, green: 0.10, blue: 0.20)
+    /// The neon red of the signs (Roamr is red neon on black, never pink).
+    static let neon = Color(red: 1.00, green: 0.10, blue: 0.20)
     static let cyan = Color(red: 0.15, green: 0.90, blue: 1.00)
-    static let violet = Color(red: 0.55, green: 0.03, blue: 0.10)
+    static let maroon = Color(red: 0.55, green: 0.03, blue: 0.10)
     static let red = Color(red: 1.00, green: 0.16, blue: 0.20)
     static let amber = Color(red: 1.00, green: 0.66, blue: 0.20)
 }
@@ -197,7 +198,7 @@ private struct NightStreet: View {
 
     private struct Sign { let text: String; let x: Double; let y: Double; let size: CGFloat; let color: Color; let vertical: Bool }
     private static let signs: [Sign] = [
-        Sign(text: "走\n り\n 屋", x: 0.08, y: 0.20, size: 15, color: JDM.pink, vertical: true),
+        Sign(text: "走\n り\n 屋", x: 0.08, y: 0.20, size: 15, color: JDM.neon, vertical: true),
         Sign(text: "峠", x: 0.24, y: 0.12, size: 22, color: JDM.cyan, vertical: false),
         Sign(text: "ドリフト", x: 0.78, y: 0.10, size: 13, color: JDM.amber, vertical: false),
         Sign(text: "首\n 都\n 高", x: 0.93, y: 0.22, size: 13, color: JDM.cyan, vertical: true),
@@ -209,7 +210,7 @@ private struct NightStreet: View {
         let horizon = h * 0.52
         let full = Path(CGRect(origin: .zero, size: size))
 
-        // Sky: deep violet into black, with a magenta city glow at the horizon.
+        // Sky: deep red-black into black, with a red city glow at the horizon.
         ctx.fill(full, with: .linearGradient(Gradient(stops: [
             .init(color: Color(red: 0.03, green: 0.01, blue: 0.02), location: 0),
             .init(color: Color(red: 0.14, green: 0.03, blue: 0.06), location: 0.35),
@@ -251,7 +252,7 @@ private struct NightStreet: View {
         }
 
         // Wet road: neon smeared downward in long reflections.
-        let refl: [(Double, Color)] = [(0.08, JDM.pink), (0.24, JDM.cyan), (0.62, JDM.red), (0.78, JDM.amber), (0.93, JDM.cyan)]
+        let refl: [(Double, Color)] = [(0.08, JDM.neon), (0.24, JDM.cyan), (0.62, JDM.red), (0.78, JDM.amber), (0.93, JDM.cyan)]
         for (rx, col) in refl {
             let cx = rx * w + shift * 0.5
             let rect = CGRect(x: cx - 6, y: horizon + 4, width: 12, height: h - horizon)
@@ -384,11 +385,11 @@ struct CarHeroCard: View {
             // Back layer: the street, clipped to the card.
             NightStreet(animated: !reduceMotion, shift: -ty * 1.2)
                 .frame(height: height)
-                .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
-                    .strokeBorder(LinearGradient(colors: [JDM.pink.opacity(0.9), JDM.violet.opacity(0.4), JDM.cyan.opacity(0.9)],
+                .clipShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+                    .strokeBorder(LinearGradient(colors: [JDM.neon.opacity(0.9), JDM.maroon.opacity(0.4), JDM.cyan.opacity(0.9)],
                                                  startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1.5))
-                .shadow(color: JDM.pink.opacity(0.35), radius: 24, y: 10)
+                .shadow(color: JDM.neon.opacity(0.35), radius: 24, y: 10)
 
             // Big vertical kanji on the right.
             VStack(spacing: -4) {
@@ -405,7 +406,7 @@ struct CarHeroCard: View {
             // Front layer: underglow, shadow, reflection and the car — not clipped, so it pops out the top.
             ZStack(alignment: .bottom) {
                 Ellipse()
-                    .fill(RadialGradient(colors: [JDM.violet.opacity(0.85), JDM.pink.opacity(0.35), .clear],
+                    .fill(RadialGradient(colors: [JDM.maroon.opacity(0.85), JDM.neon.opacity(0.35), .clear],
                                          center: .center, startRadius: 4, endRadius: 170))
                     .frame(height: 46).blur(radius: 14)
                     .offset(y: -40)
@@ -425,7 +426,7 @@ struct CarHeroCard: View {
                 Image(uiImage: car)
                     .resizable().scaledToFit()
                     .shadow(color: JDM.cyan.opacity(0.35), radius: 10, x: -6)
-                    .shadow(color: JDM.pink.opacity(0.35), radius: 10, x: 6)
+                    .shadow(color: JDM.neon.opacity(0.35), radius: 10, x: 6)
                     .rotationEffect(.degrees(-3.5))          // a touch of drift angle
                     .padding(.bottom, 54)
             }
@@ -440,8 +441,8 @@ struct CarHeroCard: View {
                     Text(v.name.uppercased())
                         .font(.system(size: 30, weight: .black).width(.condensed)).italic()
                         .foregroundStyle(.white)
-                        .shadow(color: JDM.pink, radius: 8)
-                    Rectangle().fill(LinearGradient(colors: [JDM.red, JDM.pink, .clear], startPoint: .leading, endPoint: .trailing))
+                        .shadow(color: JDM.neon, radius: 8)
+                    Rectangle().fill(LinearGradient(colors: [JDM.red, JDM.neon, .clear], startPoint: .leading, endPoint: .trailing))
                         .frame(width: 120, height: 3)
                     Text(caption(v)).font(.system(size: 11, weight: .bold).width(.condensed))
                         .tracking(1.5).foregroundStyle(.white.opacity(0.75))
@@ -484,8 +485,8 @@ struct CarHeroCard: View {
             }
             .padding(16)
         }
-        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(Color.white.opacity(0.15)))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).strokeBorder(Color.white.opacity(0.15)))
         .shadow(color: .black.opacity(0.5), radius: 20, y: 12)
         .rotation3DEffect(.degrees(tiltX * 0.6), axis: (x: 1, y: 0, z: 0), perspective: 0.5)
         .rotation3DEffect(.degrees(tiltY * 0.6), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
@@ -520,29 +521,41 @@ struct CarHeroCard: View {
 
     // MARK: empty
 
-    private var emptyCard: some View {
-        PhotosPicker(selection: $pick, matching: .images) {
-            HStack(spacing: 14) {
-                Image(systemName: "car.side.fill").font(.system(size: 30, weight: .semibold))
-                    .foregroundStyle(JDM.pink)
-                    .frame(width: 58, height: 58)
-                    .background(Circle().fill(Color.white.opacity(0.08)))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(vehicle.map { "Add a photo of \($0.name)" } ?? "Add your car")
-                        .font(Theme.rounded(17, .heavy)).foregroundStyle(.white)
-                    Text("Roamr cuts your car out and puts it on a night street.")
-                        .font(Theme.rounded(13, .medium)).foregroundStyle(.white.opacity(0.65))
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "plus.circle.fill").font(.title2).foregroundStyle(.white.opacity(0.8))
-            }
-            .padding(16)
-            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.white.opacity(0.06)))
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Color.white.opacity(0.1)))
+    @ViewBuilder private var emptyCard: some View {
+        if vehicle == nil {
+            // No car yet: name it in the gas log first (the photo belongs to a vehicle).
+            Button { GasLogRequest.open(adding: true) } label: { emptyFace }
+                .buttonStyle(.plain)
+                .accessibilityHint(Text("Names your car, then logs its first fill-up"))
+        } else {
+            PhotosPicker(selection: $pick, matching: .images) { emptyFace }
+                .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
-        .disabled(vehicle == nil)
-        .opacity(vehicle == nil ? 0.6 : 1)
+    }
+
+    private var emptyFace: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "car.side.fill").font(.system(size: 30, weight: .semibold))
+                .foregroundStyle(JDM.neon)
+                .frame(width: 58, height: 58)
+                .background(Circle().fill(Color.white.opacity(0.08)))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(vehicle.map { "Add a photo of \($0.name)" } ?? "Add your car")
+                    .font(Theme.rounded(17, .heavy)).foregroundStyle(.white)
+                Text(vehicle == nil ? "Name your car, then add its photo. Roamr cuts it out and puts it on a night street."
+                                    : "Roamr cuts your car out and puts it on a night street.")
+                    .font(Theme.rounded(13, .medium)).foregroundStyle(Theme.textDim)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "plus.circle.fill").font(.title2).foregroundStyle(.white.opacity(0.8))
+                .accessibilityHidden(true)
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(Theme.card))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).strokeBorder(Theme.cardStroke))
+        .contentShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
     }
 
     // MARK: helpers
@@ -566,7 +579,8 @@ struct CarHeroCard: View {
     }
 
     private func caption(_ v: GasVehicle) -> String {
-        let mine = fills.filter { $0.vehicleID == v.id }
+        // The same split as the gas log and the Stats fuel card (fill-ups without a vehicle belong to the first one).
+        let mine = GasMath.fills(for: v.id, all: fills, vehicles: vehicles)
         guard let last = mine.first else { return String(localized: "NO FILL-UPS YET") }
         let n = mine.count
         let when = last.date.formatted(.dateTime.month(.abbreviated).day()).uppercased()
@@ -617,7 +631,7 @@ private struct TireSmoke: View {
                         let y = s.y * h - age * h * 0.55 * s.scale - drift * 10
                         let r = (14 + age * 70) * s.scale
                         let a = (1 - age) * (1 - age) * 0.32
-                        let tint = k.isMultiple(of: 3) ? Color(red: 1, green: 0.55, blue: 0.6) : Color.white
+                        let tint = k.isMultiple(of: 3) ? Color(red: 1, green: 0.32, blue: 0.30) : Color.white
                         ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r * 0.7, width: r * 2, height: r * 1.4)),
                                  with: .radialGradient(Gradient(colors: [tint.opacity(a), .clear]),
                                                        center: CGPoint(x: x, y: y), startRadius: 0, endRadius: r))

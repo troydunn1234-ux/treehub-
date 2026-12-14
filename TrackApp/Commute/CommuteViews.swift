@@ -271,25 +271,29 @@ struct CommuteCard: View {
                     stat("\(s.thisWeek)", String(localized: "This week"))
                     stat(s.avgSeconds.map(NavFormat.duration) ?? String(localized: "No time"), String(localized: "Typical"))
                     stat(s.bestSeconds.map(NavFormat.duration) ?? String(localized: "No time"), String(localized: "Best"))
-                    stat(s.avgMeters.map(Format.distance) ?? "0", String(localized: "Each way"))
+                    stat(s.avgMeters.map(Format.distance) ?? "—", String(localized: "Each way"))
                     if let fuel = fuelPerTrip(s) {
-                        stat("~" + fuel.formatted(.currency(code: GasFormat.currency)), String(localized: "Gas per trip"))
+                        stat("~" + fuel.formatted(.currency(code: GasFormat.currency)), String(localized: "Gas per drive"))
                     }
                 }
                 if economy == nil {
-                    Label("Log two fill-ups to see what each trip costs in gas.", systemImage: "fuelpump")
+                    Label("Log two full fill-ups to see what each drive costs in gas.", systemImage: "fuelpump")
                         .font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
                         .fixedSize(horizontal: false, vertical: true)
                 } else if let week = weekFuel(s), week > 0 {
-                    Text("About \(week.formatted(.currency(code: GasFormat.currency))) in gas this week · \(s.count) trips in all")
+                    Text("About \(week.formatted(.currency(code: GasFormat.currency))) in gas this week · \(Self.drivesInAll(s.count))")
                         .font(Theme.rounded(12, .semibold)).foregroundStyle(Theme.textDim)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
-                    Text("\(s.count) trips in all").font(Theme.rounded(12, .semibold)).foregroundStyle(Theme.textDim)
+                    Text(Self.drivesInAll(s.count)).font(Theme.rounded(12, .semibold)).foregroundStyle(Theme.textDim)
                 }
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private static func drivesInAll(_ n: Int) -> String {
+        n == 1 ? String(localized: "1 drive in all") : String(localized: "\(n) drives in all")
     }
 
     private func fuelPerTrip(_ s: CommuteMath.Stats) -> Double? {
@@ -344,7 +348,7 @@ struct CommuteDetailView: View {
                     GlassCard {
                         VStack(alignment: .leading, spacing: 8) {
                             Image(systemName: "pin.slash").font(.system(size: 28, weight: .semibold)).foregroundStyle(Theme.glow)
-                            Text("No trips on this route").font(Theme.rounded(17, .heavy)).foregroundStyle(.white)
+                            Text("No drives on this route").font(Theme.rounded(17, .heavy)).foregroundStyle(.white)
                             Text("A pin may have moved. Trips that start and end at your pins show up here.")
                                 .font(Theme.rounded(13, .medium)).foregroundStyle(Theme.textDim)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -366,15 +370,15 @@ struct CommuteDetailView: View {
         return VStack(alignment: .leading, spacing: 6) {
             Text("\(from.label) → \(to.label)").font(Theme.rounded(13, .heavy)).foregroundStyle(Theme.glow)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(s.avgSeconds.map(NavFormat.duration) ?? "No trips yet")
+            Text(s.avgSeconds.map(NavFormat.duration) ?? "No drives yet")
                 .font(Theme.rounded(20, .black)).monospacedDigit().foregroundStyle(.white)
-            Text(s.bestSeconds.map { String(localized: "Best \(NavFormat.duration($0)) · \(s.count) trips") } ?? "")
+            Text(s.bestSeconds.map { (s.count == 1 ? String(localized: "Best \(NavFormat.duration($0)) · 1 drive") : String(localized: "Best \(NavFormat.duration($0)) · \(s.count) drives")) } ?? "")
                 .font(Theme.rounded(11, .semibold)).foregroundStyle(Theme.textDim)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(Color.white.opacity(0.055), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Color.white.opacity(0.055), in: RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }

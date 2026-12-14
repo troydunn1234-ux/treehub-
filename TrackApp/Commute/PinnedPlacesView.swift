@@ -109,7 +109,7 @@ struct PinnedPlacesView: View {
                 presenting: choosingSource) { target in
                 Button("Where I am now") { useCurrentLocation(target) }
                 Button("Search an address") { searching = target }
-                Button("Start or end of a past trip") { pickingTrip = target }
+                Button("Start or end of a past drive") { pickingTrip = target }
                 Button("Cancel", role: .cancel) {}
             }
             .sheet(item: $searching) { target in
@@ -199,7 +199,7 @@ struct PinnedPlacesView: View {
             Menu {
                 Button { useCurrentLocation(target) } label: { Label("Where I am now", systemImage: "location.fill") }
                 Button { searching = target } label: { Label("Search an address", systemImage: "magnifyingglass") }
-                Button { pickingTrip = target } label: { Label("From a past trip", systemImage: "point.topleft.down.to.point.bottomright.curvepath") }
+                Button { pickingTrip = target } label: { Label("From a past drive", systemImage: "point.topleft.down.to.point.bottomright.curvepath") }
                 if case .custom(_, let old?) = target {
                     Divider()
                     Button { newName = old.name; renaming = old } label: { Label("Rename", systemImage: "pencil") }
@@ -281,7 +281,7 @@ struct PinSuggestionRow: View {
                         Text(compact ? String(localized: "Pin a place you keep driving to?") : (spot.name.isEmpty ? String(localized: "A spot you stop at") : spot.name))
                             .font(Theme.rounded(15, .bold)).foregroundStyle(.white)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text(compact && !spot.name.isEmpty ? String(localized: "\(spot.name) · \(spot.count) trips") : String(localized: "\(spot.count) trips start or end here"))
+                        Text(compact && !spot.name.isEmpty ? String(localized: "\(spot.name) · \(spot.count) drives") : String(localized: "\(spot.count) drives start or end here"))
                             .font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -351,7 +351,7 @@ struct PinSearchView: View {
                         .focused($typing).autocorrectionDisabled().submitLabel(.search)
                 }
                 .padding(.horizontal, 16).frame(height: 52)
-                .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous))
                 ScrollView {
                     LazyVStack(spacing: 8) {
                         ForEach(search.results, id: \.self) { c in
@@ -369,7 +369,7 @@ struct PinSearchView: View {
                                     Spacer()
                                 }
                                 .padding(.horizontal, 14).padding(.vertical, 12)
-                                .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous))
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -416,7 +416,7 @@ struct PinFromTripView: View {
                         GlassCard {
                             VStack(alignment: .leading, spacing: 8) {
                                 Image(systemName: "map").font(.system(size: 28, weight: .semibold)).foregroundStyle(Theme.glow)
-                                Text("No trips yet").font(Theme.rounded(17, .heavy)).foregroundStyle(.white)
+                                Text("No drives yet").font(Theme.rounded(17, .heavy)).foregroundStyle(.white)
                                 Text("Record a drive and you can pin where it started or ended.")
                                     .font(Theme.rounded(13, .medium)).foregroundStyle(Theme.textDim)
                             }

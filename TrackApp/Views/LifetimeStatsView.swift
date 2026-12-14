@@ -2,13 +2,11 @@ import SwiftUI
 import SwiftData
 
 /// Every drive you've ever recorded: totals, records, best month, streaks, this year against last year,
-/// and fun distance milestones. Opened from Stats. (Walks / rides from before Roamr went drive-only are
-/// left out of these totals and noted at the bottom; their data isn't touched.)
+/// and fun distance milestones. Opened from Stats. Drives only.
 @MainActor
 struct LifetimeStatsView: View {
-    @Query(sort: \Activity.start, order: .reverse) private var allTrips: [Activity]
-    private var activities: [Activity] { allTrips.filter { $0.kind == .drive } }
-    private var olderTrips: [Activity] { allTrips.filter { $0.kind != .drive } }
+    @Query(filter: #Predicate<Activity> { $0.kindRaw == "drive" }, sort: \Activity.start, order: .reverse)
+    private var activities: [Activity]
     /// Re-renders when the unit setting changes.
     @AppStorage("useMetric") private var useMetric = false
 
@@ -34,15 +32,19 @@ struct LifetimeStatsView: View {
         Milestone(name: "To the Moon", symbol: "moon.stars.fill", meters: 384_400_000),
     ]
 
-    private static func seconds(_ a: Activity) -> Double { a.movingSec > 0 ? a.movingSec : a.elapsedSec }
+    /// Drive time is each trip's total time (what its page, History and Stats show); average speed uses the
+    /// time actually moving, like Stats.
+    private static func seconds(_ a: Activity) -> Double { a.elapsedSec }
+    private static func moving(_ a: Activity) -> Double { a.movingSec > 0 ? a.movingSec : a.elapsedSec }
 
     private var totalDistance: Double { activities.reduce(0) { $0 + $1.distanceM } }
     private var totalSeconds: Double { activities.reduce(0) { $0 + Self.seconds($1) } }
-    private var avgSpeed: Double { totalSeconds > 0 ? totalDistance / totalSeconds : 0 }
+    private var totalMoving: Double { activities.reduce(0) { $0 + Self.moving($1) } }
+    private var avgSpeed: Double { totalMoving > 0 ? totalDistance / totalMoving : 0 }
 
-    private var fastest: Activity? { activities.filter { $0.maxSpeed > 0 && $0.maxSpeed < 95 }.max { $0.maxSpeed < $1.maxSpeed } }
-    private var longest: Activity? { activities.max { $0.distanceM < $1.distanceM } }
-    private var longestTime: Activity? { activities.max { Self.seconds($0) < Self.seconds($1) } }
+    private var fastest: Activity? { activities.filter { $0.trustedTopSpeed != nil }.max { $0.maxSpeed < $1.maxSpeed } }
+    private var longest: Activity? { activities.filter { $0.distanceM > 0 }.max { $0.distanceM < $1.distanceM } }
+    private var longestTime: Activity? { activities.filter { $0.elapsedSec > 0 }.max { $0.elapsedSec < $1.elapsedSec } }
 
     /// Month with the most distance: (month start, distance, trips).
     private var bestMonth: (month: Date, distance: Double, trips: Int)? {
@@ -117,7 +119,7 @@ struct LifetimeStatsView: View {
 
     private static let monthFormatter: DateFormatter = {
         let f = DateFormatter()
-        f.dateFormat = "LLLL yyyy"
+        f.setLocalizedDateFormatFromTemplate("MMMMyyyy")
         return f
     }()
 
@@ -138,14 +140,6 @@ struct LifetimeStatsView: View {
                                    list: Self.distanceMilestones, total: totalDistance, format: Self.bigDistance)
                         .cardAppear()
                 }
-                if !olderTrips.isEmpty {
-                    Label("Not counted: \(olderTrips.count) older \(olderTrips.count == 1 ? "walk or ride" : "walks & rides") from before Roamr went drive-only. They're still in History.",
-                          systemImage: "archivebox")
-                        .font(Theme.rounded(12, .medium))
-                        .foregroundStyle(Theme.textDim)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 4)
-                }
             }
             .padding(.horizontal, Theme.pad)
             .padding(.top, 8)
@@ -153,7 +147,7 @@ struct LifetimeStatsView: View {
         }
         .scrollIndicators(.hidden)
         .forestScreen()
-        .navigationTitle("Lifetime")
+        .navigationTitle("All time")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
     }
@@ -176,7 +170,7 @@ struct LifetimeStatsView: View {
     private var heroCard: some View {
         GlassCard(padding: 18) {
             VStack(alignment: .leading, spacing: 14) {
-                SectionHeader(title: "Lifetime", symbol: "infinity")
+                SectionHeader(title: "Driven in total", symbol: "infinity")
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(Units.metric ? (totalDistance / 1000).formatted(.number.precision(.fractionLength(1)))
                                       : (totalDistance / 1609.344).formatted(.number.precision(.fractionLength(1))))
@@ -255,6 +249,7 @@ struct LifetimeStatsView: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 1) {
                     Text(a.displayTitle).font(Theme.rounded(13, .bold)).foregroundStyle(.white).lineLimit(1)
+                        .multilineTextAlignment(.trailing)
                     Text(Format.day(a.start)).font(Theme.rounded(11, .semibold)).foregroundStyle(Theme.textDim)
                 }
                 Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.textDim)

@@ -4,8 +4,8 @@ import Charts
 
 @MainActor
 struct StatsView: View {
-    /// Roamr is a drive logbook: stats are about drives (older walks / rides stay in History, untouched). Picked out
-    /// by the store, not re-filtered from every trip each of the dozen times a redraw asks for them.
+    /// Roamr is a drive logbook: stats are about drives only. Picked out by the store, not re-filtered from every
+    /// trip each of the dozen times a redraw asks for them.
     @Query(filter: #Predicate<Activity> { $0.kindRaw == "drive" }, sort: \Activity.start, order: .reverse)
     private var activities: [Activity]
     /// Re-renders the screen when the unit setting changes.
@@ -16,23 +16,33 @@ struct StatsView: View {
 
     private static let spring = Animation.spring(response: 0.42, dampingFraction: 0.82)
 
+    /// Calendar periods, the same "this week" as the Track screen, History and Commutes (not a rolling 7 days).
     private enum Period: String, CaseIterable, Identifiable {
         case week = "Week", month = "Month", year = "Year", all = "All"
         var id: String { rawValue }
-        var days: Int? {
+        var component: Calendar.Component? {
             switch self {
-            case .week: return 7
-            case .month: return 30
-            case .year: return 365
+            case .week: return .weekOfYear
+            case .month: return .month
+            case .year: return .year
             case .all: return nil
             }
         }
         var caption: String {
             switch self {
-            case .week: return "Last 7 days"
-            case .month: return "Last 30 days"
-            case .year: return "Last 12 months"
+            case .week: return "This week"
+            case .month: return "This month"
+            case .year: return "This year"
             case .all: return "All time"
+            }
+        }
+        /// Where the delta chip compares to: the previous period up to the same point.
+        var previousCaption: String {
+            switch self {
+            case .week: return "last week"
+            case .month: return "last month"
+            case .year: return "last year"
+            case .all: return ""
             }
         }
     }
@@ -67,10 +77,15 @@ struct StatsView: View {
 
     // MARK: Data
 
+    /// Start of the selected calendar period (nil for All).
+    private var periodStart: Date? {
+        guard let c = period.component else { return nil }
+        return Calendar.current.dateInterval(of: c, for: Date())?.start
+    }
+
     private var periodActivities: [Activity] {
-        guard let days = period.days else { return activities }
-        let cutoff: Date = Date().addingTimeInterval(-Double(days) * 86_400)
-        return activities.filter { $0.start >= cutoff }
+        guard let start = periodStart else { return activities }
+        return activities.filter { $0.start >= start }
     }
 
     private var totals: Totals {
@@ -78,18 +93,26 @@ struct StatsView: View {
         let distance: Double = list.reduce(0.0) { $0 + $1.distanceM }
         let time: Double = list.reduce(0.0) { $0 + $1.elapsedSec }
         let moving: Double = list.reduce(0.0) { $0 + Self.movingSeconds($1) }
-        let top: Double = list.map(\.maxSpeed).filter { $0 > 0 && $0.isFinite }.max() ?? 0
+        let top: Double = list.compactMap(\.trustedTopSpeed).max() ?? 0
         return Totals(distance: distance, time: time, count: list.count, moving: moving, top: top)
     }
 
-    /// Distance in the equally long period just before this one (nil for "All").
+    /// Distance in the previous period up to the same point (Monday to now vs last Monday to the same time last
+    /// week), so a week that has only just started isn't shown as way down. nil for "All".
     private var previousDistance: Double? {
-        guard let days = period.days else { return nil }
-        let span: Double = Double(days) * 86_400
-        let end: Date = Date().addingTimeInterval(-span)
-        let start: Date = end.addingTimeInterval(-span)
-        let items: [Activity] = activities.filter { $0.start >= start && $0.start < end }
+        guard let c = period.component, let start = periodStart,
+              let prevStart = Calendar.current.date(byAdding: c, value: -1, to: start) else { return nil }
+        let prevEnd = min(start, prevStart.addingTimeInterval(Date().timeIntervalSince(start)))
+        let items: [Activity] = activities.filter { $0.start >= prevStart && $0.start < prevEnd }
         return items.reduce(0.0) { $0 + $1.distanceM }
+    }
+
+    /// Days in the selected period so far, today included (nil for All).
+    private var daysSoFar: Int? {
+        guard let start = periodStart else { return nil }
+        let cal = Calendar.current
+        let n = cal.dateComponents([.day], from: cal.startOfDay(for: start), to: cal.startOfDay(for: Date())).day ?? 0
+        return max(1, n + 1)
     }
 
     private static func userUnits(_ meters: Double) -> Double {
@@ -119,15 +142,16 @@ struct StatsView: View {
             if let a { out.append(Record(label: label, symbol: symbol, tint: tint, value: value(a), activity: a)) }
         }
         let longest: Activity? = activities.filter { $0.distanceM > 0 }.max { $0.distanceM < $1.distanceM }
-        let longestTime: Activity? = activities.filter { Self.movingSeconds($0) > 0 }.max { Self.movingSeconds($0) < Self.movingSeconds($1) }
-        let top: Activity? = activities.filter { $0.maxSpeed > 0 && $0.maxSpeed.isFinite }.max { $0.maxSpeed < $1.maxSpeed }
+        // Drive time is the trip's total time, the same number its page and History show.
+        let longestTime: Activity? = activities.filter { $0.elapsedSec > 0 }.max { $0.elapsedSec < $1.elapsedSec }
+        let top: Activity? = activities.filter { $0.trustedTopSpeed != nil }.max { $0.maxSpeed < $1.maxSpeed }
         // Best average speed over a real drive (at least 5 mi / 8 km), so a quick hop on the freeway doesn't win.
         let quickest: Activity? = activities
             .filter { $0.distanceM >= 8_000 && Self.movingSeconds($0) > 0 }
             .max { $0.distanceM / Self.movingSeconds($0) < $1.distanceM / Self.movingSeconds($1) }
 
         add("Longest drive", "car.fill", Theme.gold, longest) { Format.distance($0.distanceM) }
-        add("Longest drive time", "clock.fill", Theme.sky, longestTime) { Format.duration(Self.movingSeconds($0)) }
+        add("Longest drive time", "clock.fill", Theme.sky, longestTime) { Format.duration($0.elapsedSec) }
         add("Top speed", "gauge.with.dots.needle.67percent", Theme.leaf, top) { Format.speed($0.maxSpeed) }
         add("Best average speed", "speedometer", Theme.glow, quickest) { Format.speed($0.distanceM / Self.movingSeconds($0)) }
         return out
@@ -157,14 +181,13 @@ struct StatsView: View {
                                 .transition(.opacity.combined(with: .scale(scale: 0.97)))
                         } else {
                             heroCard.cardAppear()
-                            insightsCard.cardAppear()
-                                .transition(.opacity)
                             drivingCard.cardAppear()
                         }
+                        chartCard.cardAppear()
                         // Fuel and vehicles: per-vehicle MPG and this month's spend (the gas log, one tap away).
                         FuelSummaryCard().cardAppear()
-                        chartCard.cardAppear()
                         recordsSection
+                        monthlyRow
                     }
                 }
                 .padding(.horizontal, Theme.pad)
@@ -180,8 +203,12 @@ struct StatsView: View {
             }
             .navigationDestination(for: String.self) { route in
                 if route == "lifetime" { LifetimeStatsView() }
+                else if route == "monthly" { MonthlyStatsView() }
             }
-            .onAppear { if TrackDemo.open == "lifetime", path.isEmpty { path.append("lifetime") } }
+            .onAppear {
+                guard path.isEmpty, let open = TrackDemo.open, ["lifetime", "monthly"].contains(open) else { return }
+                path.append(open)
+            }
         }
     }
 
@@ -337,7 +364,7 @@ struct StatsView: View {
             .padding(.vertical, 5)
             .background(tint.opacity(0.14), in: Capsule())
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(up ? "Up" : "Down") \(Int(abs(pct).rounded())) percent from the previous period")
+            .accessibilityLabel("\(up ? "Up" : "Down") \(Int(abs(pct).rounded())) percent from the same point \(period.previousCaption)")
             .transition(.opacity.combined(with: .scale(scale: 0.9)))
         }
     }
@@ -383,116 +410,17 @@ struct StatsView: View {
         .accessibilityElement(children: .combine)
     }
 
-    // MARK: Insights
+    // MARK: Busiest day
 
-    private struct Insight: Identifiable {
-        let symbol: String
-        let tint: Color
-        let title: String
-        let detail: String
-        var activityID: UUID? = nil
-        var id: String { title }
-    }
-
-    /// A few plain-language takeaways for the selected period (only the ones the data supports).
-    private var insights: [Insight] {
+    /// "Mondays are your big day" once there's enough to tell (4+ drives, the day has 2+ of them).
+    private var busiestDay: String? {
         let list = periodActivities
-        guard !list.isEmpty else { return [] }
+        guard list.count >= 4 else { return nil }
         let cal = Calendar.current
-        var out: [Insight] = []
-
-        // Your usual drive.
-        if list.count >= 2 {
-            let avgDistance: Double = list.reduce(0.0) { $0 + $1.distanceM } / Double(list.count)
-            let avgTime: Double = list.reduce(0.0) { $0 + $1.elapsedSec } / Double(list.count)
-            if avgDistance > 0 {
-                out.append(Insight(symbol: "car.fill", tint: Theme.gold, title: "Your usual drive",
-                                   detail: "\(Format.distance(avgDistance)) in \(Format.duration(avgTime)), over \(list.count) drives"))
-            }
-        }
-
-        // How many days you drove.
-        let days = Set(list.map { cal.startOfDay(for: $0.start) }).count
-        if let span = period.days {
-            out.append(Insight(symbol: "calendar", tint: Theme.sky,
-                               title: "Drove on \(days) of \(span) days",
-                               detail: "\(Format.distance(list.reduce(0.0) { $0 + $1.distanceM } / Double(max(days, 1)))) on a typical driving day"))
-        } else {
-            out.append(Insight(symbol: "calendar", tint: Theme.sky, title: "\(days) driving \(days == 1 ? "day" : "days")",
-                               detail: "Days with at least one drive, all time"))
-        }
-
-        // Busiest weekday, once there's enough to tell.
-        if list.count >= 4 {
-            let counts = Dictionary(grouping: list, by: { cal.component(.weekday, from: $0.start) }).mapValues(\.count)
-            if let best = counts.max(by: { $0.value < $1.value }), best.value >= 2 {
-                let name = cal.weekdaySymbols[(best.key - 1 + 7) % 7]
-                out.append(Insight(symbol: "sun.max.fill", tint: Theme.gold, title: "\(name)s are your big day",
-                                   detail: "\(best.value) of \(list.count) drives started on a \(name)"))
-            }
-        }
-
-        // The longest one in this period, one tap away.
-        if let longest = list.filter({ $0.distanceM > 0 }).max(by: { $0.distanceM < $1.distanceM }) {
-            out.append(Insight(symbol: "trophy.fill", tint: Theme.leaf, title: "Longest: \(Format.distance(longest.distanceM))",
-                               detail: "\(longest.displayTitle) · \(Format.day(longest.start))", activityID: longest.id))
-        }
-        return Array(out.prefix(4))
-    }
-
-    private var insightsCard: some View {
-        let list = insights
-        return GlassCard(padding: 6) {
-            VStack(alignment: .leading, spacing: 0) {
-                SectionHeader(title: "Insights", symbol: "sparkles")
-                    .padding(.horizontal, 12).padding(.top, 10).padding(.bottom, 4)
-                ForEach(list) { (i: Insight) in
-                    if i.id != list.first?.id {
-                        Rectangle().fill(Color.white.opacity(0.08)).frame(height: 1)
-                            .padding(.leading, 64).padding(.trailing, 12)
-                    }
-                    if let id = i.activityID {
-                        NavigationLink(value: id) { insightRow(i, chevron: true) }
-                            .pressable()
-                            .accessibilityHint("Opens that trip")
-                    } else {
-                        insightRow(i, chevron: false)
-                    }
-                }
-            }
-        }
-    }
-
-    private func insightRow(_ i: Insight, chevron: Bool) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: i.symbol)
-                .font(.system(size: 15, weight: .bold))
-                .foregroundStyle(i.tint)
-                .frame(width: 38, height: 38)
-                .background(i.tint.opacity(0.16), in: Circle())
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(i.title)
-                    .font(Theme.rounded(15, .bold))
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(i.detail)
-                    .font(Theme.rounded(12, .medium))
-                    .foregroundStyle(Theme.textDim)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 8)
-            if chevron {
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(Theme.textDim)
-                    .accessibilityHidden(true)
-            }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 11)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
+        let counts = Dictionary(grouping: list, by: { cal.component(.weekday, from: $0.start) }).mapValues(\.count)
+        guard let best = counts.max(by: { $0.value == $1.value ? $0.key > $1.key : $0.value < $1.value }), best.value >= 2 else { return nil }
+        let name = cal.weekdaySymbols[(best.key - 1 + 7) % 7]
+        return "\(name)s are your big day · \(best.value) of \(list.count) drives"
     }
 
     /// Nothing in the chosen period (but there are older trips): say so, and offer a way forward.
@@ -505,11 +433,11 @@ struct StatsView: View {
                     .frame(width: 64, height: 64)
                     .background(Theme.glow.opacity(0.12), in: Circle())
                     .accessibilityHidden(true)
-                Text("Nothing in the \(period.caption.lowercased())")
+                Text("No drives \(period.caption.lowercased())")
                     .font(Theme.rounded(17, .bold))
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
-                Text("Your older drives are under All. Drive somewhere and this fills up.")
+                Text("Earlier drives are under All. Drive somewhere and this fills up.")
                     .font(Theme.rounded(13, .medium))
                     .foregroundStyle(Theme.textDim)
                     .multilineTextAlignment(.center)
@@ -538,18 +466,28 @@ struct StatsView: View {
 
     // MARK: Driving
 
-    /// Speed and length for the period: average speed, top speed, a typical drive and the longest one.
+    /// Speed and length for the period: top speed, a typical drive, the longest one and how many days you drove.
+    /// (Average speed, drive time and the drive count are in the card above.)
     private var drivingCard: some View {
         let t = totals
-        let longest: Activity? = periodActivities.filter { $0.distanceM > 0 }.max { $0.distanceM < $1.distanceM }
+        let list = periodActivities
+        let longest: Activity? = list.filter { $0.distanceM > 0 }.max { $0.distanceM < $1.distanceM }
+        let days = Set(list.map { Calendar.current.startOfDay(for: $0.start) }).count
+        let daysText = daysSoFar.map { "\(days) of \($0)" } ?? "\(days)"
         return GlassCard {
             VStack(alignment: .leading, spacing: 14) {
                 SectionHeader(title: "Driving", symbol: "car.fill")
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], alignment: .leading, spacing: 14) {
-                    drivingTile(t.avgSpeed > 0 ? Format.speed(t.avgSpeed) : "—", "Avg speed", "speedometer", Theme.gold)
                     drivingTile(t.top > 0 ? Format.speed(t.top) : "—", "Top speed", "gauge.with.dots.needle.67percent", Theme.leaf)
                     drivingTile(t.avgDrive > 0 ? Format.distance(t.avgDrive) : "—", "Avg drive", "point.topleft.down.to.point.bottomright.curvepath", Theme.sky)
-                    drivingTile(longest.map { Format.distance($0.distanceM) } ?? "—", "Longest", "trophy.fill", Theme.glow)
+                    drivingTile(longest.map { Format.distance($0.distanceM) } ?? "—", "Longest", "trophy.fill", Theme.gold)
+                    drivingTile(daysText, days == 1 && daysSoFar == nil ? "Driving day" : "Driving days", "calendar", Theme.glow)
+                }
+                if let busy = busiestDay {
+                    Label(busy, systemImage: "sun.max.fill")
+                        .font(Theme.rounded(12, .semibold))
+                        .foregroundStyle(Theme.textDim)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
@@ -588,7 +526,7 @@ struct StatsView: View {
         return GlassCard {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .firstTextBaseline) {
-                    SectionHeader(title: "Driven, last 8 weeks", symbol: "chart.bar.fill")
+                    SectionHeader(title: "Last 8 weeks", symbol: "chart.bar.fill")
                     Text(Format.distanceUnit)
                         .font(Theme.rounded(12, .bold))
                         .foregroundStyle(Theme.textDim)
@@ -670,6 +608,40 @@ struct StatsView: View {
         }
     }
 
+    /// Month-by-month totals (Roamr Pro), one tap from Stats.
+    private var monthlyRow: some View {
+        NavigationLink(value: "monthly") {
+            HStack(spacing: 14) {
+                Image(systemName: "calendar")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Theme.glow)
+                    .frame(width: 38, height: 38)
+                    .background(Theme.glow.opacity(0.16), in: Circle())
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Month by month")
+                        .font(Theme.rounded(15, .bold))
+                        .foregroundStyle(.white)
+                    Text("Miles, drive time and the longest drive of each month")
+                        .font(Theme.rounded(12, .medium))
+                        .foregroundStyle(Theme.textDim)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Theme.textDim)
+                    .accessibilityHidden(true)
+            }
+            .padding(14)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).strokeBorder(Theme.cardStroke))
+            .contentShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        }
+        .pressable()
+        .cardAppear()
+    }
+
     private func recordRow(_ r: Record) -> some View {
         NavigationLink(value: r.activity.id) {
             HStack(spacing: 14) {
@@ -682,7 +654,7 @@ struct StatsView: View {
                     Text(r.label)
                         .font(Theme.rounded(15, .bold))
                         .foregroundStyle(.white)
-                        .lineLimit(1)
+                        .lineLimit(2)
                     Text(Format.day(r.activity.start))
                         .font(Theme.rounded(12, .medium))
                         .foregroundStyle(Theme.textDim)
@@ -736,4 +708,10 @@ struct StatsView: View {
         }
         .padding(.top, 12)
     }
+}
+
+extension Activity {
+    /// Top speed when it's believable: 0, NaN and GPS spikes over ~210 mph don't count. Stats and Lifetime both
+    /// use this, so a record shows the same number everywhere.
+    var trustedTopSpeed: Double? { maxSpeed > 0 && maxSpeed.isFinite && maxSpeed < 95 ? maxSpeed : nil }
 }

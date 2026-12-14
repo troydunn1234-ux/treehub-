@@ -9,8 +9,6 @@ struct HistoryView: View {
     /// Re-renders the list when the unit setting changes.
     @AppStorage("useMetric") private var useMetric = false
 
-    /// Roamr is drive-only now; walks / rides / hikes / runs recorded before stay here, folded away at the bottom.
-    @State private var showOlder = false
     @State private var path = NavigationPath()
     /// Go together trips you took part in (kept on this phone).
     @ObservedObject private var groupLog = GroupHistory.shared
@@ -84,13 +82,8 @@ struct HistoryView: View {
         return m >= 60 ? String(format: "%dh %02dm", m / 60, m % 60) : "\(m)m"
     }
 
-    private static let spring = Animation.spring(response: 0.38, dampingFraction: 0.82)
-
     /// Every drive, newest first.
     private var drives: [Activity] { activities.filter { $0.kind == .drive } }
-
-    /// Walks, rides, hikes and runs from before Roamr went drive-only: kept exactly as they were.
-    private var olderTrips: [Activity] { activities.filter { $0.kind != .drive } }
 
     private var groups: [WeekGroup] {
         let cal = Calendar.current
@@ -109,6 +102,7 @@ struct HistoryView: View {
     private var subtitle: String {
         let list = drives
         let total: Double = list.reduce(0.0) { $0 + $1.distanceM }
+        guard !list.isEmpty else { return String(localized: "Every drive, on a map") }
         let noun = list.count == 1 ? "drive" : "drives"
         return "\(list.count) \(noun) · \(Format.distance(total)) driven"
     }
@@ -120,9 +114,6 @@ struct HistoryView: View {
                 VStack(alignment: .leading, spacing: Theme.gap) {
                     header
                         .padding(.horizontal, Theme.pad)
-
-                    // The fuel log for these drives, one tap away.
-                    fuelRow.padding(.horizontal, Theme.pad)
 
                     CommuteSection(activities: activities).padding(.horizontal, Theme.pad)
 
@@ -142,14 +133,9 @@ struct HistoryView: View {
                         }
                         .padding(.horizontal, Theme.pad)
                     }
-
-                    if !olderTrips.isEmpty {
-                        olderSection.padding(.horizontal, Theme.pad)
-                    }
                 }
                 .padding(.top, 8)
                 .padding(.bottom, 130)
-                .animation(Self.spring, value: showOlder)
             }
             .scrollIndicators(.hidden)
             .forestScreen()
@@ -158,8 +144,7 @@ struct HistoryView: View {
                 if let a = activities.first(where: { $0.id == id }) { ActivityDetailView(activity: a) }
             }
             .navigationDestination(for: String.self) { route in
-                if route == "monthly" { MonthlyStatsView() }
-                else if route.hasPrefix("commute:") { CommuteDetailView(routeID: String(route.dropFirst("commute:".count))) }
+                if route.hasPrefix("commute:") { CommuteDetailView(routeID: String(route.dropFirst("commute:".count))) }
             }
             .alert(Text("Name this place"), isPresented: Binding(get: { namingPin != nil }, set: { if !$0 { namingPin = nil } })) {
                 TextField(String(localized: "Her place"), text: $pinName)
@@ -172,8 +157,8 @@ struct HistoryView: View {
             .sensoryFeedback(.success, trigger: pinned)
             .onAppear { openPendingActivity(justAppeared: true) }
             .task {
-                // -demo -open monthly / activity / recap (simulator QA), once the demo trips are in.
-                guard let open = TrackDemo.open, ["monthly", "activity", "recap"].contains(open) else { return }
+                // -demo -open activity / recap (simulator QA), once the demo trips are in.
+                guard let open = TrackDemo.open, ["activity", "recap"].contains(open) else { return }
                 try? await Task.sleep(for: .seconds(1))
                 guard path.isEmpty else { return }
                 // "-openDrive" picks the first drive, so QA can see the speed-colored route.
@@ -181,8 +166,7 @@ struct HistoryView: View {
                 // Shown straight away (no push animation), the same way a trip link opens it.
                 var t = Transaction()
                 t.disablesAnimations = true
-                if open == "monthly" { withTransaction(t) { path.append("monthly") } }
-                else if let a = wantsDrive ? (activities.first { $0.kind == .drive } ?? activities.first) : activities.first {
+                if let a = wantsDrive ? (activities.first { $0.kind == .drive } ?? activities.first) : activities.first {
                     withTransaction(t) { path.append(a.id) }
                 }
             }
@@ -223,63 +207,17 @@ struct HistoryView: View {
     // MARK: Header
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("History")
-                    .font(Theme.title(34))
-                    .foregroundStyle(.white)
-                Text(subtitle)
-                    .font(Theme.rounded(14, .semibold))
-                    .foregroundStyle(Theme.textDim)
-                    .contentTransition(.numericText())
-            }
-            Spacer(minLength: 8)
-            NavigationLink(value: "monthly") {
-                HStack(spacing: 6) {
-                    Image(systemName: "calendar")
-                        .font(.system(size: 12, weight: .bold))
-                    Text("Monthly")
-                        .font(Theme.rounded(13, .bold))
-                }
-                .foregroundStyle(Theme.glow)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(Theme.glow.opacity(0.14), in: Capsule())
-                // The pill stays small; the tap area is a full 44 pt.
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Monthly driving stats")
+        VStack(alignment: .leading, spacing: 4) {
+            Text("History")
+                .font(Theme.title(34))
+                .foregroundStyle(.white)
+                .accessibilityAddTraits(.isHeader)
+            Text(subtitle)
+                .font(Theme.rounded(14, .semibold))
+                .foregroundStyle(Theme.textDim)
+                .contentTransition(.numericText())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var fuelRow: some View {
-        Button { GasLogRequest.open() } label: {
-            HStack(spacing: 10) {
-                Image(systemName: "fuelpump.fill")
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(Theme.forestDeep)
-                    .frame(width: 30, height: 30)
-                    .background(Theme.goldGradient, in: Circle())
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("Gas & MPG").font(Theme.rounded(15, .bold)).foregroundStyle(.white)
-                    Text("MPG per vehicle from these drives").font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
-                }
-                Spacer(minLength: 6)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Theme.textDim)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, 14).padding(.vertical, 10)
-            .frame(minHeight: 44)
-            .background(Theme.gold.opacity(0.1), in: RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous).strokeBorder(Theme.gold.opacity(0.3)))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint(Text("Opens the gas log"))
     }
 
     // MARK: Week sections
@@ -360,7 +298,7 @@ struct HistoryView: View {
                     .tracking(1.4)
                     .foregroundStyle(Theme.textDim)
                 Spacer()
-                Text("\(groupLog.trips.count) group \(groupLog.trips.count == 1 ? "trip" : "trips")")
+                Text("\(groupLog.trips.count) group \(groupLog.trips.count == 1 ? "drive" : "drives")")
                     .font(Theme.rounded(12, .bold))
                     .foregroundStyle(Theme.sky.opacity(0.9))
             }
@@ -431,67 +369,12 @@ struct HistoryView: View {
         .padding(14)
         .frame(width: min(togetherCardWidth, 320), height: togetherCardHeight, alignment: .topLeading)
         .background {
-            RoundedRectangle(cornerRadius: 22, style: .continuous).fill(.ultraThinMaterial).opacity(0.5)
-            RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Theme.sky.opacity(0.08))
+            RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(.ultraThinMaterial).opacity(0.5)
+            RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(Theme.sky.opacity(0.08))
         }
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Theme.sky.opacity(0.25)))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).strokeBorder(Theme.sky.opacity(0.25)))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Group \(g.kind.title.lowercased()) on \(Format.day(g.date)), \(g.withLabel)\(distance > 0 ? ", " + Format.distance(distance) : "")\(activity == nil ? ", recording not saved" : "")")
-    }
-
-    // MARK: Older walks & rides
-
-    /// Trips from before Roamr went drive-only, folded into one row at the bottom. Nothing about them changes.
-    private var olderSection: some View {
-        let list = olderTrips
-        return VStack(alignment: .leading, spacing: 10) {
-            Button {
-                withAnimation(Self.spring) { showOlder.toggle() }
-            } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: "archivebox.fill")
-                        .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(Theme.textDim)
-                        .frame(width: 30, height: 30)
-                        .background(Color.white.opacity(0.08), in: Circle())
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Older walks & rides (\(list.count))")
-                            .font(Theme.rounded(15, .bold)).foregroundStyle(.white)
-                        Text("Recorded before Roamr went drive-only · \(Format.distance(list.reduce(0.0) { $0 + $1.distanceM }))")
-                            .font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer(minLength: 6)
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 12, weight: .bold)).foregroundStyle(Theme.textDim)
-                        .rotationEffect(.degrees(showOlder ? 180 : 0))
-                        .accessibilityHidden(true)
-                }
-                .padding(.horizontal, 14).padding(.vertical, 10)
-                .frame(minHeight: 44)
-                .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous).strokeBorder(Color.white.opacity(0.1)))
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .sensoryFeedback(.selection, trigger: showOlder)
-            .accessibilityValue(Text(showOlder ? "Shown" : "Hidden"))
-            .accessibilityHint(Text(showOlder ? "Hides them" : "Shows them"))
-
-            if showOlder {
-                LazyVStack(alignment: .leading, spacing: 10) {
-                    ForEach(list) { (a: Activity) in
-                        NavigationLink(value: a.id) {
-                            HistoryTripRow(activity: a, together: groupLog.log(for: a.id)?.withLabel, showsDay: true)
-                        }
-                        .pressable()
-                    }
-                }
-                .transition(.opacity.combined(with: .move(edge: .top)))
-            }
-        }
-        .padding(.top, 14)
     }
 
     // MARK: Empty
@@ -509,7 +392,7 @@ struct HistoryView: View {
                     .font(Theme.rounded(20, .bold))
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
-                Text("Every drive lands here with its route on a night map. Turn on drive detect in Settings and Roamr catches drives as they start.")
+                Text("Every drive lands here with its route on a map. Turn on drive detect in Settings and Roamr catches drives as they start.")
                     .font(Theme.rounded(14, .medium))
                     .foregroundStyle(Theme.textDim)
                     .multilineTextAlignment(.center)
@@ -541,7 +424,7 @@ struct HistoryTripRow: View {
     let activity: Activity
     /// "with Alex, Sam" for a Go together trip.
     var together: String? = nil
-    /// Older walks and rides have no day header above them: show the day too.
+    /// Rows without a day header above them show the day too.
     var showsDay = false
     /// The route outline, decoded in the background (RouteThumbCache.load), never while the row is drawn.
     @State private var outline: [CLLocationCoordinate2D]?

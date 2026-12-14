@@ -203,7 +203,24 @@ struct SpeedCallout: View {
 
 // MARK: - Lane changes
 
-/// Little arrow on the map where you changed lanes; quick cuts glow hot pink.
+/// The quick-cut accent: Roamr's second neon (cyan, never pink); hot pink elsewhere.
+private var quickCutColor: Color {
+    #if TRACK_APP
+    return Theme.neonCyan
+    #else
+    return Color(red: 1, green: 0.2, blue: 0.55)
+    #endif
+}
+
+private var quickCutChipColor: Color {
+    #if TRACK_APP
+    return Theme.neonCyan
+    #else
+    return Color(red: 1, green: 0.3, blue: 0.6)
+    #endif
+}
+
+/// Little arrow on the map where you changed lanes; quick cuts glow in the accent color.
 struct LaneMarker: View {
     let change: LaneChange
     var body: some View {
@@ -211,9 +228,9 @@ struct LaneMarker: View {
             .font(.system(size: 10, weight: .black))
             .foregroundStyle(.white)
             .frame(width: 20, height: 20)
-            .background(Circle().fill(change.quick ? Color(red: 1, green: 0.2, blue: 0.55) : Color(white: 0.2).opacity(0.85)))
+            .background(Circle().fill(change.quick ? quickCutColor : Color(white: 0.2).opacity(0.85)))
             .overlay(Circle().stroke(.white.opacity(0.8), lineWidth: 1))
-            .shadow(color: change.quick ? Color(red: 1, green: 0.2, blue: 0.55) : .clear, radius: 6)
+            .shadow(color: change.quick ? quickCutColor : .clear, radius: 6)
             .accessibilityLabel(change.quick ? "Quick lane change" : "Lane change")
     }
 }
@@ -228,7 +245,7 @@ struct LaneChip: View {
             Text("\(lanes)").font(.system(size: 14, weight: .black, design: .rounded)).monospacedDigit()
             if cuts > 0 {
                 Text("·").opacity(0.5)
-                Image(systemName: "bolt.fill").font(.system(size: 10, weight: .black)).foregroundStyle(Color(red: 1, green: 0.3, blue: 0.6))
+                Image(systemName: "bolt.fill").font(.system(size: 10, weight: .black)).foregroundStyle(quickCutChipColor)
                 Text("\(cuts)").font(.system(size: 14, weight: .black, design: .rounded)).monospacedDigit()
             }
         }

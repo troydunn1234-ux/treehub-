@@ -52,7 +52,7 @@ struct FuelSummaryCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Track fuel for every vehicle")
                     .font(Theme.rounded(17, .heavy)).foregroundStyle(.white)
-                Text("Log a fill-up and Roamr works out MPG from the drives it mapped, plus what you spend on gas each month.")
+                Text("Log a fill-up and Roamr works out MPG from your drives, plus what you spend on gas each month.")
                     .font(Theme.rounded(13, .medium)).foregroundStyle(Theme.textDim)
                     .fixedSize(horizontal: false, vertical: true)
                 Button { GasLogRequest.open(adding: true) } label: {
@@ -109,7 +109,7 @@ struct FuelSummaryCard: View {
                 .background(Theme.goldGradient, in: Circle())
             VStack(alignment: .leading, spacing: 1) {
                 Text(r.name).font(Theme.rounded(15, .bold)).foregroundStyle(.white).lineLimit(2)
-                Text("\(r.fillCount) fill-ups").font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
+                Text(r.fillCount == 1 ? String(localized: "1 fill-up") : String(localized: "\(r.fillCount) fill-ups")).font(Theme.rounded(12, .medium)).foregroundStyle(Theme.textDim)
             }
         }
     }

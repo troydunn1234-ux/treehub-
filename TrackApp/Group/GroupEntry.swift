@@ -103,7 +103,7 @@ struct GoTogetherSheet: View {
                         .autocorrectionDisabled()
                         .submitLabel(.done)
                         .padding(12)
-                        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous))
                 }
 
                 if let invite = group.pendingInvite {
@@ -178,7 +178,7 @@ struct GoTogetherSheet: View {
                         if c != v { codeText = c }
                     }
                     .padding(.horizontal, 14).padding(.vertical, 10)
-                    .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous))
                 Button(action: join) {
                     Text("Join")
                         .font(Theme.rounded(16, .heavy))

@@ -41,6 +41,7 @@ struct ActivityDetailView: View {
         .forestScreen()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            #if !TRACK_APP
             if coords.count > 1, let gpxURL {
                 ToolbarItem(placement: .topBarTrailing) {
                     ShareLink(item: gpxURL, preview: SharePreview(activity.displayTitle, image: Image(systemName: activity.kind.symbol))) {
@@ -49,6 +50,7 @@ struct ActivityDetailView: View {
                     .accessibilityLabel("Share GPX")
                 }
             }
+            #endif
             if coords.count > 2 {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -84,7 +86,7 @@ struct ActivityDetailView: View {
             gpxURL = await GPX.file(points: r.points, title: activity.displayTitle, kind: activity.kind, start: activity.start)
         }
         .onDisappear { try? context.save() }
-        .alert("Delete this activity?", isPresented: $confirmDelete) {
+        .alert(deleteTitle, isPresented: $confirmDelete) {
             Button("Delete", role: .destructive) {
                 UINotificationFeedbackGenerator().notificationOccurred(.warning)
                 let target = activity
@@ -97,6 +99,14 @@ struct ActivityDetailView: View {
             }
             Button("Cancel", role: .cancel) {}
         }
+    }
+
+    private var deleteTitle: String {
+        #if TRACK_APP
+        return "Delete this drive?"
+        #else
+        return "Delete this activity?"
+        #endif
     }
 
     @ViewBuilder private var layout: some View {
@@ -212,7 +222,7 @@ struct ActivityDetailView: View {
 
                 if coords.count > 1, let gpxURL {
                     ShareLink(item: gpxURL) {
-                        Label("Share route as GPX (Strava, Garmin…)", systemImage: "square.and.arrow.up")
+                        Label(gpxLabel, systemImage: "square.and.arrow.up")
                             .font(Theme.rounded(15, .bold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
@@ -220,14 +230,25 @@ struct ActivityDetailView: View {
                     }
                 }
 
+                #if !TRACK_APP
+                // Roamr's trip sheet has Done in its header.
                 if isNew {
                     Button("Done") { try? context.save(); dismiss() }.buttonStyle(PrimaryButtonStyle())
                 }
+                #endif
 
                 Button(role: .destructive) { confirmDelete = true } label: {
                     Label("Delete", systemImage: "trash").font(Theme.rounded(15, .bold)).frame(maxWidth: .infinity)
                 }
                 .padding(.top, 4)
+    }
+
+    private var gpxLabel: String {
+        #if TRACK_APP
+        return "Export route (GPX)"
+        #else
+        return "Share route as GPX (Strava, Garmin…)"
+        #endif
     }
 
     /// Rootbound (and the original Roamr) layout: hero map on top, everything else scrolls under it.
@@ -343,15 +364,22 @@ struct ActivityDetailView: View {
     private var laneCard: some View {
         let lanes = route.laneChanges
         let cuts = lanes.filter(\.quick).count
-        let miles = activity.distanceM / 1609.344
-        let per10 = miles > 0.5 ? Double(lanes.count) / miles * 10 : 0
+        #if TRACK_APP
+        let perUnit = Units.metric ? 1000.0 : 1609.344
+        let unitName = Units.metric ? "km" : "mi"
+        #else
+        let perUnit = 1609.344
+        let unitName = "mi"
+        #endif
+        let units = activity.distanceM / perUnit
+        let per10 = units > 0.5 ? Double(lanes.count) / units * 10 : 0
         return GlassCard(padding: 14) {
             VStack(alignment: .leading, spacing: 10) {
                 Label("Lane changes", systemImage: "arrow.left.arrow.right").font(Theme.rounded(16, .heavy)).foregroundStyle(.white)
                 HStack(spacing: 0) {
                     laneStat("\(lanes.count)", "changes")
                     laneStat("\(cuts)", "quick cuts")
-                    laneStat(per10 > 0 ? String(format: "%.1f", per10) : "—", "per 10 mi")
+                    laneStat(per10 > 0 ? String(format: "%.1f", per10) : "—", "per 10 \(unitName)")
                 }
                 Text("Estimated from your phone's motion. Most accurate with the phone mounted.")
                     .font(Theme.rounded(11, .medium)).foregroundStyle(Theme.textDim)
@@ -684,7 +712,7 @@ extension ActivityDetailView {
                 if let s = coords.first {
                     Annotation("Start", coordinate: s) {
                         Circle().fill(.white).frame(width: 16, height: 16)
-                            .overlay(Circle().stroke(Color(red: 0.1, green: 0.65, blue: 0.3), lineWidth: 4))
+                            .overlay(Circle().stroke(Theme.forestDeep, lineWidth: 4))
                             .shadow(color: .black.opacity(0.35), radius: 3)
                     }
                 }
@@ -828,7 +856,7 @@ extension ActivityDetailView {
                 VStack(alignment: .leading, spacing: Theme.gap + 4) {
                     statGrid
                     if activity.kind == .drive { speedCard; laneCard }
-                    if !activity.startPlace.isEmpty || !activity.endPlace.isEmpty { placesCard }
+                    // Start → end is already in the sheet header.
                     lowerSections
                 }
                 .padding(.horizontal, Theme.pad)

@@ -304,7 +304,8 @@ final class RouteTracker: NSObject, CLLocationManagerDelegate {
         beginUpdates()
         startMotion()
         persist()
-        if let startDate { LiveActivityController.shared.start(kind: kind, startDate: startDate) }
+        // self.kind, not the argument: Roamr always records a drive even when an old shortcut asked for a walk.
+        if let startDate { LiveActivityController.shared.start(kind: self.kind, startDate: startDate) }
     }
 
     func pause() {

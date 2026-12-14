@@ -226,8 +226,8 @@ struct GroupMapView: View {
             .accessibilityLabel("Your speed \(parts.value) \(parts.unit)")
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Theme.glow.opacity(0.35), lineWidth: 1))
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Theme.glow.opacity(0.35), lineWidth: 1))
         .padding(.top, 4)
     }
 
@@ -250,8 +250,8 @@ struct GroupMapView: View {
             .buttonStyle(.plain)
         }
         .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Theme.gold.opacity(0.5), lineWidth: 1))
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Theme.gold.opacity(0.5), lineWidth: 1))
     }
 
     // MARK: Bottom card
@@ -340,7 +340,7 @@ struct GroupMapView: View {
             }
         }
         .padding(.horizontal, 10).padding(.vertical, 8)
-        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: Theme.innerRadius, style: .continuous))
         .opacity(stale ? 0.45 : 1)
         .saturation(stale ? 0 : 1)
         .contentShape(Rectangle())
