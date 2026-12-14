@@ -575,8 +575,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
 .hd.lined { border-bottom-color: rgba(255,42,42,.28); box-shadow: 0 1px 14px rgba(255,42,42,.12); }
 .hd-t h1 { font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: -.005em; font-size: min(1.5rem, 7.6vw); display: flex; align-items: baseline; gap: 9px; }
 .hd-t h1::after { font-style: normal; font-size: .58em; font-weight: 900; letter-spacing: .08em; color: var(--neon); text-shadow: 0 0 8px rgba(255,42,42,.8), 0 0 18px rgba(255,42,42,.4); white-space: nowrap; }
-body[data-tab="garage"] .hd-t h1::after { content: "ガレージ"; } body[data-tab="money"] .hd-t h1::after { content: "金"; }
-body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"] .hd-t h1::after { content: "愛車"; } body[data-tab="more"] .hd-t h1::after { content: "設定"; }
+body[data-scr="garage"] .hd-t h1::after { content: "ガレージ"; } body[data-scr="money"] .hd-t h1::after { content: "金"; }
+body[data-scr="subs"] .hd-t h1::after { content: "定期"; } body[data-scr="car"] .hd-t h1::after { content: "愛車"; } body[data-scr="more"] .hd-t h1::after { content: "設定"; }
 .hd-t span { text-transform: uppercase; letter-spacing: .12em; font-size: .64rem; font-weight: 700; }
 .hd-mark svg circle:first-child { filter: drop-shadow(0 0 6px rgba(255,42,42,.55)); }
 .ib.acc { box-shadow: 0 0 0 2px rgba(255,42,42,.25), 0 0 22px rgba(255,42,42,.45), inset 0 1px 0 rgba(255,255,255,.25); }
@@ -684,7 +684,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
 @media (prefers-reduced-motion: reduce) { body::after { display: none; } }
 </style>
 </head>
-<body data-tab="garage">
+<body data-scr="garage">
 <div class="scrim" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <linearGradient id="ringLit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2a2a"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
@@ -769,7 +769,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
 <input type="file" id="ppCsvFile" accept=".csv,text/csv,text/comma-separated-values,text/plain" hidden>
 <input type="file" id="bankFile" accept=".ofx,.qfx,.csv,.txt,application/x-ofx,application/vnd.intu.qfx,text/csv,text/plain" hidden>
 <div class="sheet" id="sheet" hidden>
-  <div class="sbd" data-act="sheetclose"></div>
+  <div class="sbd" id="sbd"></div>
   <div class="spanel" id="spanel" role="dialog" aria-modal="true" aria-label="Details"></div>
 </div>
 
@@ -875,7 +875,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
 
   /* ---------- state helpers ---------- */
   var NORM_KEYS = ["start", "goal", "weekGoal", "weekStart", "rev", "boot", "crt", "spins", "bonus", "bestReact", "freeDay", "reactDay", "loot", "theme", "sound", "rateTarget",
-    "quests", "bills", "weekAdj", "budgets", "tx", "moves", "bankRules", "bankWallet", "bankPlan", "bankMatchedAt", "bankIgnore", "ppOn", "ppCsv", "ppShadow", "bankSkip", "subs", "subSkip",
+    "quests", "bills", "weekAdj", "budgets", "tx", "moves", "bankRules", "catRules", "bankWallet", "bankPlan", "bankMatchedAt", "bankIgnore", "ppOn", "ppCsv", "ppShadow", "bankSkip", "subs", "subSkip",
     "budgetAlerts", "weeklyRecap", "budgetPings", "billSkip", "extras", "bankAcc", "selfName", "car", "subAlerts"];
   function copyRec(x) { var r = {}; Object.keys(x).forEach(function (k) { r[k] = x[k]; }); return r; }
   function norm(s) {
@@ -904,6 +904,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     if (Array.isArray(s.tx)) o.tx = s.tx.filter(function (t) { return t && typeof t.d === "string" && typeof t.amt === "number"; });
     if (Array.isArray(s.moves)) o.moves = s.moves.filter(function (m) { return m && typeof m.d === "string" && typeof m.amt === "number"; });
     if (s.bankRules && typeof s.bankRules === "object" && !Array.isArray(s.bankRules)) o.bankRules = s.bankRules;
+    if (Array.isArray(s.catRules)) o.catRules = s.catRules.filter(function (r) { return r && typeof r.m === "string" && r.m && Array.isArray(r.c); }).slice(0, 100);
     if (s.bankWallet && typeof s.bankWallet === "object" && !Array.isArray(s.bankWallet)) o.bankWallet = s.bankWallet;
     if (s.bankPlan && typeof s.bankPlan === "object" && !Array.isArray(s.bankPlan)) o.bankPlan = cleanBankPlan(s.bankPlan);
     if (typeof s.bankMatchedAt === "number") o.bankMatchedAt = s.bankMatchedAt;
@@ -1101,7 +1102,8 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     [/\bdmv\b|registration|dept of motor/, ["Registration", "Car repairs / maintenance", "Needs"]],
     [/netflix|spotify|hulu|disney|youtube|apple\.com|icloud|prime video|amazon prime|max\.com|hbo|paramount|peacock|patreon|openai|chatgpt|xbox|playstation|psn|steam|crunchyroll|audible|sirius|pandora|tidal|twitch|discord|nintendo|adobe|microsoft|google (storage|one|play)|dropbox|espn|fubo|sling|dazn|grok|x premium|claude|anthropic|tinder|bumble|hinge|duolingo|canva|capcut/, ["Subscriptions"]],
     [/planet fitness|24 hour|la fitness|crunch|equinox|gold'?s gym|\bgym\b|fitness|orangetheory|anytime fit/, ["Gym", "Needs"]],
-    [/dispensary|cannabis|420|weed|eaze|stiiizy|budz|smoke shop/, ["Weed"]],
+    [/dispensary|cannabis|420|weed|eaze|stiiizy|budz|smoke shop/, ["Weed", "Wants"]],
+    [/billiard|\bpool hall\b|golfland|bowl|laser tag|go ?kart|k1 speed|sky ?zone|round ?1/, ["Fun", "Wants"]],
     [/draftkings|fanduel|betmgm|casino|caesars|prizepicks|underdog|lottery|poker|chumba|stake\.us/, ["Gambling"]],
     [/mcdonald|starbucks|chipotle|taco bell|in-n-out|in n out|wendy|burger|chick-fil|subway|panda|doordash|uber eats|ubereats|grubhub|postmates|pizza|domino|restaurant|cafe|coffee|boba|\btea\b|kitchen|grill|bar\b|jack in the box|carl'?s jr|kfc|popeyes|five guys|shake shack|wingstop|panera|denny|ihop|applebee|olive garden|chili'?s|sushi|taqueria|ramen|\bpho\b|bakery|dutch bros|peet|jamba|el pollo|raising cane|jersey mike|sonic drive|del taco|habit|wingstop|dine|eatery|bistro|diner/, ["Eating out"]],
     [/safeway|trader joe|whole foods|sprouts|costco|walmart|target|kroger|ralphs|vons|lucky|smart ?& ?final|grocery|market|foods|aldi|food ?4 ?less|foodmaxx|winco|save ?mart|nob hill|raley|h-e-b|\bheb\b|publix|albertsons|99 ranch|instacart/, ["Food / groceries", "Groceries", "Food"]],
@@ -1115,12 +1117,31 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     key = key || payeeKey(text);
     if (S.bankRules && S.bankRules[key] && (names.indexOf(S.bankRules[key]) >= 0 || S.bankRules[key] === UNCAT)) return { c: S.bankRules[key], how: "learned" };
     var low = String(text || "").toLowerCase();
+    var mine = (S.catRules || []).filter(function (r) { return low.indexOf(r.m) >= 0; })[0];
+    if (mine) { var mc = pickCat(mine.c); if (mc) return { c: mc, how: "rule" }; }
     for (var i = 0; i < CAT_RULES.length; i++) {
       if (CAT_RULES[i][0].test(low)) {
         for (var j = 0; j < CAT_RULES[i][1].length; j++) if (names.indexOf(CAT_RULES[i][1][j]) >= 0) return { c: CAT_RULES[i][1][j], how: "rule" };
       }
     }
     return { c: UNCAT, how: "" };
+  }
+  /* the first of these names you have as a category (case doesn't matter) */
+  function pickCat(list) {
+    var names = catNames(), hit = "";
+    [].concat(list || []).some(function (c) { var h = names.filter(function (n) { return n.toLowerCase() === String(c).toLowerCase(); })[0]; if (h) { hit = h; return true; } return false; });
+    return hit;
+  }
+  /* your own sorting rules ("tiktok" goes to car parts): apply to every purchase that matches, except ones you sorted by hand */
+  function applyCatRules() {
+    var n = 0;
+    S.tx.forEach(function (t) {
+      if (t.auto === "you" || toC(t.amt) <= 0) return;
+      var low = ((t.what || "") + " " + ((t.bank && t.bank.desc) || "")).toLowerCase();
+      var r = (S.catRules || []).filter(function (x) { return low.indexOf(x.m) >= 0; })[0]; if (!r) return;
+      var c = pickCat(r.c); if (c && t.cat !== c) { t.cat = c; delete t.unc; t.auto = "rule"; n++; }
+    });
+    return n;
   }
   function guessCat(text, key) { return guessCatInfo(text, key).c; }
   /* Bank purchases waiting for you to pick a category, newest first. */
@@ -1135,8 +1156,15 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     touch(); renderAll(); beep("coin");
     toast("Filed under " + cat + (more ? " (+" + more + " more from " + (t.what || "this merchant") + ")" : ""));
   }
+  /* sort what still has no category with the built-in rules, quietly */
+  function recatUnc0() {
+    uncList().forEach(function (t) {
+      var key = (t.bank && t.bank.key) || payeeKey(t.what), g = guessCatInfo((t.what || "") + " " + ((t.bank && t.bank.desc) || ""), key);
+      if (g.c !== UNCAT) { t.cat = g.c; delete t.unc; t.auto = g.how; }
+    });
+  }
   function recatUnc() {
-    var n = 0;
+    var n = applyCatRules();
     uncList().forEach(function (t) {
       var key = (t.bank && t.bank.key) || payeeKey(t.what), g = guessCatInfo((t.what || "") + " " + ((t.bank && t.bank.desc) || ""), key);
       if (g.c !== UNCAT) { t.cat = g.c; delete t.unc; t.auto = g.how; n++; }
@@ -2207,6 +2235,15 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     items.un = un;
     return items;
   }
+  /* the car payment is a bill, but it isn't a subscription: it stays out of the subscriptions total and budget (the Car tab has it) */
+  function isCarBill(it) {
+    if (!it || it.kind !== "bill") return false;
+    var L = carState().loan, n = String(it.n || "");
+    if (/car (loan|payment)|auto ?loan|vehicle loan/i.test(n)) return true;
+    if (!L) return false;
+    var e = loanEff(L);
+    return (!!e.lender && orgIs(n, e.lender)) || (toC(L.pay) > 0 && Math.abs(it.refC - toC(L.pay)) <= 100 && /loan|payment|pmt/i.test(n));
+  }
   function isLive(it) { return it.st === "active" || it.st === "failing"; }
   /* exact totals: monthly ones add up per month, yearly ones per year, and the year total is every price x its charges per year */
   function recurTotals(items) {
@@ -2527,6 +2564,11 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       if (typeof o.banks !== "object" || Array.isArray(o.banks)) out.bad.push("Banks: not a list of bank roles");
       else { var bp = cleanBankPlan(o.banks); if (Object.keys(bp).length) out.banks = bp; }
     }
+    /* sorting rules: [{match: "tiktok", cat: ["Car parts", "Car repairs / maintenance"]}] */
+    if (o.rules != null) {
+      if (!Array.isArray(o.rules)) out.bad.push("Rules: not a list");
+      else out.rules = o.rules.slice(0, 50).map(function (r) { var m = r && String(r.match || "").toLowerCase().trim().slice(0, 40), c = r && [].concat(r.cat || []).map(String).filter(Boolean).slice(0, 5); return m && m.length >= 3 && c.length ? { m: m, c: c } : null; }).filter(Boolean);
+    }
     /* purchases to log: [{d, what, amt, cat (or a list of names, first one you have wins), acct}] */
     if (o.tx != null) {
       if (!Array.isArray(o.tx)) out.bad.push("Purchases: not a list");
@@ -2538,7 +2580,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       }).filter(Boolean);
     }
     if (o.cash != null && o.cash !== "") { var cc0 = priceC(o.cash); if (!isFinite(cc0)) out.bad.push("Cash: must be an amount like 250.00"); else out.cash = cc0; }
-    if (!out.subs.length && !out.goal && !out.car && !out.banks && out.cash == null && !(out.tx && out.tx.length) && !out.bad.length) out.err = "That import is empty.";
+    if (!out.subs.length && !out.goal && !out.car && !out.banks && out.cash == null && !(out.tx && out.tx.length) && !(out.rules && out.rules.length) && !(out.budgets && Object.keys(out.budgets).length) && !out.bad.length) out.err = "That import is empty.";
     return out;
   }
   /* a next date that has already passed, moved on by its billing cycle (an older import link still lands on the real next charge) */
@@ -2597,6 +2639,11 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       }
       if (cc.length) { plan.car = cc; plan.carIn = p.car; }
     }
+    if (p.rules && p.rules.length) {
+      var cur = {}; (S.catRules || []).forEach(function (r) { cur[r.m] = r.c.join("|"); });
+      var nr = p.rules.filter(function (r) { return cur[r.m] !== r.c.join("|"); });
+      if (nr.length) plan.rules = nr;
+    }
     if (p.tx && p.tx.length) {
       var have = {}; S.tx.forEach(function (t) { have[t.d + "|" + normName(t.what || "") + "|" + toC(t.amt) + "|" + t.acct] = 1; });
       var nt = p.tx.filter(function (t) { return !have[t.d + "|" + normName(t.what) + "|" + t.c + "|" + t.acct]; });
@@ -2654,6 +2701,11 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       /* accounts you already have follow the new roles (ones you set by hand stay yours) */
       (S.bankAcc || []).forEach(function (x) { if (!x.file && !(S.bankWallet || {})[x.id]) x.w = walletFor({ id: x.id, name: x.n, org: x.org }); });
     }
+    if (plan.rules) {
+      S.catRules = (S.catRules || []).filter(function (r) { return !plan.rules.some(function (x) { return x.m === r.m; }); }).concat(plan.rules);
+      plan.sorted = applyCatRules();
+      recatUnc0();
+    }
     if (plan.tx) plan.tx.forEach(function (t) {
       var names = catNames(), cat = "";
       t.cats.some(function (c) { var hit = names.filter(function (n) { return n.toLowerCase() === c.toLowerCase(); })[0]; if (hit) { cat = hit; return true; } return false; });
@@ -2661,7 +2713,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     });
     if (plan.cash) setBalanceC("cash", plan.cashIn);
     if ((plan.banks || plan.car) && autoLinkLoan()) plan.linked = 1;
-    return { add: plan.add.length, upd: plan.upd.length, goal: !!plan.goal, car: !!plan.car, banks: !!plan.banks, cash: !!plan.cash, tx: plan.tx ? plan.tx.length : 0, trials: nTrials };
+    return { add: plan.add.length, upd: plan.upd.length, goal: !!plan.goal, car: !!plan.car, banks: !!plan.banks, cash: !!plan.cash, tx: plan.tx ? plan.tx.length : 0, rules: plan.rules ? plan.rules.length : 0, trials: nTrials };
   }
   /* "Add 15 subscriptions · Update goal" */
   function importSummary(plan) {
@@ -2671,6 +2723,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     if (plan.goal) a.push("Update goal");
     if (plan.car) a.push("Set up your car");
     if (plan.banks) a.push("Set bank roles");
+    if (plan.rules) a.push("Add " + plan.rules.length + " sorting rule" + (plan.rules.length === 1 ? "" : "s"));
     if (plan.tx) a.push("Log " + plan.tx.length + " purchase" + (plan.tx.length === 1 ? "" : "s"));
     if (plan.cash) a.push("Count your cash");
     return a.length ? a.join(" · ") : "Already up to date";
@@ -3270,7 +3323,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
   function heroAccts() {
     var ag = accountGroups(), rows = [];
     ag.groups.forEach(function (gr) { gr.rows.forEach(function (r) { if (r.loan || r.card) return; rows.push({ act: 'data-act="acct" data-id="' + esc(r.id) + '"', org: gr.org, n: r.n, role: r.role, c: r.c, at: r.at }); }); });
-    ag.mine.forEach(function (x) { if (x.w === "cash" || x.c !== 0) rows.push({ act: 'data-act="setbal" data-w="' + x.w + '"', org: x.w === "cash" ? "" : "Counted by you", n: x.w === "cash" ? "Cash" : x.role, role: x.w === "cash" ? "Cash on hand" : x.role, c: x.c, cash: x.w === "cash" }); });
+    ag.mine.forEach(function (x) { if (x.w === "cash" || x.c !== 0) rows.push({ act: x.w === "cash" ? 'data-act="cashsheet"' : 'data-act="setbal" data-w="' + x.w + '"', org: x.w === "cash" ? "" : "Counted by you", n: x.w === "cash" ? "Cash" : x.role, role: x.w === "cash" ? "Cash on hand" : x.role, c: x.c, cash: x.w === "cash" }); });
     return rows;
   }
   function renderAcctHero() {
@@ -3637,7 +3690,19 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     if (!credit && !loan) h += '<label class="f"><span>Show its balance as</span><select class="sel" data-acctw="' + esc(id) + '">' + opts([["checking", "Checking (spending money)"], ["savings", "Savings"], ["cash", "Cash"]], w === "paypal" ? "checking" : w) + "</select><small>New entries from this account follow it.</small></label>";
     if (loan || credit) h += '<div class="btns"><button class="btn ghost" type="button" data-act="' + (linked ? "loansheet" : "loanlink") + '" data-id="' + esc(id) + '">' + (linked ? "Linked to your car loan" : "Use as my car loan") + "</button></div>";
     if (st) h += '<div class="btns"><button class="btn ' + (off ? "" : "danger") + '" type="button" data-act="banktoggle" data-id="' + esc(id) + '">' + (off ? "Sync this account again" : "Stop syncing this account") + "</button></div>";
+    h += acctRecent(function (o) { return o.bank && (o.bank.acc === id || o.bank.lacc === id); });
     openSheet(h, "Account " + id, function () { openAcct(id); });
+  }
+  /* the last few entries for one account, newest first (tap one to edit it) */
+  function acctRecent(pred) {
+    var list = entryList(function (o) { return pred(o); }).slice(0, 10);
+    return '<p class="sec">Recent activity</p>' + (list.length ? '<div class="list">' + list.map(function (e) { return entryRow(e, true); }).join("") + "</div>" : '<p class="note">Nothing yet.</p>');
+  }
+  function openCash() {
+    var c = balC("cash");
+    openSheet(sheetHead("Cash") + '<div class="shero"><b class="n">' + fmtC(c) + "</b><span>on hand</span></div>" +
+      '<div class="btns"><button class="btn" type="button" data-act="cashspend">Spent cash</button><button class="btn ghost" type="button" data-act="setbal" data-w="cash">Count my cash</button></div>' +
+      acctRecent(function (o) { return o.acct === "cash" || o.from === "cash" || o.to === "cash"; }), "Cash", openCash);
   }
   function openUpcoming() {
     var list = upcomingList(0);
@@ -3746,7 +3811,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     renderBudgets();
   }
   function renderSubs() {
-    var items = REC || recurItems(), tot = recurTotals(items), al = trialAlerts(items).concat(recurAlerts(items));
+    var items = REC || recurItems(), carB = items.filter(isCarBill), tot = recurTotals(items.filter(function (it) { return !isCarBill(it); })), al = trialAlerts(items).concat(recurAlerts(items));
     var sb = subBudget(), bl = sb ? toC(sb.l) : 0, pr = bl > 0 ? tot.moC / bl : 0, cls = pr > 1 ? "over" : pr >= 0.85 ? "warn" : "";
     var next30 = upcomingCharges(items, 30), n30C = 0; next30.forEach(function (o) { n30C += o.it.priceC; });
     var nTrial = items.filter(function (it) { return it.trial; }).length;
@@ -3761,6 +3826,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
         '<span class="left ' + cls + '">' + (cls ? kico("alert") : kico("check")) + (left < 0 ? fmtC(-left) + " over budget" : fmtC(left) + " left") + "</span>"
         : '<button class="lk" type="button" data-act="subbudget">Set a monthly budget' + kico("pencil") + "</button>") + "</div></div>" +
       '<div class="subkv"><div><span>Per year</span><b class="n">' + fmtC(tot.perYearC) + "</b><small>" + (tot.yrC ? "yearly ones included" : "every charge") + '</small></div><div><span>Active</span><b class="n">' + tot.n + "</b><small>" + (nTrial ? nTrial + " in a free trial" : "subscriptions and bills") + "</small></div></div>";
+    if (carB.length) $("sbHead").insertAdjacentHTML("beforeend", '<p class="note" style="margin-top:10px">' + esc(carB.map(function (it) { return it.n + " " + fmtC(it.priceC || it.refC); }).join(", ")) + " is your car payment: it's on the Car tab, not in this total.</p>");
     /* needs you: one row each, details open the subscription */
     var box = $("sbAlerts");
     box.hidden = !al.length;
@@ -4468,7 +4534,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     return bits.join(", ");
   }
   function openImport(p, source) {
-    var plan = planImport(p), n = plan.add.length + plan.upd.length + (plan.goal ? 1 : 0) + (plan.car ? 1 : 0) + (plan.banks ? 1 : 0) + (plan.cash ? 1 : 0) + (plan.tx ? plan.tx.length : 0), trials = plan.add.concat(plan.upd.map(function (u) { return u.y; })).filter(function (y) { return y.has.trialEnds && y.trialEnds >= today(); }).length;
+    var plan = planImport(p), n = plan.add.length + plan.upd.length + (plan.goal ? 1 : 0) + (plan.car ? 1 : 0) + (plan.banks ? 1 : 0) + (plan.cash ? 1 : 0) + (plan.tx ? plan.tx.length : 0) + (plan.rules ? plan.rules.length : 0), trials = plan.add.concat(plan.upd.map(function (u) { return u.y; })).filter(function (y) { return y.has.trialEnds && y.trialEnds >= today(); }).length;
     IMP = { plan: plan, source: source };
     var impT = plan.add.length || plan.upd.length || plan.same.length ? "Import subscriptions" : plan.car ? "Set up your car" : "Import";
     var h = sheetHead(impT, "Cancel") + '<p style="font-weight:800;font-size:1.06rem">' + esc(importSummary(plan)) + "</p>" +
@@ -4485,6 +4551,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       return '<div class="row"><span class="mono" aria-hidden="true">' + esc(monogram(u.x.n)) + '</span><span class="mid"><span class="t">' + esc(u.x.n) + "</span>" + u.ch.map(function (c) { return '<span class="s wrap n">' + esc(c[0] + ": " + c[1] + " → " + c[2]) + "</span>"; }).join("") + "</span></div>";
     }).join("") + "</div></div>";
     if (plan.goal) h += '<div><p class="sec">Goal</p><div class="kv">' + plan.goal.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[1] + " → " + c[2]) + "</span></div>"; }).join("") + "</div></div>";
+    if (plan.rules) h += '<div><p class="sec">Sorting rules</p><div class="kv">' + plan.rules.map(function (r) { return "<div><span>" + esc("“" + r.m + "”") + '</span><span>' + esc(pickCat(r.c) || r.c[0]) + "</span></div>"; }).join("") + "</div></div>";
     if (plan.tx) h += '<div><p class="sec">Purchases</p><div class="kv">' + plan.tx.map(function (t) { return "<div><span>" + esc((t.what || "Purchase") + ", " + dayShort(t.d) + " · " + (t.acct === "cash" ? "cash" : t.acct)) + '</span><span class="n">' + fmtC(t.c) + "</span></div>"; }).join("") + "</div></div>";
     if (plan.cash) h += '<div><p class="sec">Cash</p><div class="kv"><div><span>Cash on hand</span><span class="n">' + esc(plan.cash[0][1] + " → " + plan.cash[0][2]) + "</span></div></div></div>";
     if (plan.banks) h += '<div><p class="sec">Banks</p><div class="kv">' + plan.banks.map(function (c) { return "<div><span>" + esc(c[0]) + '</span><span class="n">' + esc(c[2]) + "</span></div>"; }).join("") + "</div></div>";
@@ -4501,9 +4568,9 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     var r = applyImport(IMP.plan), src = IMP.source; IMP_LINKED = !!IMP.plan.linked;
     IMP = null;
     if (remind !== null) S.subAlerts = remind ? 1 : 0;
-    var carOnly = (r.car || r.banks || r.cash || r.tx) && !r.add && !r.upd;
+    var carOnly = (r.car || r.banks || r.cash || r.tx || r.rules) && !r.add && !r.upd;
     closeSheet(); touch(); renderAll(); setTab(carOnly ? "garage" : "subs"); beep("up");
-    if (carOnly) { toast([r.car ? "Car set up" : "", r.banks ? "bank roles set" : "", r.tx ? r.tx + " logged" : "", r.cash ? "cash counted" : ""].filter(Boolean).join(", ").replace(/^b/, "B") + (IMP_LINKED ? ", loan linked to your bank" : "")); return; }
+    if (carOnly) { toast([r.car ? "Car set up" : "", r.banks ? "bank roles set" : "", r.rules ? "purchases sorted" : "", r.tx ? r.tx + " logged" : "", r.cash ? "cash counted" : ""].filter(Boolean).join(", ").replace(/^b/, "B") + (IMP_LINKED ? ", loan linked to your bank" : "")); return; }
     if (src === "paste" && $("sbPaste")) { $("sbPaste").value = ""; $("sbPasteMsg").textContent = "Imported."; }
     toast("Imported: " + r.add + " added, " + r.upd + " updated" + (r.goal ? ", goal updated" : ""));
     if (r.trials && S.subAlerts) askNotify();
@@ -5073,6 +5140,10 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     applyImport(txP);
     ok("An import logs cash purchases, picks a category you have, and the cash lands where you counted it", S.tx.length === txN + 2 && S.tx[S.tx.length - 1].cat === "Fun" && balC("cash") === cash0 - 4800 && !planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, tx: [{ d: t0, what: "Test fuel", amt: 40, acct: "cash" }] })))).tx, [S.tx.slice(-2), balC("cash")]);
     S.tx = S.tx.slice(0, txN); setBalanceC("cash", cash0);
+    var rN = S.tx.length; S.tx.push({ id: "rt1", d: t0, cat: UNCAT, unc: 1, what: "Tiktok Shop", amt: 16.63, acct: "checking", bank: { key: "tiktok shop", desc: "TIKTOK SHOP" } }, { id: "rt2", d: t0, cat: "Fun", auto: "you", what: "Tiktok Shop", amt: 5, acct: "checking" });
+    var oldCR = S.catRules; applyImport(planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, rules: [{ match: "TikTok", cat: ["Nope", "Car repairs / maintenance"] }] })))));
+    ok("A sorting rule files matching purchases (tiktok goes to car), but never one you sorted by hand", S.tx[rN].cat === "Car repairs / maintenance" && S.tx[rN + 1].cat === "Fun" && guessCat("TIKTOK SHOP 123") === "Car repairs / maintenance", S.tx.slice(rN));
+    S.tx = S.tx.slice(0, rN); S.catRules = oldCR;
     S.bankPlan = oldBP; S.bankLoans = oldBL;
     S.car = JSON.parse(carSnap); renderAll();
     var dup = planImport(parseImport("RQ1:" + b64u(JSON.stringify({ v: 1, subs: [{ name: "New One", price: 1, cycle: "monthly", next: addDays(t0, 3) }, { name: "new  one", price: 2, cycle: "monthly", next: addDays(t0, 3) }, { name: "No Date", price: 3 }] }))));
@@ -5260,6 +5331,9 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     ok("Opening an entry from Activity and going back returns to Activity", inEdit && !$("sheet").hidden && !!$("mList") && /Fuel/.test($("mList").textContent));
     closeSheet(true);
     ok("Closing for good closes every sheet", $("sheet").hidden);
+    openSubBudget(); $("spanel").querySelector('input[name="amt"]').click();
+    ok("Tapping a field (or any plain text) in a sheet never closes it", !$("sheet").hidden && !document.querySelector("body[data-tab]"));
+    closeSheet(true);
   }
 
   /* the photo store, on a made-up picture under its own key (your car photo is never read, changed or removed) */
@@ -5309,7 +5383,7 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
       $("s-" + k).hidden = k !== a;
       var t = $("t-" + k); if (t) t.setAttribute("aria-selected", k === a ? "true" : "false");
     });
-    $("scrTitle").textContent = TITLES[a]; document.body.setAttribute("data-tab", a);
+    $("scrTitle").textContent = TITLES[a]; document.body.setAttribute("data-scr", a);
     renderTab();
     window.scrollTo(0, 0);
   }
@@ -5335,12 +5409,27 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
   }
   /* the dim area behind a sheet closes it only for a tap that started there, after the sheet has settled
      (a tap that opened the sheet must never also close it) */
-  var downOn = null, sheetAt = 0;
+  var downOn = null, sheetAt = 0, bd = null, typedAt = 0;
   document.addEventListener("pointerdown", function (e) { downOn = e.target; }, true);
+  /* the dim area closes the sheet only on a clean tap that starts and ends on it: never from a tap that the keyboard,
+     a scroll or a field moved under your finger (iOS sends those clicks to whatever is there afterwards) */
+  document.addEventListener("focusin", function (e) { if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) typedAt = Date.now(); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { typedAt = Date.now(); });
+  (function () {
+    var b = $("sbd"); if (!b) return;
+    b.addEventListener("pointerdown", function (e) { bd = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+    b.addEventListener("pointerup", function (e) {
+      var d = bd; bd = null;
+      if (!d || Date.now() - d.t > 600 || Math.abs(e.clientX - d.x) > 12 || Math.abs(e.clientY - d.y) > 12) return;
+      if (Date.now() - sheetAt < 400 || Date.now() - typedAt < 900) return;
+      var ae = document.activeElement; if (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { ae.blur(); return; }
+      diag("close", "backdrop"); closeSheet();
+    });
+  })();
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-tab],[data-act]");
-    if (!t || t.disabled) return;
-    if (t.classList.contains("sbd") && (downOn !== t || Date.now() - sheetAt < 350)) return;
+    if (!t || t.disabled || t === document.body || t === document.documentElement) return;
+
     diag("click", t.dataset.act || t.dataset.tab); safeAct(t);
   });
   function safeAct(t) {
@@ -5359,6 +5448,8 @@ body[data-tab="subs"] .hd-t h1::after { content: "定期"; } body[data-tab="car"
     else if (a === "qamode") { var keep = $("spanel").querySelector('[name="amt"]') ? $("spanel").querySelector('[name="amt"]').value : ""; qaPre = null; qaOpen(t.dataset.m); var a2 = $("spanel").querySelector('[name="amt"]'); if (a2) a2.value = keep; }
     else if (a === "sheetclose") closeSheet();
     else if (a === "gassheet") openGas();
+    else if (a === "cashsheet") openCash();
+    else if (a === "cashspend") { qaMode = "tx"; qaOpen("tx"); var ac = $("spanel").querySelector('select[name="acct"]'); if (ac) ac.value = "cash"; }
     else if (a === "gasadd") { qaCat = gasCat(); qaMode = "tx"; qaOpen("tx"); qaCat = ""; }
     else if (a === "txsheet") { mon = monthOf(today()); openActivity(""); }
     else if (a === "budgetsheet") { mon = monthOf(today()); openBudgets(); }
