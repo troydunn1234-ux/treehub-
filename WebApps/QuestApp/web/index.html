@@ -3322,7 +3322,10 @@ body[data-scr="subs"] .hd-t h1::after { content: "定期"; } body[data-scr="car"
   /* the Garage hero: your car, then every account on its own line and the total (the loan lives on the Car tab) */
   function heroAccts() {
     var ag = accountGroups(), rows = [];
-    ag.groups.forEach(function (gr) { gr.rows.forEach(function (r) { if (r.loan || r.card) return; rows.push({ act: 'data-act="acct" data-id="' + esc(r.id) + '"', org: gr.org, n: r.n, role: r.role, c: r.c, at: r.at }); }); });
+    ag.groups.forEach(function (gr) { gr.rows.forEach(function (r) { if (r.loan || r.card) return;
+      /* what you can spend right now, the number your bank's app shows: available, else the balance with pending purchases taken off */
+      var hasAv = r.av !== null && r.av !== undefined, now = hasAv ? r.av : r.c + (r.p || 0);
+      rows.push({ act: 'data-act="acct" data-id="' + esc(r.id) + '"', org: gr.org, n: r.n, role: r.role + (now !== r.c ? " · " + fmtC(r.c) + " posted" : ""), c: now, at: r.at }); }); });
     ag.mine.forEach(function (x) { if (x.w === "cash" || x.c !== 0) rows.push({ act: x.w === "cash" ? 'data-act="cashsheet"' : 'data-act="setbal" data-w="' + x.w + '"', org: x.w === "cash" ? "" : "Counted by you", n: x.w === "cash" ? "Cash" : x.role, role: x.w === "cash" ? "Cash on hand" : x.role, c: x.c, cash: x.w === "cash" }); });
     return rows;
   }
@@ -3341,7 +3344,7 @@ body[data-scr="subs"] .hd-t h1::after { content: "定期"; } body[data-scr="car"
     rollTo($("gSaved"), "acct", tot);
     $("heroStats").className = "hacc";
     $("heroStats").innerHTML = rows.map(function (r, i) {
-      return '<button class="ha" type="button" ' + r.act + '><span class="hi">' + kico(r.cash ? "cash" : r.role === "Savings" ? "coin" : "bank") + '</span><span class="mid"><span class="t">' + esc(r.org && r.org !== r.n ? r.org + " · " + r.n : r.n) + '</span><span class="s">' + esc(r.role) + '</span></span><b class="n' + (r.c < 0 ? " red" : "") + '">' + fmtC(r.c) + "</b></button>";
+      return '<button class="ha" type="button" ' + r.act + '><span class="hi">' + kico(r.cash ? "cash" : /^Savings/.test(r.role) ? "coin" : "bank") + '</span><span class="mid"><span class="t">' + esc(r.org && r.org !== r.n ? r.org + " · " + r.n : r.n) + '</span><span class="s">' + esc(r.role) + '</span></span><b class="n' + (r.c < 0 ? " red" : "") + '">' + fmtC(r.c) + "</b></button>";
     }).join("") || '<p class="note">Connect your banks in More, Banks.</p>';
     $("heroTarget").innerHTML = ""; $("heroTarget").hidden = true;
   }
