@@ -82,7 +82,9 @@ struct WhoopConnectView: View {
     @ViewBuilder private var setupBody: some View {
         if WhoopAuth.isConfigured {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Sign in with your WHOOP account to pull recovery, strain, sleep stages, HRV, resting HR, SpO₂, skin temperature and workouts, all of your history.")
+                Text(client.needsReconnect
+                     ? "WHOOP stopped accepting the saved sign-in. Tap Connect WHOOP to sign in again; your history is kept."
+                     : "Sign in with your WHOOP account to pull recovery, strain, sleep stages, HRV, resting HR, SpO₂, skin temperature and workouts, all of your history.")
                     .font(.subheadline).foregroundStyle(.secondary)
                 connectButton(enabled: true)
             }

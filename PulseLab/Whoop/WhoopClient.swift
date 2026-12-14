@@ -13,6 +13,8 @@ final class WhoopClient {
     private(set) var lastSync: Date?
     private(set) var lastError: String?
     private(set) var isDemo = false
+    /// WHOOP turned the saved sign-in down for good: show a one-tap "Reconnect WHOOP" (Today, Settings).
+    private(set) var needsReconnect = false
 
     private(set) var profile: WhoopProfile?
     private(set) var body: WhoopBody?
@@ -40,6 +42,7 @@ final class WhoopClient {
 
     init() {
         isConnected = auth.isConnected
+        needsReconnect = auth.needsReconnect
         loadCache()
         if ProcessInfo.processInfo.arguments.contains("-demo") { demo() }
     }
@@ -51,17 +54,21 @@ final class WhoopClient {
         do {
             try await auth.connect()
             isConnected = true
-            backfilled = false
+            needsReconnect = false
+            // A reconnect keeps the saved history; the sync then fills the gap since the last one.
+            if cycles.isEmpty { backfilled = false }
             await sync()
         } catch {
             lastError = error.localizedDescription
             isConnected = auth.isConnected
+            needsReconnect = auth.needsReconnect
         }
     }
 
     func disconnect() {
         auth.disconnect()
         isConnected = false
+        needsReconnect = false
         profile = nil; body = nil
         cycles = []; recoveries = []; sleeps = []; workouts = []
         lastSync = nil
@@ -86,7 +93,11 @@ final class WhoopClient {
     /// `force: false` skips the network if we synced in the last 10 minutes (foreground / background refreshes).
     func sync(force: Bool = true) async {
         guard !isDemo else { return }
-        guard auth.isConnected else { isConnected = false; return }
+        // Read the sign-in state fresh: a launch in the background (e.g. before the first unlock) must not
+        // leave WHOOP looking disconnected for the rest of the app's life.
+        isConnected = auth.isConnected
+        needsReconnect = auth.needsReconnect
+        guard isConnected else { return }
         guard !isSyncing else { return }
         if !force, backfilled, let last = lastSync, Date().timeIntervalSince(last) < 600 { return }
         isSyncing = true; lastError = nil; progress = 0
@@ -127,6 +138,7 @@ final class WhoopClient {
         } catch {
             lastError = error.localizedDescription
             isConnected = auth.isConnected
+            needsReconnect = auth.needsReconnect
             saveCache()   // keep whatever pages did arrive
         }
     }
@@ -165,7 +177,7 @@ final class WhoopClient {
         var errorDescription: String? {
             switch self {
             case .http(0, let m): return m.isEmpty ? "WHOOP: no connection." : m
-            case .http(401, _): return "WHOOP sign-in expired. Connect again."
+            case .http(401, _): return "WHOOP said not authorized (401) even after renewing the sign-in. Will try again next sync."
             case .http(let c, let m): return "WHOOP error \(c)" + (m.isEmpty ? "" : ": \(m)")
             }
         }
@@ -226,7 +238,7 @@ final class WhoopClient {
                 }
             case 401 where !refreshed:
                 refreshed = true
-                try await auth.refresh()
+                try await auth.refresh(replacing: token)
             case 429 where backoffs < 8:
                 backoffs += 1
                 let wait = http?.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init) ?? Double(2 << backoffs)
@@ -235,7 +247,8 @@ final class WhoopClient {
                 backoffs += 1
                 try await Task.sleep(nanoseconds: 1_500_000_000)
             default:
-                if code == 401 { auth.disconnect(); isConnected = false }
+                // A 401 right after a successful renewal is not a dead sign-in: never throw the (just
+                // rotated, still good) refresh token away here. Only the token endpoint decides that.
                 let msg = String(decoding: data.prefix(160), as: UTF8.self)
                 record(SyncEntry(time: Date(), path: path, status: code, note: msg))
                 throw APIError.http(code, msg)

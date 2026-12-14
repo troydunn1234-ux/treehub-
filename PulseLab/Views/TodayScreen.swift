@@ -24,7 +24,8 @@ struct TodayScreen: View {
             LabNotesCard(insights: notes)
             // 4 · Calmer, last: the other apps (hidden without them).
             acrossApps
-            if !store.whoopConnected { whoopNudge }
+            if WhoopClient.shared.needsReconnect && !LabStore.isDemo { WhoopReconnectCard() }
+            else if !store.whoopConnected { whoopNudge }
         }
         .sheet(isPresented: $showLogWhoop) {
             LogWhoopSheet().environment(store).presentationBackground(Lab.bg)
@@ -626,6 +627,56 @@ struct DotLabelStyle: LabelStyle {
         HStack(spacing: 4) {
             configuration.icon.font(.system(size: 6))
             configuration.title
+        }
+    }
+}
+
+// MARK: - Reconnect WHOOP
+
+/// Shown on Today when WHOOP refused the saved sign-in for good. One tap opens WHOOP's sign-in sheet;
+/// when it's done, WHOOP syncs and Today redraws. Saved WHOOP history is kept.
+struct WhoopReconnectCard: View {
+    @Environment(LabStore.self) private var store
+    @State private var working = false
+    private var client: WhoopClient { .shared }
+
+    var body: some View {
+        LabPanel(tint: Lab.whoop) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 12) {
+                    Image(systemName: "exclamationmark.arrow.triangle.2.circlepath").font(.title2).foregroundStyle(Lab.whoop)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("WHOOP needs you to sign in again").font(.subheadline.weight(.semibold)).foregroundStyle(Lab.text)
+                        Text("WHOOP stopped accepting the saved sign-in, so recovery, strain and sleep stages aren't updating. Your history is kept.")
+                            .font(.footnote).foregroundStyle(Lab.dim)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Button {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    working = true
+                    Task {
+                        await client.connect()
+                        if client.isConnected { await store.refresh(.observer) }
+                        working = false
+                    }
+                } label: {
+                    HStack {
+                        Spacer()
+                        if working || client.isSyncing { ProgressView() } else { Label("Reconnect WHOOP", systemImage: "link") }
+                        Spacer()
+                    }
+                    .font(.headline)
+                    .padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Lab.whoop)
+                .disabled(working)
+                if let e = client.lastError, !working {
+                    Text(e).font(.caption).foregroundStyle(Lab.dim)
+                }
+            }
         }
     }
 }

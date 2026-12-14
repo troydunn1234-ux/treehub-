@@ -24,6 +24,7 @@ final class WhoopAuth: NSObject, ASWebAuthenticationPresentationContextProviding
 
     enum AuthError: LocalizedError {
         case missingCredentials, cancelled, stateMismatch, noCode, tokenFailed(String), notConnected
+        case signInExpired, keychainLocked, wrongClient
 
         var errorDescription: String? {
             switch self {
@@ -33,6 +34,9 @@ final class WhoopAuth: NSObject, ASWebAuthenticationPresentationContextProviding
             case .noCode: return "WHOOP didn't send back a sign-in code. Check the redirect URI is pulselab://whoop-callback."
             case .tokenFailed(let why): return "WHOOP sign-in failed: \(why)"
             case .notConnected: return "WHOOP isn't connected."
+            case .signInExpired: return "WHOOP needs you to sign in again. Tap Reconnect WHOOP."
+            case .keychainLocked: return "WHOOP will sync once the iPhone has been unlocked."
+            case .wrongClient: return "WHOOP didn't accept this app's keys."
             }
         }
     }
@@ -74,7 +78,12 @@ final class WhoopAuth: NSObject, ASWebAuthenticationPresentationContextProviding
         if let id = clientID, let secret = clientSecret, !id.isEmpty, !secret.isEmpty { return (id, secret) }
         return signInCredentials
     }
-    var isConnected: Bool { WhoopKeychain.get("refreshToken") != nil || WhoopKeychain.get("accessToken") != nil }
+    /// Signed in to WHOOP. The UserDefaults flag keeps this true while the Keychain can't be read
+    /// (a background wake before the first unlock), so a locked phone never looks like a disconnect.
+    var isConnected: Bool {
+        UserDefaults.standard.bool(forKey: Self.signedInKey)
+            || WhoopKeychain.get("refreshToken") != nil || WhoopKeychain.get("accessToken") != nil
+    }
 
     private var session: ASWebAuthenticationSession?
     private var refreshTask: Task<String, Error>?
@@ -131,8 +140,11 @@ final class WhoopAuth: NSObject, ASWebAuthenticationPresentationContextProviding
     }
 
     func disconnect() {
-        refreshTask?.cancel(); refreshTask = nil
-        for k in ["accessToken", "refreshToken", "expiresAt", "tokenClientID", "tokenClientSecret"] { WhoopKeychain.set(nil, for: k) }
+        refreshTask?.cancel(); refreshTask = nil; refreshGeneration = nil
+        clearTokens()
+        for k in ["tokenClientID", "tokenClientSecret"] { WhoopKeychain.set(nil, for: k) }
+        needsReconnect = false
+        UserDefaults.standard.set(0, forKey: Self.softFailKey)
     }
 
     /// Forget everything, including the pasted Client ID / Secret.
@@ -144,37 +156,100 @@ final class WhoopAuth: NSObject, ASWebAuthenticationPresentationContextProviding
 
     // MARK: tokens
 
+    private static let needsReconnectKey = "whoopNeedsReconnect"
+    private static let signedInKey = "whoopSignedIn"
+    private static let softFailKey = "whoopRefreshSoftFailures"
+
+    /// True when WHOOP turned the saved sign-in down for good, so only signing in again helps.
+    /// Cleared by the next successful sign-in or token renewal.
+    var needsReconnect: Bool {
+        get { UserDefaults.standard.bool(forKey: Self.needsReconnectKey) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.needsReconnectKey) }
+    }
+
     /// A valid access token, refreshing first if it expires within 2 minutes.
     func validAccessToken() async throws -> String {
-        if let t = WhoopKeychain.get("accessToken"),
-           let exp = WhoopKeychain.get("expiresAt").flatMap(Double.init),
-           Date().timeIntervalSince1970 < exp - 120 {
-            return t
-        }
+        WhoopKeychain.flushUnsaved()
+        if let t = freshAccessToken() { return t }
         return try await refresh()
     }
 
-    /// Refresh (shared, so parallel requests don't each refresh).
+    /// The saved access token while it still has more than 2 minutes left.
+    private func freshAccessToken() -> String? {
+        guard let t = WhoopKeychain.get("accessToken"),
+              let exp = WhoopKeychain.get("expiresAt").flatMap(Double.init),
+              Date().timeIntervalSince1970 < exp - 120 else { return nil }
+        return t
+    }
+
+    /// Renew the access token. Only one renewal ever runs at a time: WHOOP rotates the refresh token on every
+    /// renewal, so two at once would have the second use a token the first just used up (and WHOOP then refuses
+    /// the sign-in for good). Callers that hit a 401 pass the token that failed; if another renewal has already
+    /// replaced it, the new one is returned without asking WHOOP again.
     @discardableResult
-    func refresh() async throws -> String {
+    func refresh(replacing failed: String? = nil) async throws -> String {
         if let running = refreshTask { return try await running.value }
+        if let failed, let current = freshAccessToken(), current != failed { return current }
+        let generation = UUID()
+        refreshGeneration = generation
         let task = Task<String, Error> { @MainActor in
-            defer { self.refreshTask = nil }
-            guard let rt = WhoopKeychain.get("refreshToken") else { throw AuthError.notConnected }
-            guard let creds = self.tokenCredentials else { throw AuthError.missingCredentials }
-            let id = creds.id, secret = creds.secret
-            try await self.requestToken([
-                "grant_type": "refresh_token",
-                "refresh_token": rt,
-                "client_id": id,
-                "client_secret": secret,
-                "scope": "offline",
-            ])
-            guard let t = WhoopKeychain.get("accessToken") else { throw AuthError.notConnected }
-            return t
+            defer { if self.refreshGeneration == generation { self.refreshTask = nil } }
+            return try await self.withBackgroundTime { try await self.performRefresh() }
         }
         refreshTask = task
         return try await task.value
+    }
+    private var refreshGeneration: UUID?
+
+    private func performRefresh() async throws -> String {
+        guard let rt = WhoopKeychain.get("refreshToken") else {
+            // Before the first unlock after a restart the Keychain can't be read: try again later, don't give up.
+            if WhoopKeychain.lastReadFailed { throw AuthError.keychainLocked }
+            // Signed in before but the token is gone (e.g. restored onto a new iPhone: the Keychain items are
+            // this-device-only): offer the one-tap reconnect.
+            if UserDefaults.standard.bool(forKey: Self.signedInKey) {
+                UserDefaults.standard.set(false, forKey: Self.signedInKey)
+                needsReconnect = true
+                throw AuthError.signInExpired
+            }
+            throw AuthError.notConnected
+        }
+        guard let creds = tokenCredentials else { throw AuthError.missingCredentials }
+        do {
+            return try await refreshRequest(rt, creds)
+        } catch AuthError.wrongClient {
+            // The app's WHOOP keys changed since this sign-in was made: try the build's current keys once.
+            guard let b = signInCredentials, b.id != creds.id || b.secret != creds.secret else {
+                throw AuthError.tokenFailed("WHOOP didn't accept this app's keys (invalid_client).")
+            }
+            let t = try await refreshRequest(rt, b)
+            WhoopKeychain.set(b.id, for: "tokenClientID")
+            WhoopKeychain.set(b.secret, for: "tokenClientSecret")
+            return t
+        }
+    }
+
+    private func refreshRequest(_ rt: String, _ creds: (id: String, secret: String)) async throws -> String {
+        try await requestToken([
+            "grant_type": "refresh_token",
+            "refresh_token": rt,
+            "client_id": creds.id,
+            "client_secret": creds.secret,
+            "scope": "offline",
+        ])
+        guard let t = WhoopKeychain.get("accessToken") else { throw AuthError.notConnected }
+        return t
+    }
+
+    /// Keeps the app running (up to ~30 s) if it goes to the background mid-renewal, so WHOOP's reply,
+    /// with the new refresh token, is always saved. Losing that reply would leave only a used-up token.
+    private func withBackgroundTime<T>(_ work: () async throws -> T) async throws -> T {
+        let box = BackgroundTaskBox()
+        box.id = UIApplication.shared.beginBackgroundTask(withName: "WHOOP sign-in renewal") {
+            if box.id != .invalid { UIApplication.shared.endBackgroundTask(box.id); box.id = .invalid }
+        }
+        defer { if box.id != .invalid { UIApplication.shared.endBackgroundTask(box.id); box.id = .invalid } }
+        return try await work()
     }
 
     private func requestToken(_ form: [String: String]) async throws {
@@ -184,32 +259,63 @@ final class WhoopAuth: NSObject, ASWebAuthenticationPresentationContextProviding
         req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         req.httpBody = Self.formEncode(form).data(using: .utf8)
+        let isRefresh = form["grant_type"] == "refresh_token"
 
-        let (data, resp) = try await URLSession.shared.data(for: req)
-        let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        let data: Data, code: Int
+        do {
+            let (d, resp) = try await URLSession.shared.data(for: req)
+            data = d
+            code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        } catch {
+            // No reply (offline, timeout): keep everything and try again on the next sync.
+            throw AuthError.tokenFailed("couldn't reach WHOOP (\(error.localizedDescription)). Will try again.")
+        }
         guard code == 200 else {
             let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
-            if form["grant_type"] == "refresh_token", Self.refreshTokenIsDead(status: code, error: json?["error"] as? String) {
-                disconnect()
-            }
             let err = json?["error"] as? String
-            if form["grant_type"] == "refresh_token", err == "invalid_request" || err == "invalid_grant" || code == 401 {
-                // The saved WHOOP sign-in can't be renewed. Say what to do instead of WHOOP's raw OAuth text.
-                throw AuthError.tokenFailed("your sign-in expired. In Settings → WHOOP, tap Disconnect, then Connect WHOOP again.")
-            }
             let msg = json.flatMap { ($0["error_description"] as? String) ?? ($0["error"] as? String) } ?? "HTTP \(code)"
-            throw AuthError.tokenFailed(msg)
+            guard isRefresh else { throw AuthError.tokenFailed(msg) }
+            if Self.refreshTokenIsDead(status: code, error: err) {
+                // The refresh token is used up or revoked: nothing but a new sign-in can fix this.
+                // (Unless a sign-in finished meanwhile and saved a new one: then leave that alone.)
+                if WhoopKeychain.get("refreshToken") == form["refresh_token"] {
+                    clearTokens()
+                    needsReconnect = true
+                }
+                throw AuthError.signInExpired
+            }
+            if err == "invalid_client" { throw AuthError.wrongClient }
+            if (400..<500).contains(code) && code != 429 {
+                // A request WHOOP keeps refusing. Keep the tokens (it may pass later), but after a few
+                // refusals in a row offer the one-tap reconnect instead of failing quietly forever.
+                let n = UserDefaults.standard.integer(forKey: Self.softFailKey) + 1
+                UserDefaults.standard.set(n, forKey: Self.softFailKey)
+                if n >= 3 { needsReconnect = true }
+            }
+            throw AuthError.tokenFailed("couldn't renew the sign-in (\(msg)). Will try again.")
         }
         struct TokenResponse: Decodable {
             let access_token: String
             let refresh_token: String?
             let expires_in: Double?
         }
-        let t = try JSONDecoder().decode(TokenResponse.self, from: data)
+        guard let t = try? JSONDecoder().decode(TokenResponse.self, from: data) else {
+            throw AuthError.tokenFailed("WHOOP sent an unreadable token reply. Will try again.")
+        }
+        // The new refresh token first: after a renewal WHOOP no longer accepts the old one.
+        if let r = t.refresh_token, !r.isEmpty { WhoopKeychain.set(r, for: "refreshToken") }
         WhoopKeychain.set(t.access_token, for: "accessToken")
-        if let r = t.refresh_token { WhoopKeychain.set(r, for: "refreshToken") }
-        let exp = Date().timeIntervalSince1970 + (t.expires_in ?? 3600)
-        WhoopKeychain.set(String(exp), for: "expiresAt")
+        // Never trust a lifetime shorter than 5 minutes or longer than a day (guards odd replies and clock jumps).
+        let life = min(max(t.expires_in ?? 3600, 300), 86_400)
+        WhoopKeychain.set(String(Date().timeIntervalSince1970 + life), for: "expiresAt")
+        UserDefaults.standard.set(true, forKey: Self.signedInKey)
+        UserDefaults.standard.set(0, forKey: Self.softFailKey)
+        needsReconnect = false
+    }
+
+    private func clearTokens() {
+        for k in ["accessToken", "refreshToken", "expiresAt"] { WhoopKeychain.set(nil, for: k) }
+        UserDefaults.standard.set(false, forKey: Self.signedInKey)
     }
 
     // MARK: helpers
@@ -245,30 +351,78 @@ final class WhoopAuth: NSObject, ASWebAuthenticationPresentationContextProviding
     }
 }
 
-/// Keychain storage for WHOOP secrets (this device only, after first unlock).
+/// Holds a background-task id for `withBackgroundTime` (its expiry handler and the normal end share it).
+private final class BackgroundTaskBox { var id: UIBackgroundTaskIdentifier = .invalid }
+
+/// Keychain storage for WHOOP secrets (this device only, readable after first unlock so background
+/// refreshes work). Values are also kept in memory for this run of the app, so a write the Keychain refuses
+/// (or a read while it's unavailable) never loses a freshly rotated refresh token; refused writes are retried.
 enum WhoopKeychain {
     private static let service = "com.troydunn.pulselab.whoop"
+    private static let lock = NSLock()
+    /// Known values this run (`.some(nil)` = known to be absent).
+    nonisolated(unsafe) private static var memory: [String: String?] = [:]
+    /// Keys whose last write the Keychain refused.
+    nonisolated(unsafe) private static var unsaved: Set<String> = []
+    /// True when the last Keychain read failed for a reason other than "not there" (e.g. before first unlock).
+    nonisolated(unsafe) private(set) static var lastReadFailed = false
 
     static func set(_ value: String?, for key: String) {
-        let base: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-                                   kSecAttrService as String: service,
-                                   kSecAttrAccount as String: key]
-        SecItemDelete(base as CFDictionary)
-        guard let value, !value.isEmpty, let data = value.data(using: .utf8) else { return }
-        var add = base
-        add[kSecValueData as String] = data
-        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        SecItemAdd(add as CFDictionary, nil)
+        let v = (value?.isEmpty == false) ? value : nil
+        lock.lock(); defer { lock.unlock() }
+        memory[key] = .some(v)
+        if write(v, key) { unsaved.remove(key) } else { unsaved.insert(key) }
     }
 
     static func get(_ key: String) -> String? {
+        lock.lock(); defer { lock.unlock() }
+        if let known = memory[key] { return known }
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                 kSecAttrService as String: service,
                                 kSecAttrAccount as String: key,
                                 kSecReturnData as String: true,
                                 kSecMatchLimit as String: kSecMatchLimitOne]
         var out: AnyObject?
-        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data else { return nil }
-        return String(data: d, encoding: .utf8)
+        let status = SecItemCopyMatching(q as CFDictionary, &out)
+        switch status {
+        case errSecSuccess:
+            lastReadFailed = false
+            let v = (out as? Data).flatMap { String(data: $0, encoding: .utf8) }
+            memory[key] = .some(v)
+            return v
+        case errSecItemNotFound:
+            lastReadFailed = false
+            memory[key] = .some(nil)
+            return nil
+        default:
+            lastReadFailed = true   // not cached: try the Keychain again next time
+            return nil
+        }
+    }
+
+    /// Retry writes the Keychain refused earlier (e.g. it was unavailable).
+    static func flushUnsaved() {
+        lock.lock(); defer { lock.unlock() }
+        for key in unsaved {
+            if let v = memory[key], write(v, key) { unsaved.remove(key) }
+        }
+    }
+
+    /// Update in place (also moving old items to after-first-unlock access); add if missing.
+    private static func write(_ value: String?, _ key: String) -> Bool {
+        let base: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                   kSecAttrService as String: service,
+                                   kSecAttrAccount as String: key]
+        guard let value, let data = value.data(using: .utf8) else {
+            let s = SecItemDelete(base as CFDictionary)
+            return s == errSecSuccess || s == errSecItemNotFound
+        }
+        let attrs: [String: Any] = [kSecValueData as String: data,
+                                    kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
+        var s = SecItemUpdate(base as CFDictionary, attrs as CFDictionary)
+        if s == errSecItemNotFound {
+            s = SecItemAdd(base.merging(attrs) { $1 } as CFDictionary, nil)
+        }
+        return s == errSecSuccess
     }
 }

@@ -298,7 +298,8 @@ final class LabStore {
         async let health = pullHealth()
         if WhoopAdapter.connected && trigger != .observer {
             await WhoopAdapter.sync(force: trigger == .user)
-            if interactive, let e = WhoopAdapter.client.lastError {
+            // When WHOOP needs a new sign-in, Today shows a one-tap Reconnect card instead of a toast.
+            if interactive, !WhoopAdapter.client.needsReconnect, let e = WhoopAdapter.client.lastError {
                 let failed = WhoopAdapter.client.log.first { !$0.ok }.map { " (\($0.path.replacingOccurrences(of: "/v2/", with: "")))" } ?? ""
                 let msg = "WHOOP: \(e)\(failed) · see Settings → Data check"
                 // The same WHOOP problem shows once a day on its own; a tap on Sync always shows it.

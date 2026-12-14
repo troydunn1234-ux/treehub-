@@ -4,7 +4,8 @@ import Foundation
 @MainActor
 enum WhoopAdapter {
     static var client: WhoopClient { WhoopClient.shared }
-    static var connected: Bool { client.isConnected }
+    /// Also asks the sign-in itself, so WHOOP syncs even if the client's flag went stale.
+    static var connected: Bool { client.isConnected || (!client.isDemo && WhoopAuth.shared.isConnected) }
     static var lastSync: Date? { client.lastSync }
 
     static func sync(force: Bool = true) async { await client.sync(force: force) }
