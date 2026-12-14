@@ -153,7 +153,7 @@ final class OuraStore {
         UserDefaults.standard.removeObject(forKey: Self.syncKey)
     }
 
-    static func date(_ key: String) -> Date? {
+    nonisolated static func date(_ key: String) -> Date? {
         let f = DateFormatter()
         f.calendar = Calendar(identifier: .gregorian)
         f.timeZone = .current
