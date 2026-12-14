@@ -160,6 +160,7 @@ struct TodayScreen: View {
             HStack(spacing: Lab.S.s) {
                 Label("Watch", systemImage: "circle.fill").foregroundStyle(Lab.watch)
                 Label("WHOOP", systemImage: "circle.fill").foregroundStyle(Lab.whoop)
+                Label("Oura", systemImage: "circle.fill").foregroundStyle(Lab.oura)
                 Text("· tap a tile for details").foregroundStyle(Lab.faint)
                 Spacer(minLength: 0)
             }

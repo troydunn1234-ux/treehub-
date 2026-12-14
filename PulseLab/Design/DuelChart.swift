@@ -6,11 +6,15 @@ struct DuelPoint: Identifiable, Equatable {
     let day: Date
     let value: Double
     let source: Source
-    var id: String { "\(source.rawValue)-\(day.timeIntervalSince1970)" }
+    /// An Oura ring reading (drawn as the third line, in the ring's color).
+    var oura: Bool = false
+    var id: String { "\(oura ? "oura" : source.rawValue)-\(day.timeIntervalSince1970)" }
+    var color: Color { oura ? Lab.oura : Lab.color(source) }
 }
 
 extension Array where Element == DuelPoint {
     static func from(_ pts: [(Date, Double)], _ s: Source) -> [DuelPoint] { pts.map { DuelPoint(day: $0.0, value: $0.1, source: s) } }
+    static func oura(_ pts: [(Date, Double)]) -> [DuelPoint] { pts.map { DuelPoint(day: $0.0, value: $0.1, source: .watch, oura: true) } }
 }
 
 /// The signature chart, and the reference for every other chart in the app: two crisp monotone lines
@@ -20,6 +24,8 @@ extension Array where Element == DuelPoint {
 struct DuelChart: View {
     let watch: [DuelPoint]
     let whoop: [DuelPoint]
+    /// Oura readings, drawn as a third line (empty when the ring isn't connected).
+    var oura: [DuelPoint] = []
     var unit: String
     var decimals: Int = 0
     var height: CGFloat = 170
@@ -36,7 +42,8 @@ struct DuelChart: View {
 
     private var watchShown: [DuelPoint] { solo == .whoop ? [] : watch }
     private var whoopShown: [DuelPoint] { solo == .watch ? [] : whoop }
-    private var all: [DuelPoint] { watchShown + whoopShown }
+    private var ouraShown: [DuelPoint] { solo == nil ? oura : [] }
+    private var all: [DuelPoint] { watchShown + whoopShown + ouraShown }
 
     private var domain: ClosedRange<Double> {
         let v = all.map(\.value)
@@ -55,7 +62,7 @@ struct DuelChart: View {
     var body: some View {
         let d = domain
         let wAvg = Stats.mean(watchShown.map(\.value)), hAvg = Stats.mean(whoopShown.map(\.value))
-        let watch = watchShown, whoop = whoopShown
+        let watch = watchShown, whoop = whoopShown, ring = ouraShown
         Chart {
             if let band, let first = all.map(\.day).min(), let last = all.map(\.day).max() {
                 RectangleMark(xStart: .value("From", first, unit: .day), xEnd: .value("To", last, unit: .day),
@@ -81,10 +88,16 @@ struct DuelChart: View {
                     .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
                     .interpolationMethod(.monotone)
             }
+            ForEach(ring) { p in
+                LineMark(x: .value("Day", p.day, unit: .day), y: .value(unit, p.value), series: .value("S", "Oura"))
+                    .foregroundStyle(Lab.oura)
+                    .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round, dash: [5, 3]))
+                    .interpolationMethod(.monotone)
+            }
             if dots {
                 ForEach(all) { p in
                     PointMark(x: .value("Day", p.day, unit: .day), y: .value(unit, p.value))
-                        .foregroundStyle(Lab.color(p.source))
+                        .foregroundStyle(p.color)
                         .symbolSize(18)
                 }
             }
@@ -108,7 +121,7 @@ struct DuelChart: View {
                     }
                 ForEach(points(on: sel)) { p in
                     PointMark(x: .value("Day", p.day, unit: .day), y: .value(unit, p.value))
-                        .foregroundStyle(Lab.color(p.source))
+                        .foregroundStyle(p.color)
                         .symbolSize(70)
                 }
             }
@@ -129,9 +142,12 @@ struct DuelChart: View {
         let pts = points(on: day)
         var lines: [LabChartTooltip.Line] = []
         for s in Source.allCases {
-            if let v = pts.first(where: { $0.source == s })?.value {
+            if let v = pts.first(where: { $0.source == s && !$0.oura })?.value {
                 lines.append(.init(label: s.label, value: unit.isEmpty ? Lab.fmt(v, decimals) : Lab.fmt(v, decimals) + " " + unit, color: Lab.color(s)))
             }
+        }
+        if let v = pts.first(where: \.oura)?.value {
+            lines.append(.init(label: "Oura", value: unit.isEmpty ? Lab.fmt(v, decimals) : Lab.fmt(v, decimals) + " " + unit, color: Lab.oura))
         }
         return LabChartTooltip(title: LabChartTooltip.dayTitle(day), lines: lines)
     }
@@ -147,6 +163,17 @@ struct DuelLegend: View {
         HStack(spacing: 8) {
             chip(.watch)
             chip(.whoop)
+            if OuraStore.shared.connected {
+                HStack(spacing: 5) {
+                    Circle().fill(Lab.oura).frame(width: 6, height: 6)
+                    Text("Oura").font(Lab.label(10)).foregroundStyle(Lab.oura).lineLimit(1)
+                }
+                .padding(.horizontal, 8).padding(.vertical, 4)
+                .background(Capsule().fill(Lab.oura.opacity(0.14)))
+                .fixedSize()
+                .opacity(solo?.wrappedValue == nil ? 1 : 0.35)
+                .accessibilityLabel("Oura, dashed line")
+            }
             if !compact {
                 Spacer()
                 Text(solo == nil ? "Press and drag to scrub" : "Tap a chip to isolate").font(.caption2).foregroundStyle(Lab.faint)

@@ -47,11 +47,11 @@ struct HeartScreen: View {
                     DuelLegend(solo: $solo, compact: true)
                 }
             }
-            trend("Resting heart rate", unit: "bpm", lowerIsBetter: true, metric: .rhr) { $0.rhr }
-            trend("Heart rate variability", unit: "ms", lowerIsBetter: false, note: "Apple Watch measures SDNN, WHOOP measures RMSSD, so WHOOP usually reads higher. Compare the shape of the lines, not the gap.", metric: .hrv) { $0.hrv }
+            trend("Resting heart rate", unit: "bpm", lowerIsBetter: true, metric: .rhr, oura: \.restingHR) { $0.rhr }
+            trend("Heart rate variability", unit: "ms", lowerIsBetter: false, note: "Apple Watch measures SDNN, WHOOP measures RMSSD, so WHOOP usually reads higher. Oura also measures RMSSD. Compare the shape of the lines, not the gap.", metric: .hrv, oura: \.hrv) { $0.hrv }
             readinessChart
-            trend("Respiratory rate", unit: "br/min", lowerIsBetter: true, decimals: 1, metric: .resp) { $0.resp }
-            trend("Blood oxygen", unit: "%", lowerIsBetter: false, decimals: 1, metric: .spo2) { $0.spo2 }
+            trend("Respiratory rate", unit: "br/min", lowerIsBetter: true, decimals: 1, metric: .resp, oura: \.resp) { $0.resp }
+            trend("Blood oxygen", unit: "%", lowerIsBetter: false, decimals: 1, metric: .spo2, oura: \.spo2) { $0.spo2 }
             trend("Temperature deviation", unit: Units.fahrenheit ? "°F" : "°C", lowerIsBetter: true, decimals: 2,
                   note: "Change from your own baseline (Watch: wrist while asleep · WHOOP: skin).", metric: .temp) { Units.tempDelta($0.tempDev).0 }
             fitness
@@ -63,9 +63,10 @@ struct HeartScreen: View {
     }
 
     private func trend(_ title: String, unit: String, lowerIsBetter: Bool, decimals: Int = 0, note: String? = nil,
-                       metric: MetricKey? = nil, _ f: @escaping (DayStat) -> Double?) -> some View {
+                       metric: MetricKey? = nil, oura kp: KeyPath<OuraStore.Day, Double?>? = nil, _ f: @escaping (DayStat) -> Double?) -> some View {
         let w = series(.watch, f), h = series(.whoop, f)
-        let wAvg = Stats.mean(w.map(\.1)), hAvg = Stats.mean(h.map(\.1))
+        let o = kp.map { OuraStore.shared.series($0, days: days) } ?? []
+        let wAvg = Stats.mean(w.map(\.1)), hAvg = Stats.mean(h.map(\.1)), oAvg = Stats.mean(o.map(\.1))
         return LabPanel(tint: Lab.watch) {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(title) {
@@ -77,12 +78,23 @@ struct HeartScreen: View {
                 HStack(alignment: .firstTextBaseline, spacing: 18) {
                     avgBlock(wAvg, .watch, decimals, unit)
                     avgBlock(hAvg, .whoop, decimals, unit)
+                    if !o.isEmpty {
+                        VStack(alignment: .leading, spacing: 0) {
+                            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                                CountUp(value: oAvg, decimals: decimals, size: 24, color: Lab.oura)
+                                if oAvg != nil { Text(unit).font(Lab.label(9)).foregroundStyle(Lab.faint) }
+                            }
+                            Text("Oura average").font(.caption.weight(.medium)).foregroundStyle(Lab.oura.opacity(0.8))
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(String(localized: "Oura average \(fmtA(oAvg, decimals, unit))"))
+                    }
                     Spacer()
                 }
-                if w.isEmpty && h.isEmpty {
-                    EmptyNote(text: "Try a longer range, or wear both trackers for a few days.", symbol: "chart.xyaxis.line", title: "No readings in this range")
+                if w.isEmpty && h.isEmpty && o.isEmpty {
+                    EmptyNote(text: "Try a longer range, or wear your trackers for a few days.", symbol: "chart.xyaxis.line", title: "No readings in this range")
                 } else {
-                    DuelChart(watch: .from(w, .watch), whoop: .from(h, .whoop), unit: unit, decimals: decimals, height: 180, solo: solo)
+                    DuelChart(watch: .from(w, .watch), whoop: .from(h, .whoop), oura: .oura(o), unit: unit, decimals: decimals, height: 180, solo: solo)
                         .chartSummary(String(localized: "\(L(title)) over \(days) days. Apple Watch average \(fmtA(wAvg, decimals, unit)), WHOOP average \(fmtA(hAvg, decimals, unit))."))
                 }
                 if let note { Text(L(note)).font(.footnote).foregroundStyle(Lab.faint).fixedSize(horizontal: false, vertical: true) }

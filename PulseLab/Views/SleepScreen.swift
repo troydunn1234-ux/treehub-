@@ -4,7 +4,15 @@ import Charts
 struct SleepScreen: View {
     @Environment(LabStore.self) private var store
     @State private var days = 7
-    @State private var source: Source = .watch
+    @State private var source: Pick = .watch
+
+    /// Which tracker the stages chart shows: the Watch, WHOOP or the Oura ring.
+    enum Pick: String, CaseIterable, Identifiable {
+        case watch, whoop, oura
+        var id: String { rawValue }
+        var label: String { switch self { case .watch: "Watch"; case .whoop: "WHOOP"; case .oura: "Oura" } }
+        var name: String { switch self { case .watch: "Apple Watch"; case .whoop: "WHOOP"; case .oura: "Oura" } }
+    }
     @State private var pickedNight: Date?
 
     private static let stageOrder: [SleepStage] = [.deep, .core, .rem, .awake]
@@ -48,6 +56,18 @@ struct SleepScreen: View {
         let cut = Date().dayStart.adding(days: -(days - 1))
         return store.sleeps.filter { $0.night >= cut }
     }
+    /// Oura nights in the range (kept apart: the store's nights are Watch and WHOOP only).
+    private var ouraNights: [SleepNight] {
+        let cut = Date().dayStart.adding(days: -(days - 1))
+        return OuraStore.shared.nights.filter { $0.night >= cut }
+    }
+    private func list(_ p: Pick) -> [SleepNight] {
+        switch p {
+        case .watch: nights.filter { $0.source == .watch }
+        case .whoop: nights.filter { $0.source == .whoop }
+        case .oura: ouraNights
+        }
+    }
 
     private var hypnogram: some View {
         LabPanel(tint: Lab.violet) {
@@ -77,16 +97,17 @@ struct SleepScreen: View {
                     HStack {
                         SectionTag("Stages per night")
                         Spacer(minLength: Lab.S.s)
-                        sourcePicker.frame(width: 170)
+                        sourcePicker.frame(width: 220)
                     }
                     VStack(alignment: .leading, spacing: Lab.S.s) {
                         SectionTag("Stages per night")
                         sourcePicker
                     }
                 }
-                let list = nights.filter { $0.source == source }
+                let list = list(source)
                 if list.isEmpty {
-                    EmptyNote(text: String(localized: "No \(source.name) sleep in this range yet. Try a longer range or the other tracker."),
+                    EmptyNote(text: source == .oura && !OuraStore.shared.connected ? String(localized: "Connect your Oura ring in Settings to see its stages here.")
+                              : String(localized: "No \(source.name) sleep in this range yet. Try a longer range or another tracker."),
                               symbol: "moon.zzz", title: "No nights in this range")
                 } else {
                     Chart {
@@ -131,7 +152,7 @@ struct SleepScreen: View {
 
     private var sourcePicker: some View {
         Picker("Tracker", selection: $source) {
-            ForEach(Source.allCases) { s in Text(s.label).tag(s) }
+            ForEach(Pick.allCases) { s in Text(s.label).tag(s) }
         }
         .pickerStyle(.segmented)
         .onChange(of: source) { _, _ in Lab.tick(); pickedNight = nil }
@@ -157,13 +178,13 @@ struct SleepScreen: View {
                     CardLink("Trend") { store.detail = .sleep }
                         .accessibilityLabel(String(localized: "Open sleep trend"))
                 }
-                VSRow(title: "Asleep", unit: "h", watch: avg(.watch) { $0.asleepMin / 60 }, whoop: avg(.whoop) { $0.asleepMin / 60 }, decimals: 1)
+                TriAvgRow(title: "Asleep", unit: "h", values: [avg(.watch) { $0.asleepMin / 60 }, avg(.whoop) { $0.asleepMin / 60 }, avg(.oura) { $0.asleepMin / 60 }], decimals: 1)
                 Divider().overlay(Lab.line)
-                VSRow(title: "Deep", unit: "min", watch: avg(.watch) { $0.deepMin }, whoop: avg(.whoop) { $0.deepMin })
+                TriAvgRow(title: "Deep", unit: "min", values: [avg(.watch) { $0.deepMin }, avg(.whoop) { $0.deepMin }, avg(.oura) { $0.deepMin }])
                 Divider().overlay(Lab.line)
-                VSRow(title: "REM", unit: "min", watch: avg(.watch) { $0.remMin }, whoop: avg(.whoop) { $0.remMin })
+                TriAvgRow(title: "REM", unit: "min", values: [avg(.watch) { $0.remMin }, avg(.whoop) { $0.remMin }, avg(.oura) { $0.remMin }])
                 Divider().overlay(Lab.line)
-                VSRow(title: "Efficiency", unit: "%", watch: effAvg(.watch), whoop: effAvg(.whoop))
+                TriAvgRow(title: "Efficiency", unit: "%", values: [effAvg(.watch), effAvg(.whoop), effAvg(.oura)])
                 Text("Asleep counts each minute once, even when several apps or devices wrote the same night, and only the main sleep of each night: naps and the iPhone's Sleep-schedule \u{201C}in bed\u{201D} time are left out. Nights a tracker missed are skipped, not counted as zero.")
                     .font(.footnote).foregroundStyle(Lab.faint)
                     .fixedSize(horizontal: false, vertical: true)
@@ -175,11 +196,47 @@ struct SleepScreen: View {
     }
 
     /// Nights without an in-bed/awake record have no efficiency; leave them out instead of counting them as 0%.
-    private func effAvg(_ s: Source) -> Double? {
-        Stats.mean(nights.filter { $0.source == s && $0.asleepMin > 0 }.compactMap(\.efficiency))
+    private func effAvg(_ s: Pick) -> Double? {
+        Stats.mean(list(s).filter { $0.asleepMin > 0 }.compactMap(\.efficiency))
     }
 
-    private func avg(_ s: Source, _ f: (SleepNight) -> Double) -> Double? {
-        Stats.mean(nights.filter { $0.source == s && $0.asleepMin > 0 }.map(f))
+    private func avg(_ s: Pick, _ f: (SleepNight) -> Double) -> Double? {
+        Stats.mean(list(s).filter { $0.asleepMin > 0 }.map(f))
     }
+}
+
+/// One average for all three trackers side by side: Watch, WHOOP and Oura, each in its own color.
+/// A tracker with no nights in the range shows a dash, never zero.
+struct TriAvgRow: View {
+    let title: String
+    let unit: String
+    let values: [Double?]   // watch, whoop, oura
+    var decimals: Int = 0
+
+    private static let tags: [(String, Color)] = [("WATCH", Lab.watch), ("WHOOP", Lab.whoop), ("OURA", Lab.oura)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(L(title)).font(Lab.body(13, .semibold)).foregroundStyle(Lab.dim)
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                ForEach(0..<3, id: \.self) { i in
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            if let v = values[i] {
+                                CountUp(value: v, decimals: decimals, size: 22, color: Self.tags[i].1)
+                                Text(unit).font(Lab.label(9)).foregroundStyle(Lab.faint)
+                            } else {
+                                Text("—").font(.system(size: 22, weight: .semibold, design: .rounded)).foregroundStyle(Lab.faint)
+                            }
+                        }
+                        Text(Self.tags[i].0).font(Lab.label(9)).foregroundStyle(Self.tags[i].1.opacity(0.8))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(L(title)): Apple Watch \(fmt(values[0])), WHOOP \(fmt(values[1])), Oura \(fmt(values[2])) \(unit)")
+    }
+    private func fmt(_ v: Double?) -> String { v.map { Lab.fmt($0, decimals) } ?? "no data" }
 }

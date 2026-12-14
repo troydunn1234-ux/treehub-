@@ -22,6 +22,14 @@ final class OuraClient {
         let restingHR: Double?    // lowest heart rate over the sleep period (bpm)
         var asleepHours: Double? = nil
         var resp: Double? = nil   // average breaths per minute
+        // Stages, minutes, and the night's window.
+        var deepMin: Double? = nil
+        var remMin: Double? = nil
+        var lightMin: Double? = nil
+        var awakeMin: Double? = nil
+        var inBedMin: Double? = nil
+        var bedStart: Date? = nil
+        var bedEnd: Date? = nil
     }
 
     enum ClientError: LocalizedError {
@@ -47,6 +55,21 @@ final class OuraClient {
         let total_sleep_duration: Double?
         let average_breath: Double?
         let type: String?
+        let deep_sleep_duration: Double?
+        let rem_sleep_duration: Double?
+        let light_sleep_duration: Double?
+        let awake_time: Double?
+        let time_in_bed: Double?
+        let bedtime_start: String?
+        let bedtime_end: String?
+    }
+    private static func isoDate(_ s: String?) -> Date? {
+        guard let s else { return nil }
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let d = f.date(from: s) { return d }
+        f.formatOptions = [.withInternetDateTime]
+        return f.date(from: s)
     }
 
     struct Readiness: Identifiable { var id: String { day }; let day: String; let score: Double?; let tempDev: Double? }
@@ -93,7 +116,11 @@ final class OuraClient {
         try await fetch("sleep", from: start, to: end, as: SleepRow.self)
             .filter { ($0.type ?? "long_sleep") == "long_sleep" }
             .map { NightVitals(day: $0.day, hrv: $0.average_hrv, restingHR: $0.lowest_heart_rate,
-                              asleepHours: $0.total_sleep_duration.map { $0 / 3600 }, resp: $0.average_breath) }
+                              asleepHours: $0.total_sleep_duration.map { $0 / 3600 }, resp: $0.average_breath,
+                              deepMin: $0.deep_sleep_duration.map { $0 / 60 }, remMin: $0.rem_sleep_duration.map { $0 / 60 },
+                              lightMin: $0.light_sleep_duration.map { $0 / 60 }, awakeMin: $0.awake_time.map { $0 / 60 },
+                              inBedMin: $0.time_in_bed.map { $0 / 60 },
+                              bedStart: Self.isoDate($0.bedtime_start), bedEnd: Self.isoDate($0.bedtime_end)) }
     }
 
     // MARK: request

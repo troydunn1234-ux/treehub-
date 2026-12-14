@@ -23,7 +23,36 @@ final class OuraStore {
         var steps: Double?
         var activeKcal: Double?
         var totalKcal: Double?
+        // Sleep stages (minutes) and the night's window, from the main overnight sleep.
+        var deepMin: Double?
+        var remMin: Double?
+        var lightMin: Double?
+        var awakeMin: Double?
+        var inBedMin: Double?
+        var bedStart: Date?
+        var bedEnd: Date?
+
+        /// This night as a SleepNight, so the sleep charts and averages treat it like the other trackers.
+        var night: SleepNight? {
+            guard let date = OuraStore.date(day), let l = lightMin, let d = deepMin, let r = remMin, l + d + r > 0 else { return nil }
+            var n = SleepNight(night: date, source: .watch)
+            n.start = bedStart; n.end = bedEnd
+            n.coreMin = l; n.deepMin = d; n.remMin = r
+            n.awakeMin = awakeMin ?? 0; n.inBedMin = inBedMin ?? 0
+            n.respRate = resp
+            return n
+        }
     }
+    /// The last n days of one stat as (day, value), for the trend charts.
+    func series(_ kp: KeyPath<Day, Double?>, days n: Int) -> [(Date, Double)] {
+        let cut = Calendar.current.startOfDay(for: Date()).addingTimeInterval(-Double(n - 1) * 86_400)
+        return days.compactMap { d in
+            guard let v = d[keyPath: kp], let day = Self.date(d.day), day >= cut else { return nil }
+            return (day, v)
+        }
+    }
+    /// Every Oura night with stages, oldest first.
+    var nights: [SleepNight] { days.compactMap(\.night) }
 
     private(set) var days: [Day] = []
     private(set) var loading = false
@@ -82,7 +111,7 @@ final class OuraStore {
         loading = true
         defer { loading = false }
         let end = Date()
-        let start = Calendar.current.date(byAdding: .day, value: -13, to: end) ?? end
+        let start = Calendar.current.date(byAdding: .day, value: -119, to: end) ?? end
         do {
             async let r = OuraClient.shared.readinessFull(from: start, to: end)
             async let s = OuraClient.shared.sleepScore(from: start, to: end)
@@ -103,7 +132,11 @@ final class OuraStore {
             }
             for x in sleep { var d = row(x.day); d.sleep = x.score; byDay[x.day] = d }
             for x in vitals { var d = row(x.day); d.hrv = x.hrv ?? d.hrv; d.restingHR = x.restingHR ?? d.restingHR
-                d.asleepHours = x.asleepHours ?? d.asleepHours; d.resp = x.resp ?? d.resp; byDay[x.day] = d }
+                d.asleepHours = x.asleepHours ?? d.asleepHours; d.resp = x.resp ?? d.resp
+                d.deepMin = x.deepMin ?? d.deepMin; d.remMin = x.remMin ?? d.remMin; d.lightMin = x.lightMin ?? d.lightMin
+                d.awakeMin = x.awakeMin ?? d.awakeMin; d.inBedMin = x.inBedMin ?? d.inBedMin
+                d.bedStart = x.bedStart ?? d.bedStart; d.bedEnd = x.bedEnd ?? d.bedEnd
+                byDay[x.day] = d }
             days = byDay.values.sorted { $0.day < $1.day }
             lastSync = Date()
             error = nil
@@ -120,6 +153,13 @@ final class OuraStore {
         UserDefaults.standard.removeObject(forKey: Self.syncKey)
     }
 
+    static func date(_ key: String) -> Date? {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.timeZone = .current
+        f.dateFormat = "yyyy-MM-dd"
+        return f.date(from: key).map { Calendar.current.startOfDay(for: $0) }
+    }
     static func key(_ date: Date) -> String {
         let f = DateFormatter()
         f.calendar = Calendar(identifier: .gregorian)
